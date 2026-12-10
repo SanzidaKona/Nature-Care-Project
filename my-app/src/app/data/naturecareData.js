@@ -1,0 +1,718 @@
+export const STITCH_IMAGES = {
+  logo: 'https://lh3.googleusercontent.com/aida/ALJJyrDa_0JgGLX5VtlTPS8BbrWQ5uLnbA4-zPUEIczGYRxBGDGyCSKsvGDrrb9TMLYpGhAAGRlbj26XKYJfGIJdoBiE8zeaexml45Pm5LlgEczIcYOUkUspMv7sS2JDiQMVHvzfChMz_g3BVM3Mzzs-uXM5jgWHP1WNM_ZljdZgJ52k-iFXVoetdHCEhZpPc_p1R65tL63Ks32m_yLTRv_poXrOpTlNrGHlysk7m5YJ8LMycQ',
+  profile:
+    'https://lh3.googleusercontent.com/aida-public/AB6AXuDqA4VqMFDEomd4KV_MBJ4L6Aa89a7ack3o31ddccG4c9cxOFhvZef-aZFbFhUgTzk89FwFdalynq5d_LXBRhBFf_O3FpkDPYmcTux6edo9mhvY6MNnF7DhO8F50n9RpWqQRLf1a0ewUJCmkqMT7ob2YYheN4kmIYns8YMhXc9qN5PV8_uU1o5owUX0ieoNZpRKbag1O1N7R5KoXEvEkPhmDv6NobOzn6MsI0_po6mC',
+  drTanvir:
+    'https://lh3.googleusercontent.com/aida-public/AB6AXuDp8HXmL1rHhieBcxS7inwj0qevTvKdShPXRgy6NVj7YzbRrzrK1Zb7jffNjz7nkqPdSGGpqd_VCkRU8wnuQSR6GBtJp6mAy7CnZav9xBqZ9QEqimsNfm9BeVXZdLj7Gu4qXm8dcWDtzZmzzQa_4_Yf-ug1ll_aWzfjMPMV2sxaGdpaxL1RIpWDGsHuy0PN1AmJS-XotNofvMXdfaIXt0h3gIp98OSWt1C8NgJyimBz',
+  drNusrat:
+    'https://lh3.googleusercontent.com/aida-public/AB6AXuA3JBzNFEwEx6u_yunxf1501JAmprFQ9fdDiGagWkLNoiemiu2An1i4n_3bEylj8jH8m5qa0NXQfvkoqmc4JdHvXaJIFW6piJvJyKBhFs2hDCTTgU-ci0JpCeDs-CRX1e9KvOLh8UQsX2BBXvJ6Hwk71pdADWKX-mIktI6IXak2_Dhuz1kH5kPr1_mevaufamzUvqfSUc65wpR_w8e9qzngRimGcDtcCxbk2-mmQ322',
+  drMahfuzur:
+    'https://lh3.googleusercontent.com/aida-public/AB6AXuBm6l8PtoCaw0cpqWndzLeNnKhigOibiizap_rnvOjklfJPy24KguYAj-Lymt0qEWM2k6M94jtZwqxbBI7WV4sV7n21jPJsrBkE-BbYlBXHzjsKr4wzHdFwon9Ve2xrD5VyHhAnf4XkZget6JLt7IdE7ZoFQAaR3ndaJRkr2fGn4_RdcteSv8y0ImNKquE_Z37S0CRTLW08L9MCBRcLlhcmztD0j7Vgfz6rHSCq7Hy_',
+  riceLeaf:
+    'https://lh3.googleusercontent.com/aida-public/AB6AXuB2ExJiNvdipzBWK3B5cf15_6-PuDwvEJmz_VB5BuzyrssojG1csf8OcUXfs7yL02gp4IZd2b02aaZuzJSBlSIoERO8F7ICF20n_mvA1ui8W2wg0qRfRF36uufVNPApHmhU5oFZX3pA38ISkfua8YfG24iqhPU6lY355EGL2KOCGG1sLdnnJd541vrIX9ErGpSFp9ICO4gdQjvaYXr7VUnks9ZiXubBk2tLctYM_kNr',
+  blackBengalGoat:
+    'https://lh3.googleusercontent.com/aida-public/AB6AXuDBIRO1EiYPcUGh_gNWw5EsNUWEdgIR_f_WluU9IyHWHAp5hz_d1Cm7nEYMzbtpVvuUFNG4zmzHxcw1bJpnE_noVaZQIjth2B4Grta8oyk9nYmUpXkjGkeowJUa6ULNh7eoww31tZR0mLb3BjQvj8g81NpoKQCBU9gvSf1S-n71u0RLZoTebgi9LL51n4u_lKjTbpYX7_OopmUPsGefgaYfJOYkhwt7eKiyZAvIDerR',
+  lemonTree:
+    'https://lh3.googleusercontent.com/aida-public/AB6AXuDlwfyoLbMZGJVv8g4ftJKjVgR7DaZM8lA57ih_G7hy6XyQWgTrXqZYxC2RiLNucD0YhfAJPQOxHwQ7t45Zx3-YgEBse9SMK2BuD6lGQUZTuJh4pN1ypg7vnsapiFoSZsX2bNj-0BBml6HavFJrB_s-f_puocyeOnwTJQ7BeSI_Luq-4foApfM-YjF1VNfJSjWQ93p-A-Jl1i6T3rhAV9pz3WAqmETPwxqWFI7V96H6',
+};
+
+export const BIOSECURITY_ALERTS = [
+  {
+    id: 'alert-fmd',
+    severity: 'High Alert',
+    severityBn: 'উচ্চ সতর্কতা',
+    severityStyle: 'error',
+    region: 'Sirajganj & Pabna',
+    title: 'FMD in Cattle (খুরারোগ)',
+    titleBn: 'গবাদি পশুর খুরারোগ (FMD)',
+    summary:
+      'Salivation and hoof blisters reported in milk shed areas. Quarantine incoming cattle and sanitize sheds with 4% sodium carbonate.',
+    summaryBn:
+      'দুগ্ধ খামারি এলাকায় লালা ঝরা ও খুরে ঘা দেখা যাচ্ছে। নতুন গরু কোয়ারেন্টাইনে রাখুন এবং ৪% সোডা দিয়ে শেড জীবাণুমুক্ত করুন।',
+    actionTag: 'Vaccine: FMD Trivalent',
+    category: 'livestock',
+    protocol: {
+      pathogen: 'Aphthovirus (Foot-and-Mouth Disease Virus Serotypes O, A, Asia-1)',
+      symptoms: [
+        'High fever (104°F–106°F) with sudden drop in milk yield',
+        'Ropy salivation and smacking of lips',
+        'Painful vesicles on tongue, gums, and interdigital cleft of hooves',
+      ],
+      immediateSteps: [
+        'Isolate affected cattle immediately; restrict farm visitors and milk collectors.',
+        'Wash mouth lesions with 2% Potassium Permanganate or baking soda solution twice daily.',
+        'Apply antiseptics + fly repellent (Zinc Oxide / Lorexane) to hoof lesions to prevent maggots.',
+        'Disinfect shed floors and boots using 4% Sodium Carbonate (washing soda).',
+      ],
+      dosageAndRemedy:
+        'Provide soft rice gruel (জাউ ভাত) and green tender grass. Administer antipyretics & broad-spectrum antibiotics only under registered DVM prescription to prevent secondary bacterial mastitis.',
+      quarantineNotice:
+        'Do not move livestock across Baghabari/Sirajganj haats for 21 days following outbreak resolution. Ring-vaccinate healthy cattle within 5 km using DLS FMD Trivalent vaccine.',
+      helplineExtension: 'Dial 16123 (Press 2 for DLS Livestock Emergency Desk)',
+    },
+  },
+  {
+    id: 'alert-blight',
+    severity: 'Critical Phase',
+    severityBn: 'জরুরি পর্যায়',
+    severityStyle: 'error',
+    region: 'Munshiganj / Bogura',
+    title: 'Potato Late Blight (নাবী ধসা)',
+    titleBn: 'আলুর নাবী ধসা রোগ (Late Blight)',
+    summary:
+      'Dense morning fog triggers water-soaked leaf lesions. Immediate prophylactic spray of Mancozeb (2g/L) suggested before rain.',
+    summaryBn:
+      'ঘন কুয়াশা ও ঠান্ডা আবহাওয়ায় পাতায় জলছাপ দাগ পড়ছে। বৃষ্টির আগেই প্রতি লিটার পানিতে ২ গ্রাম ম্যানকোজেব স্প্রে করুন।',
+    actionTag: 'Spray: Mancozeb 72%',
+    category: 'crop',
+    protocol: {
+      pathogen: 'Phytophthora infestans (Oomycete fungal-like pathogen)',
+      symptoms: [
+        'Irregular pale green water-soaked lesions along leaf margins',
+        'White cottony mold ring visible on leaf underside during morning dew',
+        'Rapid blackening of stems and foul tuber rot if untreated within 48 hours',
+      ],
+      immediateSteps: [
+        'Stop overhead/flood irrigation immediately when night temperature drops below 14°C with dense fog.',
+        'Remove and bury heavily infected lower haulms away from the field.',
+        'Spray prophylactic Mancozeb 72% WP at 2g/L of water covering leaf undersides thoroughly.',
+      ],
+      dosageAndRemedy:
+        'If lesions already appear on >5% canopy, switch to systemic Metalaxyl + Mancozeb (2g/L) or Dimethomorph + Mancozeb at 7-day intervals (maximum 3 sprays).',
+      quarantineNotice:
+        'Do not leave culled tubers near irrigation canals. Dehaulm 10 days before harvest to prevent tuber blight spore wash-down.',
+      helplineExtension: 'Dial 16123 (Press 1 for DAE Plant Pathology Desk)',
+    },
+  },
+  {
+    id: 'alert-newcastle',
+    severity: 'Moderate',
+    severityBn: 'মাঝারি ঝুঁকি',
+    severityStyle: 'secondary',
+    region: 'Gazipur / Tangail',
+    title: 'Newcastle (রানিক্ষেত)',
+    titleBn: 'পোল্ট্রির রানিক্ষেত রোগ (NDV)',
+    summary:
+      'Gasping, greenish diarrhea and twisted neck in broiler flocks. Restrict visitor access and verify BCRDV booster schedules.',
+    summaryBn:
+      'ব্রয়লার ও লেয়ার মুরগিতে শ্বাসকষ্ট, সবুজ পায়খানা ও ঘাড় বাঁকা লক্ষণ। খামারে প্রবেশ নিয়ন্ত্রণ ও BCRDV বুস্টার নিশ্চিত করুন।',
+    actionTag: 'Booster: RDV Live',
+    category: 'livestock',
+    protocol: {
+      pathogen: 'Avian Orthoavulavirus 1 (Newcastle Disease Virus)',
+      symptoms: [
+        'Respiratory distress, coughing, and open-mouth gasping',
+        'Watery greenish-white diarrhea staining vent feathers',
+        'Neurological torticollis (twisted neck) and wing paralysis in survivors',
+      ],
+      immediateSteps: [
+        'Place footbaths with Potassium Permanganate or Virkon-S at every poultry shed entrance.',
+        'Separate clinically sick birds immediately; safely bury mortalities deep with quicklime.',
+        'Check Day-5 & Day-21 BCRDV eye-drop records and Day-60 RDV intramuscular booster status.',
+      ],
+      dosageAndRemedy:
+        'Support healthy flocks with Vitamin C + Electrolytes in drinking water for 5 days. Consult an avian DVM before emergency LaSota vaccination in unaffected sheds.',
+      quarantineNotice:
+        'Restrict feed delivery trucks and live-bird traders from entering shed perimeters across Gazipur and Tangail corridors.',
+      helplineExtension: 'Dial 16123 (Press 2 for Avian Pathology Triage)',
+    },
+  },
+  {
+    id: 'alert-tlcv',
+    severity: 'Advisory',
+    severityBn: 'সতর্কতামূলক পরামর্শ',
+    severityStyle: 'neutral',
+    region: 'Rajshahi & Jashore',
+    title: 'Tomato Leaf Curl Virus',
+    titleBn: 'টমেটোর পাতা কোঁকড়ানো ভাইরাস',
+    summary:
+      'Transmitted by whitefly (Bemisia tabaci). Install yellow sticky traps and deploy Imidacloprid bio-solutions for rooftop and plot plants.',
+    summaryBn:
+      'সাদামাছির মাধ্যমে ছড়ায়। ছাদবাগান ও মাঠে হলুদ আঠালো ফাঁদ স্থাপন করুন এবং জৈব কীটনাশক প্রয়োগ করুন।',
+    actionTag: 'Traps: Yellow Sticky',
+    category: 'crop',
+    protocol: {
+      pathogen: 'Tomato Yellow Leaf Curl Begomovirus (Vector: Bemisia tabaci)',
+      symptoms: [
+        'Upward cupping and curling of young terminal leaflets',
+        'Yellowing along leaf margins and stunted bushy plant growth',
+        'Blossom drop resulting in severely reduced fruit set',
+      ],
+      immediateSteps: [
+        'Install 10–12 yellow sticky traps per bigha (or 2 traps per rooftop garden) at canopy height.',
+        'Uproot and destroy severely stunted early-infected seedlings to remove viral reservoir.',
+        'Spray Neem oil (5ml/L) + liquid soap for organic rooftop control, or Imidacloprid 20SL (0.5ml/L) in commercial plots.',
+      ],
+      dosageAndRemedy:
+        'Never spray during peak bee pollination hours; spray late afternoon. Supplement with Boron (1g/L) foliar feed to stabilize flowering on healthy plants.',
+      quarantineNotice:
+        'Cover nursery seedbeds with 40-mesh insect-proof nylon netting for the first 25 days post-germination.',
+      helplineExtension: 'Dial 16123 (Press 1 for Horticulture Advisory)',
+    },
+  },
+];
+
+export const VET_DOCTORS = [
+  {
+    id: 'doc-tanvir',
+    name: 'Dr. Tanvir Hossain',
+    credentials: 'BAU Certified • DVM, MS',
+    specialty: 'Dairy Herd & Ruminant Specialist',
+    division: 'Mymensingh Division',
+    district: 'Mymensingh Sadar / Remote 64 Districts',
+    feeLabel: '৳300',
+    feeNote: 'or Free via Krishi Card',
+    rating: '4.9',
+    reviewsCount: 1240,
+    availabilityText: 'Next: Today, 3:30 PM',
+    availabilityStatus: 'online',
+    languages: 'Bangla, English (Fluent)',
+    speciesTags: ['cattle', 'goat'],
+    telehealthFormats: ['instant', 'scheduled', 'onsite'],
+    phone: '01711000101',
+    whatsapp: '8801711000101',
+    avatarUrl: STITCH_IMAGES.drTanvir,
+    bvcRegNo: 'BVC-4418',
+  },
+  {
+    id: 'doc-nusrat',
+    name: 'Dr. Nusrat Jahan',
+    credentials: 'SAU Certified • DVM, Poultry Pathology',
+    specialty: 'Poultry, Broiler & Exotic Birds',
+    division: 'Dhaka Division',
+    district: 'Gazipur Farm Corridor / Online',
+    feeLabel: '৳250',
+    feeNote: 'Subsidized Pilot',
+    rating: '4.95',
+    reviewsCount: 890,
+    availabilityText: 'Available Immediately',
+    availabilityStatus: 'online',
+    languages: 'Bangla (বাংলা)',
+    speciesTags: ['poultry', 'duck'],
+    telehealthFormats: ['instant', 'scheduled'],
+    phone: '01711000202',
+    whatsapp: '8801711000202',
+    avatarUrl: STITCH_IMAGES.drNusrat,
+    bvcRegNo: 'BVC-5102',
+  },
+  {
+    id: 'doc-mahfuzur',
+    name: 'Dr. Mahfuzur Rahman',
+    credentials: 'CVASU Certified • DVM, Small Animal Surgery',
+    specialty: 'Pets, Goats & Ruminant Care',
+    division: 'Chittagong Division',
+    district: 'Chattogram Sadar / Hathazari',
+    feeLabel: 'Free',
+    feeNote: 'Govt DLS Subsidized',
+    isFreeSubsidized: true,
+    rating: '4.88',
+    reviewsCount: 630,
+    availabilityText: 'Next: 4:10 PM',
+    availabilityStatus: 'busy',
+    languages: 'Bangla, Chatgaya, English',
+    speciesTags: ['companion', 'goat', 'cattle'],
+    telehealthFormats: ['scheduled', 'onsite'],
+    phone: '01711000303',
+    whatsapp: '8801711000303',
+    avatarUrl: STITCH_IMAGES.drMahfuzur,
+    bvcRegNo: 'BVC-3890',
+  },
+  {
+    id: 'doc-farhana',
+    name: 'Dr. Farhana Yasmin',
+    credentials: 'SAU Certified • DVM, Companion Medicine',
+    specialty: 'Urban Cats, Dogs & Vaccination Clinic',
+    division: 'Dhaka Division',
+    district: 'Dhanmondi / Savar, Dhaka',
+    feeLabel: '৳400',
+    feeNote: 'Includes Digital Rx PDF',
+    rating: '4.92',
+    reviewsCount: 745,
+    availabilityText: 'Available Immediately',
+    availabilityStatus: 'online',
+    languages: 'Bangla, English',
+    speciesTags: ['companion'],
+    telehealthFormats: ['instant', 'scheduled'],
+    phone: '01711000404',
+    whatsapp: '8801711000404',
+    avatarUrl: STITCH_IMAGES.profile,
+    bvcRegNo: 'BVC-5621',
+  },
+  {
+    id: 'doc-rakibul',
+    name: 'Dr. Rakibul Islam',
+    credentials: 'HSTU Certified • DVM, Theriogenology',
+    specialty: 'Dairy Fertility, Mastitis & Dairy Belt Care',
+    division: 'Rajshahi Division',
+    district: 'Pabna / Sirajganj Dairy Belt',
+    feeLabel: 'Free',
+    feeNote: 'DLS Milk Shed Subsidy',
+    isFreeSubsidized: true,
+    rating: '4.86',
+    reviewsCount: 512,
+    availabilityText: 'Next: Today, 5:00 PM',
+    availabilityStatus: 'online',
+    languages: 'Bangla',
+    speciesTags: ['cattle', 'goat'],
+    telehealthFormats: ['instant', 'onsite'],
+    phone: '01711000505',
+    whatsapp: '8801711000505',
+    avatarUrl: STITCH_IMAGES.drTanvir,
+    bvcRegNo: 'BVC-4799',
+  },
+  {
+    id: 'doc-sabina',
+    name: 'Dr. Sabina Khatun',
+    credentials: 'BAU Certified • DVM, Avian & Waterfowl',
+    specialty: 'Haor Duck Farming & Backyard Poultry',
+    division: 'Sylhet Division',
+    district: 'Sylhet Sadar / Sunamganj Haor',
+    feeLabel: '৳200',
+    feeNote: 'Haor Farmer Concession',
+    rating: '4.91',
+    reviewsCount: 418,
+    availabilityText: 'Available Immediately',
+    availabilityStatus: 'online',
+    languages: 'Bangla, Sylheti',
+    speciesTags: ['duck', 'poultry'],
+    telehealthFormats: ['instant', 'scheduled'],
+    phone: '01711000606',
+    whatsapp: '8801711000606',
+    avatarUrl: STITCH_IMAGES.drNusrat,
+    bvcRegNo: 'BVC-5344',
+  },
+];
+
+export const SAMPLE_LEAF_REPORTS = [
+  {
+    id: 'scan-8491',
+    reportNumber: 'Sample Analysis #8491',
+    diseaseName: 'Bacterial Leaf Blight Detected',
+    diseaseNameBn: 'ধানের পাতা পোড়া রোগ (BLB)',
+    subject: 'BRRI dhan 28 (বোরো ধান)',
+    pathogen: 'Xanthomonas oryzae pv. oryzae',
+    confidence: '97.2% Match',
+    severity: 'High',
+    imageUrl: STITCH_IMAGES.riceLeaf,
+    recommendedAction:
+      'Drain excess standing water. Cease top-dressing urea immediately; apply Potassium (MOP) at 5kg/bigha and spray Bismerthiazol or Copper Hydroxide.',
+    preventiveSteps: [
+      'Avoid clipping seedling tips during transplanting.',
+      'Maintain alternate wetting and drying (AWD) water management.',
+      'Ensure balanced Potash application before panicle initiation.',
+    ],
+    fertilizerAdjustment: 'Halt Urea top-dressing; add 5kg MOP/bigha immediately.',
+  },
+  {
+    id: 'scan-8492',
+    reportNumber: 'Sample Analysis #8492',
+    diseaseName: 'Citrus Dieback & Gumosis',
+    diseaseNameBn: 'লেবু গাছের ডাই-ব্যাক রোগ',
+    subject: 'Kagzi Lemon (ছাদবাগান কাগজি লেবু)',
+    pathogen: 'Colletotrichum gloeosporioides / Lasiodiplodia',
+    confidence: '95.8% Match',
+    severity: 'Moderate',
+    imageUrl: STITCH_IMAGES.lemonTree,
+    recommendedAction:
+      'Prune dead twigs 2 inches below necrotic tissue using sanitized secateurs and seal cut surfaces with Bordeaux paste or Copper Oxychloride.',
+    preventiveSteps: [
+      'Ensure pot drainage holes are clear to prevent root waterlogging.',
+      'Apply Zinc + Boron micronutrient foliar spray once a month.',
+      'Disinfect pruning shears with 70% alcohol between plants.',
+    ],
+    fertilizerAdjustment: 'Apply 2kg Trichoderma-enriched vermicompost around pot rim.',
+  },
+  {
+    id: 'scan-8493',
+    reportNumber: 'Sample Analysis #8493',
+    diseaseName: 'Early Rice Blast Spotting',
+    diseaseNameBn: 'ধানের ব্লাস্ট রোগ (প্রাথমিক পর্যায়)',
+    subject: 'BRRI dhan 29 / Aman Paddy',
+    pathogen: 'Magnaporthe oryzae',
+    confidence: '94.6% Match',
+    severity: 'High',
+    imageUrl: STITCH_IMAGES.riceLeaf,
+    recommendedAction:
+      'Maintain 3–5 cm standing water in paddy plots and spray Tricyclazole 75% WP (0.6g/L) or Azoxystrobin + Difenoconazole during late afternoon.',
+    preventiveSteps: [
+      'Treat seeds with Carbendazim before next sowing cycle.',
+      'Avoid excessive nitrogen fertilization in foggy conditions.',
+    ],
+    fertilizerAdjustment: 'Split remaining Urea; supplement Silicon & Potash.',
+  },
+];
+
+export const INITIAL_COMMUNITY_THREADS = [
+  {
+    id: 'thread-goat-jaw',
+    category: 'Black Bengal Goat',
+    categoryType: 'livestock',
+    author: 'Rafiqul Islam',
+    location: 'Chuadanga',
+    timeAgo: '45m ago',
+    title:
+      'ছাগলের গলার নিচে হালকা ফোলা ভাব (Bottle Jaw) এবং ক্ষুধামন্দা দেখা যাচ্ছে। কোন ক্রিমিনাশক দেয়া উচিত?',
+    body: 'আমার ২ বছরের ব্লাক বেঙ্গল ছাগলটির গত তিনদিন ধরে খাবারে অরুচি এবং গলার নিচে নরম ফোলা দেখা দিয়েছে। মল পরীক্ষা না করে কি কোনো ড্রেনচার খাওয়ানো নিরাপদ হবে?',
+    imageUrl: STITCH_IMAGES.blackBengalGoat,
+    imageAlt:
+      'A homestead backyard goat standing in a clean pen in Bangladesh, showing mild swelling on jaw, natural outdoor daylight.',
+    expertAnswer: {
+      name: 'Dr. Anjali Das (Upazila Livestock Officer)',
+      designation: 'DLS Bangladesh',
+      badge: 'Verified Vet Response',
+      answer:
+        '"এটি লিভার ফ্লুক (Fascioliasis) বা তীব্র ক্রিমির লক্ষণ হতে পারে। জরুরি ভিত্তিতে রক্তশূন্যতা (FAMACHA স্কোর) পরীক্ষা করুন। চিকিৎসকের পরামর্শ নিয়ে Oxyclozanide + Levamisole কম্বিনেশন ড্রেনচ দিন।"',
+    },
+    upvotes: 42,
+    comments: [
+      {
+        id: 'c-1',
+        author: 'Dr. Anjali Das',
+        role: 'Upazila Livestock Officer, DLS',
+        timestamp: '30m ago',
+        body: 'নিচের চোখের পাতার ভেতরের রং ফ্যাকাশে সাদা হয়ে গেলে অবিলম্বে আইরন ইনজেকশন ও ভিটামিন বি-কমপ্লেক্স সাপোর্ট দিন।',
+        isVerifiedExpert: true,
+      },
+      {
+        id: 'c-2',
+        author: 'Kamrul Hasan',
+        role: 'Goat Farmer, Meherpur',
+        timestamp: '18m ago',
+        body: 'আমার খামারেও বর্ষার পর এমন হয়েছিল। ডক্টরের পরামর্শে ড্রেনচ দেয়ার ৭ দিন পর ফোলা কমে গেছে।',
+      },
+    ],
+  },
+  {
+    id: 'thread-lemon-dieback',
+    category: 'Rooftop Gardening',
+    categoryType: 'plant',
+    author: 'Sumaiya Akhter',
+    location: 'Mirpur Dhaka',
+    timeAgo: '2h ago',
+    title:
+      'ছাদবাগানের কাগজি লেবু গাছের পাতা হলুদ হয়ে ঝরে যাচ্ছে এবং ডাল শুকিয়ে যাচ্ছে (Dieback)?',
+    body: 'টবের মাটির ড্রেনেজ ঠিক আছে বলে মনে হয়, কিন্তু নতুন পাতার কিনারাগুলো পুড়ে যাওয়ার মতো কালো হয়ে নিচের দিকে ডাল মরে যাচ্ছে। সমাধান জানতে চাই।',
+    imageUrl: STITCH_IMAGES.lemonTree,
+    imageAlt:
+      'Rooftop garden potted lemon tree with yellow spotted leaves and curling edges in Dhaka, Bangladesh, sunny terrace context.',
+    expertAnswer: {
+      name: 'Kazi Farhan (Horticulturist, DAE)',
+      designation: 'Department of Agricultural Extension',
+      badge: 'DAE Expert Response',
+      answer:
+        '"এটি সাইট্রাস ডাই-ব্যাক (Citrus Dieback) ছত্রাকের আক্রমণ। শুকনো আক্রান্ত ডাল ২ ইঞ্চি সুস্থ অংশসহ কেটে প্রুনিং করুন এবং কাঁটা অংশে বোর্দো পেস্ট বা কপার অক্সিক্লোরাইড পেস্ট লাগিয়ে দিন।"',
+    },
+    upvotes: 29,
+    comments: [
+      {
+        id: 'c-3',
+        author: 'Kazi Farhan',
+        role: 'Horticulturist, DAE',
+        timestamp: '1h ago',
+        body: 'প্রুনিংয়ের পর পুরো গাছে কপার অক্সিক্লোরাইড (প্রতি লিটার পানিতে ২ গ্রাম) স্প্রে করবেন এবং ১ সপ্তাহ পর পাতায় জিংক সালফেট স্প্রে করুন।',
+        isVerifiedExpert: true,
+      },
+    ],
+  },
+  {
+    id: 'thread-aman-borer',
+    category: 'Field Crops • Paddy',
+    categoryType: 'plant',
+    author: 'Mizanur Rahman',
+    location: 'Bogura',
+    timeAgo: '5h ago',
+    title:
+      'আমন ধানের মাঝখানের পাতা মরে সাদা হয়ে যাচ্ছে (Dead Heart) — মাজরা পোকা দমনে কী করব?',
+    body: 'আমার ৫ বিঘা জমির আমন ধানে কুশি পর্যায়ে মাজরা পোকার আক্রমণ দেখা যাচ্ছে। পার্চিং করার পরেও কিছু গাছে ডেড হার্ট দেখা দিচ্ছে।',
+    expertAnswer: {
+      name: 'Md. Tariqul Alam (SAAO, DAE)',
+      designation: 'Bogura Sadar Agriculture Office',
+      badge: 'DAE Field Specialist',
+      answer:
+        '"পার্চিং (ডাল পোঁতা) বজায় রাখুন এবং আলোক ফাঁদ ব্যবহার করুন। আক্রমণের হার ১০% ছাড়ালে কারটাপ (Cartap 50SP) বা ক্লোরানট্রানিলিপ্রোল প্রয়োগ করুন।"',
+    },
+    upvotes: 35,
+    comments: [
+      {
+        id: 'c-4',
+        author: 'Md. Tariqul Alam',
+        role: 'Sub-Assistant Agriculture Officer',
+        timestamp: '4h ago',
+        body: 'বিকেলে দানাদার কীটনাশক ছিটিয়ে জমিতে ২-৩ ইঞ্চি পানি ধরে রাখলে ভালো কাজ করে।',
+        isVerifiedExpert: true,
+      },
+    ],
+  },
+];
+
+export const PLANT_GUIDES = [
+  {
+    id: 'guide-aman-paddy',
+    name: 'Aman & Boro Paddy (BRRI dhan)',
+    nameBn: 'আমন ও বোরো ধান চাষ পদ্ধতি',
+    category: 'Field Crop',
+    season: 'Kharif-II / Rabi (Boro)',
+    districts: ['dhaka', 'mymensingh', 'rangpur', 'bogura', 'cumilla'],
+    soilPh: '5.5 – 6.8 (Clay Loam)',
+    wateringCycle: 'Alternate Wetting & Drying (AWD), 3–5 cm standing at flowering',
+    npkSchedule: 'Urea (3 splits), TSP 10kg/bigha, MOP 12kg/bigha, Gypsum 8kg/bigha',
+    organicCompost: '500 kg well-decomposed cowdung or Trichoderma compost per bigha at land prep',
+    commonSymptoms: ['fungal', 'borer', 'soil'],
+    pestPrevention: [
+      'Install 10–12 bamboo perches per bigha for predatory birds against Stem Borer.',
+      'Use Leaf Color Chart (LCC) before each Urea split to prevent Blast.',
+      'Drain water immediately if Bacterial Leaf Blight streaks appear.',
+    ],
+    summary:
+      'Complete field protocol for BRRI dhan 28, 29, 49, and 87 covering nursery bed prep, LCC nitrogen management, and integrated pest management.',
+  },
+  {
+    id: 'guide-himsagar-mango',
+    name: 'Himsagar & Amrapali Mango',
+    nameBn: 'হিমসাগর ও আম্রপালি আম পরিচর্যা',
+    category: 'Fruit Orchard',
+    season: 'Year-round / Flowering Jan–Feb',
+    districts: ['rajshahi', 'rangpur', 'khulna'],
+    soilPh: '6.0 – 7.5 (Deep Well-Drained Loam)',
+    wateringCycle: 'Halt irrigation 45 days before bud break; irrigate every 12 days post fruit-set',
+    npkSchedule: 'Mature tree: Urea 1kg, TSP 500g, MOP 600g, Boron 50g in 2 splits (Sep & May)',
+    organicCompost: '25–30 kg vermicompost + 500g neem cake around root drip line after harvest',
+    commonSymptoms: ['fungal', 'borer'],
+    pestPrevention: [
+      'Spray Imidacloprid + Mancozeb before panicle opening and at pea-stage to prevent Hopper & Anthracnose.',
+      'Bag fruits at marble stage with double-layer fruit bags for export-grade skin.',
+    ],
+    summary:
+      'Orchard calendar for Rajshahi & Satkhira mangoes covering panicle protection, hopper management, and post-harvest canopy pruning.',
+  },
+  {
+    id: 'guide-rooftop-lemon',
+    name: 'Rooftop Kagzi & Seedless Lemon',
+    nameBn: 'ছাদবাগানের কাগজি ও বারি লেবু',
+    category: 'Rooftop Vegetable',
+    season: 'All Seasons (Peak Feb–Aug)',
+    districts: ['dhaka', 'chittagong', 'cumilla', 'khulna'],
+    soilPh: '5.8 – 6.5 (Coco-peat + Garden Soil + Compost 1:2:1)',
+    wateringCycle: 'Check top 2 inches of drum soil; deep water every 2–3 days in summer',
+    npkSchedule: 'Half-drum (200L): Mustard cake liquid 100ml biweekly + TSP 20g + MOP 20g monthly',
+    organicCompost: 'Trichoderma-enriched vermicompost 1.5 kg every 45 days + crushed eggshell calcium',
+    commonSymptoms: ['fungal', 'borer', 'soil'],
+    pestPrevention: [
+      'Prune dead dieback twigs 2 inches below rot and apply Bordeaux paste.',
+      'Spray Neem Oil (5ml/L) every 15 days to deter Citrus Leaf Miner.',
+    ],
+    summary:
+      'Urban rooftop guide for 200L half-drum citrus cultivation, preventing citrus dieback, leaf miner trails, and blossom drop.',
+  },
+  {
+    id: 'guide-tomato-winter',
+    name: 'BARI Tomato (Plot & Terrace)',
+    nameBn: 'বারি টমেটো (মাঠ ও ছাদবাগান)',
+    category: 'Rooftop Vegetable',
+    season: 'Rabi (Oct – Mar) & Summer Hybrid',
+    districts: ['rajshahi', 'bogura', 'dhaka', 'cumilla', 'rangpur'],
+    soilPh: '6.0 – 7.0 (Sandy Loam with high organic matter)',
+    wateringCycle: 'Consistent moisture at root base; avoid wetting foliage late in evening',
+    npkSchedule: 'Urea 15g, TSP 25g, MOP 20g per plant split at 15, 30, and 45 DAT',
+    organicCompost: '40% vermicompost mix in pots; mulch with dry straw to prevent soil splash',
+    commonSymptoms: ['fungal', 'wilting', 'soil'],
+    pestPrevention: [
+      'Install yellow sticky traps for Whitefly (Leaf Curl Virus vector).',
+      'Apply Trichoderma viride in root zone at transplanting to block Bacterial Wilt.',
+    ],
+    summary:
+      'High-yield staking, blossom-end rot calcium prevention, and whitefly/wilt defense for both commercial winter fields and terrace grow bags.',
+  },
+  {
+    id: 'guide-potato-munshiganj',
+    name: 'Diamant & Cardinal Potato',
+    nameBn: 'ডায়মন্ড ও কার্ডিনাল আলু চাষ',
+    category: 'Field Crop',
+    season: 'Rabi (Nov – Feb)',
+    districts: ['bogura', 'rangpur', 'dhaka'],
+    soilPh: '5.5 – 6.5 (Friable Sandy Loam)',
+    wateringCycle: 'Light furrow irrigation at 20, 40, and 60 DAP; never flood ridge tops',
+    npkSchedule: 'Urea 22kg, TSP 15kg, MOP 22kg, Boron 1kg per bigha',
+    organicCompost: '1 ton decomposed cowdung + Mustard oilcake 30kg/bigha before final ploughing',
+    commonSymptoms: ['fungal', 'borer', 'wilting'],
+    pestPrevention: [
+      'Scout daily during dense morning fog; spray Mancozeb 2g/L preventively.',
+      'Earthing-up at 25 DAP protects developing tubers from Potato Tuber Moth.',
+    ],
+    summary:
+      'Precision tuber spacing, ridge irrigation, and late blight early-warning schedule tailored for Munshiganj, Bogura, and Rangpur belts.',
+  },
+];
+
+export const LIVESTOCK_PROTOCOLS = [
+  {
+    id: 'proto-cattle',
+    species: 'cattle',
+    speciesLabel: 'Dairy Cattle & Bull',
+    speciesLabelBn: 'দুগ্ধবতী গাভী ও ষাঁড়',
+    title: 'TMR Ration, Silage & Mastitis Prevention Protocol',
+    rationFormula:
+      'Per 10L milk cow: 18–22 kg Napier/German green grass + 3 kg dry rice straw + 4.5 kg balanced concentrate (Wheat bran 35%, Maize crush 30%, Mustard/Soybean cake 25%, Broken rice 7%, DCP/Salt 3%).',
+    dewormingSchedule:
+      'Every 4 months (Pre-monsoon May & Post-monsoon Oct) using Albendazole or Triclabendazole + Levamisole rotation.',
+    vaccinationChart: [
+      { ageOrPhase: '3 Months & Every 6 Mo', vaccine: 'FMD Trivalent (খুরারোগ)', route: 'Subcutaneous (SC) 2–3 ml' },
+      { ageOrPhase: '6 Months & Annual', vaccine: 'Anthrax Spore (তড়কা)', route: 'Subcutaneous 1 ml' },
+      { ageOrPhase: '6 Months & Annual (Pre-monsoon)', vaccine: 'Black Quarter (বাদলা)', route: 'Subcutaneous 5 ml' },
+      { ageOrPhase: 'Annual (Before Flood/Rain)', vaccine: 'HS (গলাফুলা)', route: 'Subcutaneous 2 ml' },
+    ],
+    biosecurityTips: [
+      'Dip teats in 0.5% Povidone-Iodine or Chlorhexidine solution for 30 seconds after every milking.',
+      'Keep cattle standing for 30 minutes post-milking by offering fresh TMR feed so teat canals close cleanly.',
+      'Quarantine newly purchased haat cattle for 21 days in a separate isolation shed.',
+    ],
+  },
+  {
+    id: 'proto-goat',
+    species: 'goat',
+    speciesLabel: 'Black Bengal Goat & Sheep',
+    speciesLabelBn: 'ব্লাক বেঙ্গল ছাগল ও ভেড়া',
+    title: 'Slatted Floor Housing, PPR Immunity & Bottle Jaw Prevention',
+    rationFormula:
+      'Per 20 kg adult goat: 2.5–3 kg jackfruit/ipil-ipil/napier leaves + 250g concentrate (Maize 40%, Wheat bran 35%, Khesari/Soybean 22%, Mineral mix 3%) + ad-lib clean water.',
+    dewormingSchedule:
+      'Every 90 days; check FAMACHA lower eyelid pallor score monthly to catch Haemonchus & Liver Fluke early.',
+    vaccinationChart: [
+      { ageOrPhase: '3 Months & Annual Booster', vaccine: 'PPR Vaccine (ছাগলের প্লেগ)', route: 'Subcutaneous 1 ml' },
+      { ageOrPhase: '4 Months & Every 6 Mo', vaccine: 'Goat Pox (ছাগলের বসন্ত)', route: 'Subcutaneous 1 ml' },
+      { ageOrPhase: '6 Months & Annual', vaccine: 'Enterotoxemia (ET)', route: 'Subcutaneous 2 ml' },
+    ],
+    biosecurityTips: [
+      'House goats on elevated bamboo/plastic slatted floors (1.5 ft above ground) to prevent pneumonia and foot-rot.',
+      'Avoid grazing on low marshy fields early morning when snail-borne liver fluke larvae peak.',
+    ],
+  },
+  {
+    id: 'proto-poultry',
+    species: 'poultry',
+    speciesLabel: 'Broiler, Layer & Sonali',
+    speciesLabelBn: 'ব্রয়লার, লেয়ার ও সোনালী মুরগি',
+    title: 'Day-Old Chick Brooding & Newcastle/Gumboro Immunization',
+    rationFormula:
+      'Broiler Starter (Days 1–14): 22% CP crumble • Grower (Days 15–24): 20% CP • Finisher (Day 25+): 18.5% CP. Ensure 24-hour clean water with Vitamin C during summer heat.',
+    dewormingSchedule:
+      'For Sonali/Layer flocks: Piperazine or Levamisole at Day 45 and every 60 days thereafter in drinking water.',
+    vaccinationChart: [
+      { ageOrPhase: 'Day 3–5', vaccine: 'BCRDV (রানিক্ষেত)', route: '1 Drop in Eye' },
+      { ageOrPhase: 'Day 10–12', vaccine: 'Gumboro (IBD Live)', route: 'Eye Drop / Drinking Water' },
+      { ageOrPhase: 'Day 18–20', vaccine: 'Gumboro Booster', route: 'Drinking Water' },
+      { ageOrPhase: 'Day 21–24', vaccine: 'BCRDV Booster / LaSota', route: 'Eye Drop / Drinking Water' },
+    ],
+    biosecurityTips: [
+      'Maintain brooder guard temperature at 95°F (35°C) in Week 1, reducing 5°F each week.',
+      'Turn rice-husk litter daily and remove wet patches under drinkers to avoid Coccidiosis and Ammonia blindness.',
+    ],
+  },
+  {
+    id: 'proto-companion',
+    species: 'companion',
+    speciesLabel: 'Cats & Dogs',
+    speciesLabelBn: 'পোষা বিড়াল ও কুকুর',
+    title: 'Core Urban Pet Vaccination, Deworming & Heatstroke Care',
+    rationFormula:
+      'Adult Cats: 70% moisture-rich boiled fish/chicken (no onion/garlic/salt) + balanced taurine kibble. Dogs: Balanced commercial diet or boiled lean meat, rice, pumpkin & carrots.',
+    dewormingSchedule:
+      'Kittens/Puppies: Every 2 weeks until 12 weeks, monthly until 6 months, then every 3 months with Praziquantel + Pyrantel.',
+    vaccinationChart: [
+      { ageOrPhase: '8 Weeks & 12 Weeks', vaccine: 'Cat Flu/Panleukopenia (FVRCP) or Dog DHPPiL', route: 'Subcutaneous 1 ml' },
+      { ageOrPhase: '12–16 Weeks & Annual', vaccine: 'Anti-Rabies Vaccine', route: 'Subcutaneous 1 ml' },
+    ],
+    biosecurityTips: [
+      'Never administer human Paracetamol/Napa to cats—it is fatally toxic to feline livers.',
+      'Keep indoor-outdoor pets protected against ticks and fleas monthly to prevent Babesiosis.',
+    ],
+  },
+];
+
+export const SYMPTOM_TRIAGE_DB = [
+  {
+    id: 'tri-1',
+    domain: 'plant',
+    subject: 'Paddy / Rice',
+    symptomKey: 'fungal',
+    symptomLabel: 'Longitudinal yellow/straw stripes from leaf tips',
+    probableCondition: 'Bacterial Leaf Blight (Xanthomonas oryzae)',
+    severity: 'Urgent',
+    firstAid: 'Drain excess field water immediately and pause all Urea fertilizer.',
+    recommendedAction: 'Apply 5kg MOP/bigha and spray Copper Hydroxide (2g/L) or Bismerthiazol.',
+    dlsOrDaeRef: 'DAE Rice Pathology Protocol #14',
+  },
+  {
+    id: 'tri-2',
+    domain: 'plant',
+    subject: 'Potato / Tomato',
+    symptomKey: 'fungal',
+    symptomLabel: 'Water-soaked dark spots with white mold under leaf',
+    probableCondition: 'Late Blight (Phytophthora infestans)',
+    severity: 'Urgent',
+    firstAid: 'Remove heavily blighted lower leaves and halt morning irrigation.',
+    recommendedAction: 'Spray Mancozeb 72% WP (2g/L) or Metalaxyl+Mancozeb immediately.',
+    dlsOrDaeRef: 'BARI Tuber Crop Advisory',
+  },
+  {
+    id: 'tri-3',
+    domain: 'plant',
+    subject: 'Lemon / Mango / Brinjal',
+    symptomKey: 'wilting',
+    symptomLabel: 'Sudden green wilting or twig dieback from top',
+    probableCondition: 'Bacterial Wilt or Citrus Dieback',
+    severity: 'Moderate',
+    firstAid: 'Cut dried twig 2 inches into healthy green wood; check stem vascular browning.',
+    recommendedAction: 'Seal cut with Bordeaux paste; drench soil with Trichoderma bio-agent.',
+    dlsOrDaeRef: 'DAE Horticulture Guide #09',
+  },
+  {
+    id: 'tri-4',
+    domain: 'animal',
+    subject: 'Cattle / Buffalo',
+    symptomKey: 'salivation',
+    symptomLabel: 'Heavy ropy salivation, fever, hoof & tongue blisters',
+    probableCondition: 'Foot-and-Mouth Disease (FMD / খুরারোগ)',
+    severity: 'Urgent',
+    firstAid: 'Isolate animal immediately; rinse mouth with 2% baking soda or KMnO4.',
+    recommendedAction: 'Call 16123 or book instant DVM video consult for secondary mastitis care.',
+    dlsOrDaeRef: 'DLS Biosecurity Dispatch #01',
+  },
+  {
+    id: 'tri-5',
+    domain: 'animal',
+    subject: 'Black Bengal Goat',
+    symptomKey: 'swelling',
+    symptomLabel: 'Soft swelling under jaw (Bottle Jaw) & pale inner eyelids',
+    probableCondition: 'Severe Haemonchosis / Liver Fluke (Fascioliasis)',
+    severity: 'Urgent',
+    firstAid: 'Check lower eyelid color (FAMACHA) and feed high-protein concentrate.',
+    recommendedAction: 'Consult DVM for Oxyclozanide + Levamisole drench + Iron/B-complex.',
+    dlsOrDaeRef: 'DLS Ruminant Protocol #07',
+  },
+  {
+    id: 'tri-6',
+    domain: 'animal',
+    subject: 'Broiler / Layer Poultry',
+    symptomKey: 'respiratory',
+    symptomLabel: 'Gasping, greenish diarrhea, twisted neck',
+    probableCondition: 'Newcastle Disease (রানিক্ষেত) Suspected',
+    severity: 'Urgent',
+    firstAid: 'Quarantine shed, apply footbath, isolate sick birds immediately.',
+    recommendedAction: 'Book instant Avian Vet consult; verify BCRDV/LaSota booster history.',
+    dlsOrDaeRef: 'DLS Avian Emergency #03',
+  },
+];
+
+export const DISTRICT_OPTIONS = [
+  { value: '', label: 'All 64 Districts' },
+  { value: 'dhaka', label: 'Dhaka (ঢাকা)' },
+  { value: 'mymensingh', label: 'Mymensingh (ময়মনসিংহ)' },
+  { value: 'rajshahi', label: 'Rajshahi (রাজশাহী)' },
+  { value: 'rangpur', label: 'Rangpur (রংপুর)' },
+  { value: 'chittagong', label: 'Chittagong (চট্টগ্রাম)' },
+  { value: 'khulna', label: 'Khulna (খুলনা)' },
+  { value: 'bogura', label: 'Bogura (বগুড়া)' },
+  { value: 'cumilla', label: 'Cumilla (কুমিল্লা)' },
+  { value: 'sylhet', label: 'Sylhet (সিলেট)' },
+];
