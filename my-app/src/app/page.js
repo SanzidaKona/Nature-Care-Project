@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 "use client";
+
 import React, { useEffect, useState } from 'react';
 import {
   BIOSECURITY_ALERTS,
@@ -16,7 +17,7 @@ import { PlantGuidesView } from './components/PlantGuidesView';
 import { LivestockView } from './components/LivestockView';
 import { SymptomCheckerView } from './components/SymptomCheckerView';
 import { VetDirectoryView } from './components/VetDirectoryView';
-import { CommunityQAView } from './components/CommunityQAView';
+
 import {
   AlertProtocolModal,
   AskQuestionModal,
@@ -25,6 +26,7 @@ import {
   ThreadDetailModal,
   VideoConsultModal,
 } from './components/Modals';
+
 
 const THREADS_STORAGE_KEY = 'naturecare_community_threads_v1';
 const UPVOTES_STORAGE_KEY = 'naturecare_upvoted_ids_v1';

@@ -1,43 +1,39 @@
+"use client";
+import Link from 'next/link';
 import React, { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { STITCH_IMAGES } from '../data/naturecareData';
 import { SafeImage } from './SafeImage';
 
 const NAV_ITEMS = [
-  { path: 'home', labelEn: 'Home', labelBn: 'হোম' },
-  { path: 'plant-guides', labelEn: 'Plant Guides', labelBn: 'উদ্ভিদ নির্দেশিকা' },
-  { path: 'animal-and-livestock', labelEn: 'Animal & Livestock', labelBn: 'প্রাণিসম্পদ' },
-  { path: 'disease-symptom-checker', labelEn: 'Disease Symptom Checker', labelBn: 'রোগ নির্ণয়' },
-  { path: 'find-vet-doctors', labelEn: 'Find Vet Doctors', labelBn: 'ভেট ডাক্তার' },
-  { path: 'community-qa', labelEn: 'Community Q&A', labelBn: 'কমিউনিটি প্রশ্ন' },
+  { href: '/', labelEn: 'Home', labelBn: 'হোম' },
+  { href: '/plant-guides', labelEn: 'Plant Guides', labelBn: 'উদ্ভিদ নির্দেশিকা' },
+  { href: '/animal-and-livestock', labelEn: 'Animal & Livestock', labelBn: 'প্রাণিসম্পদ' },
+  { href: '/disease-symptom-checker', labelEn: 'Disease Symptom Checker', labelBn: 'রোগ নির্ণয়' },
+  { href: '/find-vet-doctors', labelEn: 'Find Vet Doctors', labelBn: 'ভেট ডাক্তার' },
+  { href: '/community', labelEn: 'Community Q&A', labelBn: 'কমিউনিটি প্রশ্ন' },
 ];
 
 export const Header = ({
-  activeRoute,
-  onNavigate,
-  language,
-  onToggleLanguage,
-  onOpenAskModal,
-  alerts,
-  onSelectAlert,
+  language = 'en',
+  onToggleLanguage = () => {},
+  alerts = [],
+  onSelectAlert = () => {},
 }) => {
+  const pathname = usePathname();
   const [notifOpen, setNotifOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
       <div className="h-20 w-full px-4 md:px-8 flex items-center justify-between gap-4">
-        <button
-          type="button"
-          onClick={() => {
-            onNavigate('home');
-            setMobileMenuOpen(false);
-          }}
+        <Link
+          href="/"
+          onClick={() => setMobileMenuOpen(false)}
           className="flex items-center gap-2 shrink-0 text-left focus-visible:outline-2 focus-visible:outline-primary rounded-lg"
         >
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-50 to-indigo-50 flex items-center justify-center border border-emerald-100 shrink-0">
-            <span className="material-symbols-outlined text-primary text-[22px]">
-              eco
-            </span>
+            <span className="material-symbols-outlined text-primary text-[22px]">eco</span>
           </div>
           <div className="flex flex-col">
             <span className="font-display text-[1.25rem] font-bold text-primary leading-tight tracking-tight whitespace-nowrap">
@@ -49,25 +45,24 @@ export const Header = ({
                 : 'Digital Care for Plants & Animals'}
             </span>
           </div>
-        </button>
+        </Link>
 
         <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-6">
           {NAV_ITEMS.map((item) => {
-            const isActive = activeRoute === item.path;
+            const isActive = pathname === item.href;
             return (
-              <button
-                key={item.path}
-                type="button"
+              <Link
+                key={item.href}
+                href={item.href}
                 aria-current={isActive ? 'page' : undefined}
-                onClick={() => onNavigate(item.path)}
-                className={`text-sm transition-colors py-1 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-primary ${
+                className={`text-sm transition-colors py-1 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-primary ${
                   isActive
                     ? 'text-primary font-bold border-b-2 border-primary'
                     : 'font-semibold text-on-surface-variant hover:text-on-surface'
                 }`}
               >
                 {language === 'bn' ? item.labelBn : item.labelEn}
-              </button>
+              </Link>
             );
           })}
         </nav>
@@ -94,13 +89,12 @@ export const Header = ({
             {language === 'bn' ? 'EN / বাংলা' : 'বাংলা / EN'}
           </button>
 
-          <button
-            type="button"
-            onClick={onOpenAskModal}
+          <Link
+            href="/community"
             className="inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-primary-container text-on-primary text-xs md:text-sm font-semibold hover:bg-primary transition-all shadow-[0_1px_2px_rgba(0,0,0,0.05)] whitespace-nowrap shrink-0 cursor-pointer"
           >
             {language === 'bn' ? 'প্রশ্ন করুন' : 'Ask Question'}
-          </button>
+          </Link>
 
           <div className="relative">
             <button
@@ -150,9 +144,8 @@ export const Header = ({
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('find-vet-doctors')}
+          <Link
+            href="/find-vet-doctors"
             className="hidden sm:flex items-center gap-1.5 pl-1 hover:opacity-90 transition-opacity cursor-pointer"
             title="View Veterinarian Roster"
           >
@@ -173,7 +166,7 @@ export const Header = ({
             <span className="material-symbols-outlined text-on-surface-variant text-[18px]">
               expand_more
             </span>
-          </button>
+          </Link>
 
           <button
             type="button"
@@ -191,23 +184,20 @@ export const Header = ({
       {mobileMenuOpen && (
         <div className="xl:hidden bg-surface-container-lowest border-t border-surface-container px-4 py-3 space-y-1 shadow-lg">
           {NAV_ITEMS.map((item) => {
-            const isActive = activeRoute === item.path;
+            const isActive = pathname === item.href;
             return (
-              <button
-                key={item.path}
-                type="button"
-                onClick={() => {
-                  onNavigate(item.path);
-                  setMobileMenuOpen(false);
-                }}
-                className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
                   isActive
                     ? 'bg-primary-fixed/50 text-primary'
                     : 'text-on-surface-variant hover:bg-surface-container-low'
                 }`}
               >
                 {language === 'bn' ? item.labelBn : item.labelEn}
-              </button>
+              </Link>
             );
           })}
           <a

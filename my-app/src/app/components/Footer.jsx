@@ -1,10 +1,11 @@
+"use client";
 import React from 'react';
+import Link from 'next/link';
 
 export const Footer = ({
-  language,
-  onNavigate,
-  onOpenAskModal,
-  onOpenInfoModal,
+  language = 'en',
+  onOpenAskModal = () => {},
+  onOpenInfoModal = () => {},
 }) => {
   return (
     <footer className="w-full bg-surface-container-low text-on-surface-variant pt-12 pb-8 shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
@@ -19,7 +20,7 @@ export const Footer = ({
             </div>
             <p className="text-sm text-on-surface-variant max-w-md leading-relaxed">
               {language === 'bn'
-                ? 'বাংলাদেশের ৬৪টি জেলার কৃষক, খামারি, পোষা প্রাণীর অভিভাবক ও ছাদবাগানিদের জন্য রিমোট টেলিহেলথ, ভেরিফায়েড ভেট নেটওয়ার্ক এবং ফসলের রোগ নির্ণয় সেবা।'
+                ? 'বাংলাদেশের ৬৪টি জেলার কৃষক, খামারি, পোষা প্রাণীর অভিভাবক ও ছাদবাগানিদের জন্য রিমোট টেলিহেলথ, ভেরিফায়েড ভেট নেটওয়ার্ক এবং ফসলের রোগ নির্ণয় সেবা।'
                 : 'Empowering farmers, homesteaders, pet parents, and commercial horticulturists across all 64 districts in Bangladesh. Combining remote telehealth, verified vet networks, and AI-assisted botanical diagnostic workflows.'}
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -45,40 +46,24 @@ export const Footer = ({
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('plant-guides')}
-                  className="hover:text-primary transition-colors text-left cursor-pointer"
-                >
+                <Link href="/plant-guides" className="hover:text-primary transition-colors">
                   Plant &amp; Crop Care
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('animal-and-livestock')}
-                  className="hover:text-primary transition-colors text-left cursor-pointer"
-                >
+                <Link href="/animal-and-livestock" className="hover:text-primary transition-colors">
                   Livestock &amp; Dairy Welfare
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('disease-symptom-checker')}
-                  className="hover:text-primary transition-colors text-left cursor-pointer"
-                >
+                <Link href="/disease-symptom-checker" className="hover:text-primary transition-colors">
                   Symptom Checker Library
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('find-vet-doctors')}
-                  className="hover:text-primary transition-colors text-left cursor-pointer"
-                >
+                <Link href="/find-vet-doctors" className="hover:text-primary transition-colors">
                   Telehealth Video Appts
-                </button>
+                </Link>
               </li>
             </ul>
           </div>
@@ -89,22 +74,14 @@ export const Footer = ({
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('community-qa')}
-                  className="hover:text-primary transition-colors text-left cursor-pointer"
-                >
+                <Link href="/community" className="hover:text-primary transition-colors">
                   Farmer-Expert Forum
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={onOpenAskModal}
-                  className="hover:text-primary transition-colors text-left cursor-pointer"
-                >
+                <Link href="/community" className="hover:text-primary transition-colors">
                   Ask Digital Question
-                </button>
+                </Link>
               </li>
               <li>
                 <button
@@ -116,13 +93,9 @@ export const Footer = ({
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('find-vet-doctors')}
-                  className="hover:text-primary transition-colors text-left cursor-pointer"
-                >
+                <Link href="/find-vet-doctors" className="hover:text-primary transition-colors">
                   Verified Practitioner Roster
-                </button>
+                </Link>
               </li>
             </ul>
           </div>

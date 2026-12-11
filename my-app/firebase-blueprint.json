@@ -1,0 +1,380 @@
+{
+  "entities": {
+    "Question": {
+      "title": "Question",
+      "description": "A community Q&A diagnostic thread posted by a farmer, gardener, or pet parent.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the question author."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Public display name of the author."
+        },
+        "authorRole": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Community role descriptor such as Dairy Farmer or Rooftop Gardener."
+        },
+        "authorDistrict": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Display name of the author's district in Bangladesh."
+        },
+        "authorAvatar": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional avatar URL."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 220,
+          "description": "Summary headline of the animal or plant symptom."
+        },
+        "body": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 4000,
+          "description": "Detailed clinical or growth observation."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["plant", "cattle", "poultry", "goat", "pet", "garden", "fisheries", "other"],
+          "description": "Agricultural or veterinary category."
+        },
+        "district": {
+          "type": "string",
+          "enum": ["bogura", "mymensingh", "jessore", "sirajganj", "dhaka", "cumilla", "rangpur", "sylhet", "barishal"],
+          "description": "District key in Bangladesh."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 8 hashtag labels without leading #."
+        },
+        "photoUrls": {
+          "type": "array",
+          "description": "Up to 4 symptom photograph URLs."
+        },
+        "isUrgent": {
+          "type": "boolean",
+          "description": "Whether urgent DVM triage review is requested."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "archived"],
+          "description": "Visibility state of the forum thread."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "answered", "resolved"],
+          "description": "Consultation lifecycle status."
+        },
+        "hasVerifiedAnswer": {
+          "type": "boolean",
+          "description": "True when an admin or verified practitioner marks an official advisory."
+        },
+        "upvoteCount": {
+          "type": "number",
+          "description": "Total upvote count synchronized with the upvotes subcollection."
+        },
+        "replyCount": {
+          "type": "number",
+          "description": "Total reply count synchronized with the replies subcollection."
+        },
+        "lastReplyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID of the most recent reply for atomic synchronization."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "authorRole",
+        "authorDistrict",
+        "title",
+        "body",
+        "category",
+        "district",
+        "tags",
+        "photoUrls",
+        "isUrgent",
+        "visibility",
+        "status",
+        "hasVerifiedAnswer",
+        "upvoteCount",
+        "replyCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Reply": {
+      "title": "Reply",
+      "description": "A peer farmer comment or follow-up reply under a question thread.",
+      "type": "object",
+      "properties": {
+        "questionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent question document ID."
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the reply author."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Display name of the responder."
+        },
+        "authorRole": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Role or district qualification label."
+        },
+        "authorAvatar": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional avatar URL."
+        },
+        "body": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 3000,
+          "description": "Reply text body."
+        },
+        "isVerifiedExpert": {
+          "type": "boolean",
+          "description": "Verified practitioner status (only true when set by an admin)."
+        },
+        "expertBadge": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Verified badge label."
+        },
+        "helpfulCount": {
+          "type": "number",
+          "description": "Count of helpful votes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "questionId",
+        "authorId",
+        "authorName",
+        "authorRole",
+        "body",
+        "isVerifiedExpert",
+        "expertBadge",
+        "helpfulCount",
+        "createdAt"
+      ]
+    },
+    "Upvote": {
+      "title": "Upvote",
+      "description": "Idempotent upvote marker per user per question.",
+      "type": "object",
+      "properties": {
+        "questionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["questionId", "userId", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User community profile without PII fields.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "roleLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "district": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "points": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "roleLabel", "district", "points", "createdAt", "updatedAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Saved reference thread for a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "questionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 220
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "questionId", "title", "createdAt"]
+    },
+    "TelehealthBooking": {
+      "title": "TelehealthBooking",
+      "description": "Emergency or scheduled video consultation booking with a verified DLS vet or DAE agronomist.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "doctorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "doctorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "questionId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "slotLabel": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "status": {
+          "type": "string",
+          "enum": ["scheduled", "cancelled", "completed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "doctorId", "doctorName", "slotLabel", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "Community Q&A consultation threads."
+    },
+    "/questions/{questionId}/replies/{replyId}": {
+      "schema": { "$ref": "#/entities/Reply" },
+      "description": "Replies nested under a community question."
+    },
+    "/questions/{questionId}/upvotes/{voterId}": {
+      "schema": { "$ref": "#/entities/Upvote" },
+      "description": "Per-user upvote records synchronized atomically with Question.upvoteCount."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-scoped community profile documents."
+    },
+    "/users/{userId}/bookmarks/{questionId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "User-saved forum thread bookmarks."
+    },
+    "/telehealthBookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/TelehealthBooking" },
+      "description": "User-owned veterinary telehealth appointments."
+    }
+  }
+}

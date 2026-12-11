@@ -1,0 +1,6 @@
+{
+  "name": "NatureCare",
+  "description": "Digital Care for Plants & Animals — Community Q&A Forum, Crop & Livestock Triage, and Veterinary Telehealth across 64 Districts of Bangladesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
