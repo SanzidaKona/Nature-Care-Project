@@ -13,7 +13,7 @@ import {
 } from "../data/signin/mockClinicalData.js";
 import { TRANSLATIONS } from "../data/signin/translations.js";
 
-export default function SignInPage() {
+export default function App() {
   const [language, setLanguage] = useState("en");
   const [selectedRole, setSelectedRole] = useState("farmer");
   const [appMode, setAppMode] = useState("auth");

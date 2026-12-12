@@ -6,7 +6,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { STITCH_IMAGES } from "../data/naturecareData";
 import { SafeImage } from "./SafeImage";
 
-const STORAGE_SESSION_KEY = "naturecare_active_user_v1";
+const PRIMARY_SESSION_KEY = "naturecare_user_session_v1";
+const LEGACY_SESSION_KEY = "naturecare_active_user_v1";
 
 const NAV_ITEMS = [
   { href: "/", labelEn: "Home", labelBn: "হোম" },
@@ -15,6 +16,7 @@ const NAV_ITEMS = [
   { href: "/disease-symptom-checker", labelEn: "Disease Symptom Checker", labelBn: "রোগ নির্ণয়" },
   { href: "/find-vet-doctors", labelEn: "Find Vet Doctors", labelBn: "ভেট ডাক্তার" },
   { href: "/community", labelEn: "Community Q&A", labelBn: "কমিউনিটি প্রশ্ন" },
+  
 ];
 
 function getInitials(name) {
@@ -25,6 +27,24 @@ function getInitials(name) {
   if (parts.length === 0) return "NC";
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+function readStoredSession() {
+  if (typeof window === "undefined") return null;
+  for (const key of [PRIMARY_SESSION_KEY, LEGACY_SESSION_KEY]) {
+    try {
+      const raw = window.localStorage.getItem(key);
+      if (raw && raw !== "null") {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          return parsed;
+        }
+      }
+    } catch {
+      // ignore storage read error
+    }
+  }
+  return null;
 }
 
 export const Header = ({
@@ -51,16 +71,7 @@ export const Header = ({
 
   useEffect(() => {
     const syncSession = () => {
-      try {
-        const raw = window.localStorage.getItem(STORAGE_SESSION_KEY);
-        if (raw && raw !== "null") {
-          setActiveUser(JSON.parse(raw));
-        } else {
-          setActiveUser(null);
-        }
-      } catch {
-        setActiveUser(null);
-      }
+      setActiveUser(readStoredSession());
     };
 
     syncSession();
@@ -70,11 +81,12 @@ export const Header = ({
       window.removeEventListener("storage", syncSession);
       window.removeEventListener("focus", syncSession);
     };
-  }, []);
+  }, [pathname]);
 
   const handleSignOut = () => {
     try {
-      window.localStorage.removeItem(STORAGE_SESSION_KEY);
+      window.localStorage.removeItem(PRIMARY_SESSION_KEY);
+      window.localStorage.removeItem(LEGACY_SESSION_KEY);
     } catch {
       // ignore error
     }
@@ -263,6 +275,13 @@ export const Header = ({
 
                 {menuOpen && (
                   <div className="absolute right-0 top-12 z-50 w-52 rounded-xl bg-surface-container-lowest shadow-lg border border-outline-variant/30 p-1.5 flex flex-col gap-1">
+                    <Link
+                      href="/admin-dashboard"
+                      onClick={() => setMenuOpen(false)}
+                      className="px-3 py-2 rounded-lg text-xs font-bold text-primary hover:bg-surface-container"
+                    >
+                      {isBn ? "অ্যাডমিন ড্যাশবোর্ড" : "Admin Dashboard"}
+                    </Link>
                     <Link
                       href="/find-vet-doctors"
                       onClick={() => setMenuOpen(false)}
