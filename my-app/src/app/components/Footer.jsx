@@ -1,12 +1,15 @@
 "use client";
-import React from 'react';
-import Link from 'next/link';
+
+import React from "react";
+import Link from "next/link";
 
 export const Footer = ({
-  language = 'en',
+  language = "en",
   onOpenAskModal = () => {},
   onOpenInfoModal = () => {},
 }) => {
+  const isBn = language === "bn";
+
   return (
     <footer className="w-full bg-surface-container-low text-on-surface-variant pt-12 pb-8 shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
       <div className="w-full max-w-7xl mx-auto px-4 md:px-8">
@@ -19,9 +22,9 @@ export const Footer = ({
               </span>
             </div>
             <p className="text-sm text-on-surface-variant max-w-md leading-relaxed">
-              {language === 'bn'
-                ? 'বাংলাদেশের ৬৪টি জেলার কৃষক, খামারি, পোষা প্রাণীর অভিভাবক ও ছাদবাগানিদের জন্য রিমোট টেলিহেলথ, ভেরিফায়েড ভেট নেটওয়ার্ক এবং ফসলের রোগ নির্ণয় সেবা।'
-                : 'Empowering farmers, homesteaders, pet parents, and commercial horticulturists across all 64 districts in Bangladesh. Combining remote telehealth, verified vet networks, and AI-assisted botanical diagnostic workflows.'}
+              {isBn
+                ? "বাংলাদেশের ৬৪টি জেলার কৃষক, খামারি, পোষা প্রাণীর অভিভাবক ও ছাদবাগানিদের জন্য রিমোট টেলিহেলথ, ভেরিফায়েড ভেট নেটওয়ার্ক এবং ফসলের রোগ নির্ণয় সেবা।"
+                : "Empowering farmers, homesteaders, pet parents, and commercial horticulturists across all 64 districts in Bangladesh. Combining remote telehealth, verified vet networks, and AI-assisted botanical diagnostic workflows."}
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest text-on-surface text-xs font-semibold shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
@@ -29,6 +32,7 @@ export const Footer = ({
                 <span>64-District AgroVet Network</span>
               </span>
               <a
+                suppressHydrationWarning
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary text-xs font-semibold hover:bg-tertiary transition-colors"
                 href="https://wa.me/8801700000000"
                 target="_blank"
@@ -46,22 +50,38 @@ export const Footer = ({
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/plant-guides" className="hover:text-primary transition-colors">
+                <Link
+                  href="/plant-guides"
+                  suppressHydrationWarning
+                  className="hover:text-primary transition-colors"
+                >
                   Plant &amp; Crop Care
                 </Link>
               </li>
               <li>
-                <Link href="/animal-and-livestock" className="hover:text-primary transition-colors">
+                <Link
+                  href="/animal-and-livestock"
+                  suppressHydrationWarning
+                  className="hover:text-primary transition-colors"
+                >
                   Livestock &amp; Dairy Welfare
                 </Link>
               </li>
               <li>
-                <Link href="/disease-symptom-checker" className="hover:text-primary transition-colors">
+                <Link
+                  href="/disease-symptom-checker"
+                  suppressHydrationWarning
+                  className="hover:text-primary transition-colors"
+                >
                   Symptom Checker Library
                 </Link>
               </li>
               <li>
-                <Link href="/find-vet-doctors" className="hover:text-primary transition-colors">
+                <Link
+                  href="/find-vet-doctors"
+                  suppressHydrationWarning
+                  className="hover:text-primary transition-colors"
+                >
                   Telehealth Video Appts
                 </Link>
               </li>
@@ -74,26 +94,40 @@ export const Footer = ({
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/community" className="hover:text-primary transition-colors">
+                <Link
+                  href="/community"
+                  suppressHydrationWarning
+                  className="hover:text-primary transition-colors"
+                >
                   Farmer-Expert Forum
-                </Link>
-              </li>
-              <li>
-                <Link href="/community" className="hover:text-primary transition-colors">
-                  Ask Digital Question
                 </Link>
               </li>
               <li>
                 <button
                   type="button"
-                  onClick={() => onOpenInfoModal('guidelines')}
+                  suppressHydrationWarning
+                  onClick={onOpenAskModal}
+                  className="hover:text-primary transition-colors text-left cursor-pointer"
+                >
+                  Ask Digital Question
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  suppressHydrationWarning
+                  onClick={() => onOpenInfoModal("guidelines")}
                   className="hover:text-primary transition-colors text-left cursor-pointer"
                 >
                   Community Guidelines
                 </button>
               </li>
               <li>
-                <Link href="/find-vet-doctors" className="hover:text-primary transition-colors">
+                <Link
+                  href="/find-vet-doctors"
+                  suppressHydrationWarning
+                  className="hover:text-primary transition-colors"
+                >
                   Verified Practitioner Roster
                 </Link>
               </li>
@@ -108,6 +142,7 @@ export const Footer = ({
               <p className="text-on-surface font-semibold">Krishi / Vet Call Center:</p>
               <a
                 href="tel:16123"
+                suppressHydrationWarning
                 className="text-secondary font-bold text-sm hover:underline inline-block"
               >
                 16123 (Toll Free)
@@ -121,25 +156,28 @@ export const Footer = ({
         </div>
 
         <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-on-surface-variant text-xs font-medium">
-          <p>Copyright © 2025 NatureCare Digital. All rights reserved. Across 64 Districts, Bangladesh.</p>
+          <p>Copyright © 2026 NatureCare Digital. All rights reserved. Across 64 Districts, Bangladesh.</p>
           <div className="flex items-center gap-6">
             <button
               type="button"
-              onClick={() => onOpenInfoModal('privacy')}
+              suppressHydrationWarning
+              onClick={() => onOpenInfoModal("privacy")}
               className="hover:text-on-surface transition-colors cursor-pointer"
             >
               Privacy Policy
             </button>
             <button
               type="button"
-              onClick={() => onOpenInfoModal('terms')}
+              suppressHydrationWarning
+              onClick={() => onOpenInfoModal("terms")}
               className="hover:text-on-surface transition-colors cursor-pointer"
             >
               Terms of Veterinary Service
             </button>
             <button
               type="button"
-              onClick={() => onOpenInfoModal('security')}
+              suppressHydrationWarning
+              onClick={() => onOpenInfoModal("security")}
               className="hover:text-on-surface transition-colors cursor-pointer"
             >
               Security &amp; Data Protection
