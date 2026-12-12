@@ -1,34 +1,97 @@
 "use client";
-import Link from 'next/link';
-import React, { useState } from 'react';
-import { usePathname } from 'next/navigation';
-import { STITCH_IMAGES } from '../data/naturecareData';
-import { SafeImage } from './SafeImage';
+
+import Link from "next/link";
+import React, { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { STITCH_IMAGES } from "../data/naturecareData";
+import { SafeImage } from "./SafeImage";
+
+const STORAGE_SESSION_KEY = "naturecare_active_user_v1";
 
 const NAV_ITEMS = [
-  { href: '/', labelEn: 'Home', labelBn: 'হোম' },
-  { href: '/plant-guides', labelEn: 'Plant Guides', labelBn: 'উদ্ভিদ নির্দেশিকা' },
-  { href: '/animal-and-livestock', labelEn: 'Animal & Livestock', labelBn: 'প্রাণিসম্পদ' },
-  { href: '/disease-symptom-checker', labelEn: 'Disease Symptom Checker', labelBn: 'রোগ নির্ণয়' },
-  { href: '/find-vet-doctors', labelEn: 'Find Vet Doctors', labelBn: 'ভেট ডাক্তার' },
-  { href: '/community', labelEn: 'Community Q&A', labelBn: 'কমিউনিটি প্রশ্ন' },
+  { href: "/", labelEn: "Home", labelBn: "হোম" },
+  { href: "/plant-guides", labelEn: "Plant Guides", labelBn: "উদ্ভিদ নির্দেশিকা" },
+  { href: "/animal-and-livestock", labelEn: "Animal & Livestock", labelBn: "প্রাণিসম্পদ" },
+  { href: "/disease-symptom-checker", labelEn: "Disease Symptom Checker", labelBn: "রোগ নির্ণয়" },
+  { href: "/find-vet-doctors", labelEn: "Find Vet Doctors", labelBn: "ভেট ডাক্তার" },
+  { href: "/community", labelEn: "Community Q&A", labelBn: "কমিউনিটি প্রশ্ন" },
 ];
 
+function getInitials(name) {
+  const parts = String(name || "NC")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (parts.length === 0) return "NC";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
 export const Header = ({
-  language = 'en',
+  language = "en",
   onToggleLanguage = () => {},
   alerts = [],
   onSelectAlert = () => {},
 }) => {
   const pathname = usePathname();
+  const router = useRouter();
   const [notifOpen, setNotifOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeUser, setActiveUser] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const safeAlerts = Array.isArray(alerts) ? alerts : [];
+  const isBn = language === "bn";
+
+  useEffect(() => {
+    setNotifOpen(false);
+    setMobileMenuOpen(false);
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const syncSession = () => {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_SESSION_KEY);
+        if (raw && raw !== "null") {
+          setActiveUser(JSON.parse(raw));
+        } else {
+          setActiveUser(null);
+        }
+      } catch {
+        setActiveUser(null);
+      }
+    };
+
+    syncSession();
+    window.addEventListener("storage", syncSession);
+    window.addEventListener("focus", syncSession);
+    return () => {
+      window.removeEventListener("storage", syncSession);
+      window.removeEventListener("focus", syncSession);
+    };
+  }, []);
+
+  const handleSignOut = () => {
+    try {
+      window.localStorage.removeItem(STORAGE_SESSION_KEY);
+    } catch {
+      // ignore error
+    }
+    setActiveUser(null);
+    setMenuOpen(false);
+    router.push("/register-account");
+  };
+
+  const displayName =
+    activeUser?.fullName || activeUser?.name || activeUser?.nameBn || "My Account";
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
       <div className="h-20 w-full px-4 md:px-8 flex items-center justify-between gap-4">
         <Link
           href="/"
+          suppressHydrationWarning
           onClick={() => setMobileMenuOpen(false)}
           className="flex items-center gap-2 shrink-0 text-left focus-visible:outline-2 focus-visible:outline-primary rounded-lg"
         >
@@ -40,9 +103,9 @@ export const Header = ({
               NatureCare
             </span>
             <span className="text-[11px] text-on-surface-variant font-medium whitespace-nowrap hidden sm:block">
-              {language === 'bn'
-                ? 'উদ্ভিদ ও প্রাণীর ডিজিটাল সেবা'
-                : 'Digital Care for Plants & Animals'}
+              {isBn
+                ? "উদ্ভিদ ও প্রাণীর ডিজিটাল সেবা"
+                : "Digital Care for Plants & Animals"}
             </span>
           </div>
         </Link>
@@ -54,14 +117,15 @@ export const Header = ({
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={isActive ? 'page' : undefined}
+                suppressHydrationWarning
+                aria-current={isActive ? "page" : undefined}
                 className={`text-sm transition-colors py-1 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-primary ${
                   isActive
-                    ? 'text-primary font-bold border-b-2 border-primary'
-                    : 'font-semibold text-on-surface-variant hover:text-on-surface'
+                    ? "text-primary font-bold border-b-2 border-primary"
+                    : "font-semibold text-on-surface-variant hover:text-on-surface"
                 }`}
               >
-                {language === 'bn' ? item.labelBn : item.labelEn}
+                {isBn ? item.labelBn : item.labelEn}
               </Link>
             );
           })}
@@ -70,112 +134,172 @@ export const Header = ({
         <div className="flex items-center gap-2 shrink-0 relative">
           <a
             href="tel:16123"
+            suppressHydrationWarning
             className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-xs font-semibold shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:bg-secondary-fixed-dim transition-colors whitespace-nowrap shrink-0"
           >
             <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" aria-hidden="true" />
             <span>
-              {language === 'bn'
-                ? 'কল ১৬১২৩ (কৃষি/ভেট হেল্পলাইন)'
-                : 'Call 16123 (Krishi/Vet Helpline)'}
+              {isBn
+                ? "কল ১৬১২৩ (কৃষি/ভেট হেল্পলাইন)"
+                : "Call 16123 (Krishi/Vet Helpline)"}
             </span>
           </a>
 
           <button
             type="button"
+            suppressHydrationWarning
             onClick={onToggleLanguage}
             className="px-2.5 py-1.5 rounded-lg bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             title="Switch Language (Bangla / English)"
           >
-            {language === 'bn' ? 'EN / বাংলা' : 'বাংলা / EN'}
+            {isBn ? "EN / বাংলা" : "বাংলা / EN"}
           </button>
 
           <Link
             href="/community"
+            suppressHydrationWarning
             className="inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-primary-container text-on-primary text-xs md:text-sm font-semibold hover:bg-primary transition-all shadow-[0_1px_2px_rgba(0,0,0,0.05)] whitespace-nowrap shrink-0 cursor-pointer"
           >
-            {language === 'bn' ? 'প্রশ্ন করুন' : 'Ask Question'}
+            {isBn ? "প্রশ্ন করুন" : "Ask Question"}
           </Link>
 
           <div className="relative">
             <button
               type="button"
+              suppressHydrationWarning
               onClick={() => setNotifOpen((prev) => !prev)}
               aria-label="Biosecurity notifications"
               className="p-2 text-on-surface-variant hover:text-on-surface rounded-full hover:bg-surface-container transition-colors relative cursor-pointer"
             >
               <span className="material-symbols-outlined text-[20px]">notifications</span>
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary" />
+              {safeAlerts.length > 0 && (
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary" />
+              )}
             </button>
 
             {notifOpen && (
               <div className="absolute right-0 mt-2 w-80 bg-surface-container-lowest rounded-xl shadow-xl border border-outline-variant/40 p-3 z-50">
                 <div className="flex items-center justify-between pb-2 border-b border-surface-container">
                   <span className="text-xs font-bold uppercase tracking-wide text-primary">
-                    {language === 'bn' ? 'জরুরি সতর্কতা (৪টি)' : 'Live Division Alerts (4)'}
+                    {isBn
+                      ? `জরুরি সতর্কতা (${safeAlerts.length}টি)`
+                      : `Live Division Alerts (${safeAlerts.length})`}
                   </span>
                   <button
                     type="button"
+                    suppressHydrationWarning
                     onClick={() => setNotifOpen(false)}
                     className="text-xs text-on-surface-variant hover:text-on-surface"
                   >
-                    Close
+                    {isBn ? "বন্ধ করুন" : "Close"}
                   </button>
                 </div>
                 <div className="divide-y divide-surface-container max-h-72 overflow-y-auto mt-1">
-                  {alerts.map((alert) => (
-                    <button
-                      key={alert.id}
-                      type="button"
-                      onClick={() => {
-                        setNotifOpen(false);
-                        onSelectAlert(alert);
-                      }}
-                      className="w-full text-left py-2.5 px-2 hover:bg-surface-container-low rounded-lg transition-colors"
-                    >
-                      <div className="flex items-center justify-between text-[11px] font-semibold">
-                        <span className="text-error">{alert.severity}</span>
-                        <span className="text-on-surface-variant">{alert.region}</span>
-                      </div>
-                      <p className="text-xs font-bold text-on-surface mt-0.5">{alert.title}</p>
-                    </button>
-                  ))}
+                  {safeAlerts.length === 0 ? (
+                    <p className="py-3 px-2 text-xs text-on-surface-variant">
+                      {isBn ? "কোনো সক্রিয় সতর্কতা নেই।" : "No active division alerts."}
+                    </p>
+                  ) : (
+                    safeAlerts.map((alert) => (
+                      <button
+                        key={alert.id}
+                        type="button"
+                        suppressHydrationWarning
+                        onClick={() => {
+                          setNotifOpen(false);
+                          onSelectAlert(alert);
+                        }}
+                        className="w-full text-left py-2.5 px-2 hover:bg-surface-container-low rounded-lg transition-colors"
+                      >
+                        <div className="flex items-center justify-between text-[11px] font-semibold">
+                          <span className="text-error">{alert.severity}</span>
+                          <span className="text-on-surface-variant">{alert.region}</span>
+                        </div>
+                        <p className="text-xs font-bold text-on-surface mt-0.5">{alert.title}</p>
+                      </button>
+                    ))
+                  )}
                 </div>
               </div>
             )}
           </div>
 
-          <Link
-            href="/find-vet-doctors"
-            className="hidden sm:flex items-center gap-1.5 pl-1 hover:opacity-90 transition-opacity cursor-pointer"
-            title="View Veterinarian Roster"
-          >
-            <SafeImage
-              src={STITCH_IMAGES.profile}
-              alt="Dr. Anjali Das"
-              className="w-8 h-8 rounded-full object-cover"
-              fallbackIcon="person"
-            />
-            <div className="hidden 2xl:flex flex-col text-left">
-              <span className="text-xs font-semibold text-on-surface leading-tight whitespace-nowrap">
-                Dr. Anjali Das
-              </span>
-              <span className="text-[10px] text-on-surface-variant leading-none whitespace-nowrap">
-                Farmer Rafiq Support
-              </span>
-            </div>
-            <span className="material-symbols-outlined text-on-surface-variant text-[18px]">
-              expand_more
-            </span>
-          </Link>
+          <div className="hidden sm:flex items-center relative">
+            {!activeUser ? (
+              <Link
+                href="/register-account"
+                suppressHydrationWarning
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest hover:bg-surface-container transition-colors border border-outline-variant/40 text-xs font-semibold text-on-surface whitespace-nowrap"
+              >
+                <SafeImage
+                  src={STITCH_IMAGES.profile}
+                  alt="Sign In or Register"
+                  className="w-6 h-6 rounded-full object-cover"
+                  fallbackIcon="person"
+                />
+                <span>{isBn ? "সাইন ইন / রেজিস্টার" : "Sign In / Register"}</span>
+              </Link>
+            ) : (
+              <div className="relative inline-block">
+                <button
+                  type="button"
+                  suppressHydrationWarning
+                  onClick={() => setMenuOpen((prev) => !prev)}
+                  className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-container-lowest hover:bg-surface-container transition-colors border border-outline-variant/40 cursor-pointer"
+                >
+                  <span className="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center text-xs font-bold shrink-0">
+                    {getInitials(displayName)}
+                  </span>
+                  <div className="text-left leading-tight">
+                    <div className="text-xs font-bold text-on-surface">{displayName}</div>
+                    <div className="text-[10px] text-on-surface-variant capitalize">
+                      {activeUser.role || "Member"}
+                    </div>
+                  </div>
+                  <span className="material-symbols-outlined text-on-surface-variant text-[18px]">
+                    expand_more
+                  </span>
+                </button>
+
+                {menuOpen && (
+                  <div className="absolute right-0 top-12 z-50 w-52 rounded-xl bg-surface-container-lowest shadow-lg border border-outline-variant/30 p-1.5 flex flex-col gap-1">
+                    <Link
+                      href="/find-vet-doctors"
+                      onClick={() => setMenuOpen(false)}
+                      className="px-3 py-2 rounded-lg text-xs font-semibold text-on-surface hover:bg-surface-container"
+                    >
+                      {isBn ? "ভেট ডাক্তার তালিকা" : "Veterinarian Roster"}
+                    </Link>
+                    <Link
+                      href="/register-account"
+                      onClick={() => setMenuOpen(false)}
+                      className="px-3 py-2 rounded-lg text-xs font-semibold text-on-surface hover:bg-surface-container"
+                    >
+                      {isBn ? "অ্যাকাউন্ট পরিবর্তন / রেজিস্টার" : "Switch Account / Register"}
+                    </Link>
+                    <button
+                      type="button"
+                      suppressHydrationWarning
+                      onClick={handleSignOut}
+                      className="w-full text-left px-3 py-2 rounded-lg text-xs font-bold text-error hover:bg-error-container/30 cursor-pointer"
+                    >
+                      {isBn ? "সাইন আউট" : "Sign Out"}
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
 
           <button
             type="button"
+            suppressHydrationWarning
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
             className="xl:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors"
           >
             <span className="material-symbols-outlined text-[22px]">
-              {mobileMenuOpen ? 'close' : 'menu'}
+              {mobileMenuOpen ? "close" : "menu"}
             </span>
           </button>
         </div>
@@ -189,23 +313,43 @@ export const Header = ({
               <Link
                 key={item.href}
                 href={item.href}
+                suppressHydrationWarning
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
                   isActive
-                    ? 'bg-primary-fixed/50 text-primary'
-                    : 'text-on-surface-variant hover:bg-surface-container-low'
+                    ? "bg-primary-fixed/50 text-primary"
+                    : "text-on-surface-variant hover:bg-surface-container-low"
                 }`}
               >
-                {language === 'bn' ? item.labelBn : item.labelEn}
+                {isBn ? item.labelBn : item.labelEn}
               </Link>
             );
           })}
+
+          <Link
+            href="/register-account"
+            suppressHydrationWarning
+            onClick={() => setMobileMenuOpen(false)}
+            className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-primary hover:bg-surface-container-low"
+          >
+            {activeUser
+              ? `${displayName} (${isBn ? "অ্যাকাউন্ট" : "Account"})`
+              : isBn
+              ? "সাইন ইন / রেজিস্টার"
+              : "Sign In / Register"}
+          </Link>
+
           <a
             href="tel:16123"
+            suppressHydrationWarning
             className="flex items-center justify-center gap-2 mt-2 px-3 py-2.5 rounded-lg bg-secondary-fixed text-on-secondary-fixed text-sm font-semibold"
           >
             <span className="material-symbols-outlined text-[18px]">call</span>
-            <span>Call 16123 (Krishi/Vet Helpline)</span>
+            <span>
+              {isBn
+                ? "কল ১৬১২৩ (কৃষি/ভেট হেল্পলাইন)"
+                : "Call 16123 (Krishi/Vet Helpline)"}
+            </span>
           </a>
         </div>
       )}
