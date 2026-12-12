@@ -269,7 +269,6 @@ export function AuthScreen({
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5 text-on-surface-variant text-xs font-semibold">
             <button
               type="button"
-              suppressHydrationWarning
               onClick={onPreviewPortal}
               className="inline-flex items-center gap-1.5 text-primary hover:text-primary-container transition-colors"
             >
@@ -394,7 +393,6 @@ export function AuthScreen({
                     </span>
                     <button
                       type="button"
-                      suppressHydrationWarning
                       onClick={handleQuickSwitch}
                       className="text-xs text-secondary hover:text-secondary-container font-semibold transition-colors"
                     >
@@ -414,7 +412,6 @@ export function AuthScreen({
                         <button
                           key={roleKey}
                           type="button"
-                          suppressHydrationWarning
                           role="tab"
                           aria-selected={active}
                           onClick={() => {
@@ -446,7 +443,6 @@ export function AuthScreen({
                       <div className="flex items-center gap-3">
                         <button
                           type="button"
-                          suppressHydrationWarning
                           onClick={handleFillDemo}
                           className="text-xs font-semibold text-secondary hover:underline"
                         >
@@ -486,7 +482,6 @@ export function AuthScreen({
                           </div>
                           <input
                             id="credential-field"
-                            suppressHydrationWarning
                             type="text"
                             value={credential}
                             onChange={(e) => setCredential(e.target.value)}
@@ -513,7 +508,6 @@ export function AuthScreen({
                           </label>
                           <button
                             type="button"
-                            suppressHydrationWarning
                             onClick={() => {
                               setAuthView("forgot");
                               setFormError(null);
@@ -527,7 +521,6 @@ export function AuthScreen({
                         <div className="relative flex items-center rounded-lg bg-surface-container-low focus-within:bg-surface-container-lowest focus-within:ring-2 focus-within:ring-primary/25 transition-all">
                           <input
                             id="password-field"
-                            suppressHydrationWarning
                             type={showPassword ? "text" : "password"}
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
@@ -537,7 +530,6 @@ export function AuthScreen({
                           />
                           <button
                             type="button"
-                            suppressHydrationWarning
                             onClick={() => setShowPassword((prev) => !prev)}
                             aria-label={showPassword ? "Hide password" : "Show password"}
                             className="p-2.5 text-on-surface-variant hover:text-primary transition-colors"
@@ -551,7 +543,6 @@ export function AuthScreen({
                         <label className="flex items-center gap-2 cursor-pointer select-none">
                           <input
                             type="checkbox"
-                            suppressHydrationWarning
                             checked={rememberDevice}
                             onChange={(e) => setRememberDevice(e.target.checked)}
                             className="w-4 h-4 rounded text-primary focus:ring-primary accent-primary"
@@ -562,7 +553,6 @@ export function AuthScreen({
                         </label>
                         <button
                           type="button"
-                          suppressHydrationWarning
                           onClick={onOpenSessionModal}
                           className="inline-flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors"
                         >
@@ -574,7 +564,6 @@ export function AuthScreen({
                       <div className="pt-1 space-y-2.5">
                         <button
                           type="submit"
-                          suppressHydrationWarning
                           disabled={isSubmitting}
                           className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-bold bg-primary text-on-primary hover:bg-primary-container shadow-md transition-all disabled:opacity-70"
                         >
@@ -584,7 +573,6 @@ export function AuthScreen({
 
                         <button
                           type="button"
-                          suppressHydrationWarning
                           onClick={() => {
                             setAuthView("otp");
                             setFormError(null);
@@ -608,7 +596,6 @@ export function AuthScreen({
                     <div className="grid grid-cols-2 gap-3">
                       <button
                         type="button"
-                        suppressHydrationWarning
                         onClick={() => handleSocialAuth("google")}
                         className="py-2 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface text-xs font-semibold transition-colors"
                       >
@@ -617,7 +604,6 @@ export function AuthScreen({
 
                       <button
                         type="button"
-                        suppressHydrationWarning
                         onClick={() => handleSocialAuth("apple")}
                         className="py-2 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface text-xs font-semibold transition-colors"
                       >
@@ -645,10 +631,7 @@ export function AuthScreen({
                     )}
 
                     <div>
-                      <label
-                        htmlFor="otp-phone-input"
-                        className="block text-sm font-semibold text-on-surface mb-1"
-                      >
+                      <label htmlFor="otp-phone-input" className="block text-sm font-semibold text-on-surface mb-1">
                         {copy.otpView.mobileLabel}
                       </label>
                       <div className="flex gap-2">
@@ -658,7 +641,6 @@ export function AuthScreen({
                           </span>
                           <input
                             id="otp-phone-input"
-                            suppressHydrationWarning
                             type="text"
                             value={otpPhone}
                             onChange={(e) => setOtpPhone(e.target.value)}
@@ -667,7 +649,6 @@ export function AuthScreen({
                         </div>
                         <button
                           type="button"
-                          suppressHydrationWarning
                           onClick={handleSendOtp}
                           className="px-4 py-2.5 rounded-lg text-xs font-bold bg-surface-container text-primary hover:bg-surface-container-high transition-colors whitespace-nowrap"
                         >
@@ -684,7 +665,6 @@ export function AuthScreen({
                           </span>
                           <button
                             type="button"
-                            suppressHydrationWarning
                             onClick={() => setOtpDigits(generatedOtp.split(""))}
                             className="text-xs font-mono font-semibold text-secondary hover:underline"
                           >
@@ -696,7 +676,6 @@ export function AuthScreen({
                           {otpDigits.map((digit, idx) => (
                             <input
                               key={idx}
-                              suppressHydrationWarning
                               ref={(el) => {
                                 otpInputRefs.current[idx] = el;
                               }}
@@ -712,7 +691,6 @@ export function AuthScreen({
 
                         <button
                           type="submit"
-                          suppressHydrationWarning
                           className="w-full py-2.5 px-4 rounded-lg text-sm font-bold bg-primary text-on-primary hover:bg-primary-container transition-colors"
                         >
                           {copy.otpView.verifyLogin}
@@ -722,7 +700,6 @@ export function AuthScreen({
 
                     <button
                       type="button"
-                      suppressHydrationWarning
                       onClick={() => {
                         setAuthView("signin");
                         setFormError(null);
@@ -756,15 +733,11 @@ export function AuthScreen({
                     )}
 
                     <div>
-                      <label
-                        htmlFor="recovery-id-input"
-                        className="block text-sm font-semibold text-on-surface mb-1"
-                      >
+                      <label htmlFor="recovery-id-input" className="block text-sm font-semibold text-on-surface mb-1">
                         {copy.forgotView.credentialLabel}
                       </label>
                       <input
                         id="recovery-id-input"
-                        suppressHydrationWarning
                         type="text"
                         value={recoveryIdentity}
                         onChange={(e) => setRecoveryIdentity(e.target.value)}
@@ -776,15 +749,11 @@ export function AuthScreen({
                     {recoverySent && (
                       <div className="space-y-3 p-4 rounded-lg bg-surface-container-low">
                         <div>
-                          <label
-                            htmlFor="recovery-code-input"
-                            className="block text-xs font-semibold text-on-surface mb-1"
-                          >
+                          <label htmlFor="recovery-code-input" className="block text-xs font-semibold text-on-surface mb-1">
                             {copy.forgotView.codeLabel} (Demo: 749201)
                           </label>
                           <input
                             id="recovery-code-input"
-                            suppressHydrationWarning
                             type="text"
                             value={recoveryCode}
                             onChange={(e) => setRecoveryCode(e.target.value)}
@@ -793,15 +762,11 @@ export function AuthScreen({
                           />
                         </div>
                         <div>
-                          <label
-                            htmlFor="new-pass-input"
-                            className="block text-xs font-semibold text-on-surface mb-1"
-                          >
+                          <label htmlFor="new-pass-input" className="block text-xs font-semibold text-on-surface mb-1">
                             {copy.forgotView.newPasswordLabel}
                           </label>
                           <input
                             id="new-pass-input"
-                            suppressHydrationWarning
                             type="password"
                             value={newPassword}
                             onChange={(e) => setNewPassword(e.target.value)}
@@ -814,7 +779,6 @@ export function AuthScreen({
 
                     <button
                       type="submit"
-                      suppressHydrationWarning
                       className="w-full py-2.5 px-4 rounded-lg text-sm font-bold bg-primary text-on-primary hover:bg-primary-container transition-colors"
                     >
                       {recoverySent ? copy.forgotView.confirmReset : copy.forgotView.sendReset}
@@ -822,7 +786,6 @@ export function AuthScreen({
 
                     <button
                       type="button"
-                      suppressHydrationWarning
                       onClick={() => {
                         setAuthView("signin");
                         setFormError(null);
@@ -857,15 +820,11 @@ export function AuthScreen({
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label
-                          htmlFor="reg-name"
-                          className="block text-xs font-semibold text-on-surface mb-1"
-                        >
+                        <label htmlFor="reg-name" className="block text-xs font-semibold text-on-surface mb-1">
                           {copy.registerView.fullNameLabel}
                         </label>
                         <input
                           id="reg-name"
-                          suppressHydrationWarning
                           type="text"
                           value={regName}
                           onChange={(e) => setRegName(e.target.value)}
@@ -874,15 +833,11 @@ export function AuthScreen({
                         />
                       </div>
                       <div>
-                        <label
-                          htmlFor="reg-district"
-                          className="block text-xs font-semibold text-on-surface mb-1"
-                        >
+                        <label htmlFor="reg-district" className="block text-xs font-semibold text-on-surface mb-1">
                           {copy.registerView.districtLabel}
                         </label>
                         <input
                           id="reg-district"
-                          suppressHydrationWarning
                           type="text"
                           value={regDistrict}
                           onChange={(e) => setRegDistrict(e.target.value)}
@@ -893,15 +848,11 @@ export function AuthScreen({
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label
-                          htmlFor="reg-phone"
-                          className="block text-xs font-semibold text-on-surface mb-1"
-                        >
+                        <label htmlFor="reg-phone" className="block text-xs font-semibold text-on-surface mb-1">
                           {copy.identityLabel}
                         </label>
                         <input
                           id="reg-phone"
-                          suppressHydrationWarning
                           type="text"
                           value={regPhone}
                           onChange={(e) => setRegPhone(e.target.value)}
@@ -910,15 +861,11 @@ export function AuthScreen({
                         />
                       </div>
                       <div>
-                        <label
-                          htmlFor="reg-code"
-                          className="block text-xs font-semibold text-on-surface mb-1"
-                        >
+                        <label htmlFor="reg-code" className="block text-xs font-semibold text-on-surface mb-1">
                           {copy.registerView.regIdLabel}
                         </label>
                         <input
                           id="reg-code"
-                          suppressHydrationWarning
                           type="text"
                           value={regCode}
                           onChange={(e) => setRegCode(e.target.value)}
@@ -929,15 +876,11 @@ export function AuthScreen({
                     </div>
 
                     <div>
-                      <label
-                        htmlFor="reg-pass"
-                        className="block text-xs font-semibold text-on-surface mb-1"
-                      >
+                      <label htmlFor="reg-pass" className="block text-xs font-semibold text-on-surface mb-1">
                         {copy.passwordLabel}
                       </label>
                       <input
                         id="reg-pass"
-                        suppressHydrationWarning
                         type="password"
                         value={regPassword}
                         onChange={(e) => setRegPassword(e.target.value)}
@@ -948,7 +891,6 @@ export function AuthScreen({
 
                     <button
                       type="submit"
-                      suppressHydrationWarning
                       className="w-full py-2.5 px-4 rounded-lg text-sm font-bold bg-primary text-on-primary hover:bg-primary-container transition-colors"
                     >
                       {copy.registerView.createAccountCta}
@@ -963,7 +905,6 @@ export function AuthScreen({
                     {copy.registerView.alreadyHaveAccount}
                     <button
                       type="button"
-                      suppressHydrationWarning
                       onClick={() => {
                         setAuthView("signin");
                         setFormError(null);
@@ -979,7 +920,6 @@ export function AuthScreen({
                     {copy.noAccountYet}
                     <button
                       type="button"
-                      suppressHydrationWarning
                       onClick={() => {
                         setAuthView("register");
                         setFormError(null);
@@ -1016,7 +956,6 @@ export function AuthScreen({
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0 w-full md:w-auto">
               <button
                 type="button"
-                suppressHydrationWarning
                 onClick={onOpenSessionModal}
                 className="w-full sm:w-auto px-4 py-2 rounded-lg text-xs font-semibold bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors whitespace-nowrap"
               >
@@ -1024,7 +963,6 @@ export function AuthScreen({
               </button>
               <button
                 type="button"
-                suppressHydrationWarning
                 onClick={onSignOutEverywhere}
                 className="w-full sm:w-auto px-4 py-2 rounded-lg text-xs font-semibold bg-error-container text-error hover:bg-error hover:text-on-error transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap"
               >
