@@ -212,12 +212,7 @@ export default function App() {
         )}
       </main>
 
-      <Footer
-        language={language}
-        onNavigate={(r) => handleNavigate(r)}
-        onOpenAskModal={() => setAskModalOpen(true)}
-        onOpenInfoModal={(topic) => setInfoTopic(topic)}
-      />
+      
 
       <AlertProtocolModal
         alert={selectedAlert}
