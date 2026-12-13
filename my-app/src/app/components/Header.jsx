@@ -98,7 +98,7 @@ export const Header = ({
     activeUser?.fullName || activeUser?.name || activeUser?.nameBn || "My Account";
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 w-full overflow-x-hidden bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
       <div className="h-20 w-full max-w-full px-3 sm:px-4 md:px-8 flex items-center justify-between gap-1.5 sm:gap-3">
         <Link
           href="/"
@@ -112,7 +112,7 @@ export const Header = ({
             </span>
           </div>
           <div className="flex flex-col min-w-0">
-            <span className="font-display text-base sm:text-[1.25rem] font-bold text-primary leading-tight tracking-tight whitespace-nowrap">
+            <span className="font-display text-sm sm:text-[1.25rem] font-bold text-primary leading-tight tracking-tight whitespace-nowrap">
               NatureCare
             </span>
             <span className="text-[11px] text-on-surface-variant font-medium whitespace-nowrap hidden sm:block">
@@ -171,7 +171,7 @@ export const Header = ({
           <Link
             href="/community"
             suppressHydrationWarning
-            className="inline-flex items-center justify-center px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg bg-primary-container text-on-primary text-[11px] sm:text-xs md:text-sm font-semibold hover:bg-primary transition-all shadow-[0_1px_2px_rgba(0,0,0,0.05)] whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center justify-center px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-lg bg-primary-container text-on-primary text-[11px] sm:text-xs md:text-sm font-semibold hover:bg-primary transition-all shadow-[0_1px_2px_rgba(0,0,0,0.05)] whitespace-nowrap shrink-0 cursor-pointer"
           >
             {isBn ? "প্রশ্ন করুন" : "Ask Question"}
           </Link>
@@ -237,7 +237,7 @@ export const Header = ({
             )}
           </div>
 
-          <div className="hidden sm:flex items-center relative shrink-0">
+          <div className="hidden lg:flex items-center relative shrink-0">
             {!activeUser ? (
               <Link
                 href="/register-account"
@@ -358,6 +358,17 @@ export const Header = ({
               ? "সাইন ইন / রেজিস্টার"
               : "Sign In / Register"}
           </Link>
+
+          {activeUser && (
+            <Link
+              href="/admin-dashboard"
+              suppressHydrationWarning
+              onClick={() => setMobileMenuOpen(false)}
+              className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-on-surface hover:bg-surface-container-low"
+            >
+              {isBn ? "অ্যাডমিন ড্যাশবোর্ড" : "Admin Dashboard"}
+            </Link>
+          )}
 
           <a
             href="tel:16123"
