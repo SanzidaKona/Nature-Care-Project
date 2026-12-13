@@ -16,7 +16,6 @@ const NAV_ITEMS = [
   { href: "/disease-symptom-checker", labelEn: "Disease Symptom Checker", labelBn: "রোগ নির্ণয়" },
   { href: "/find-vet-doctors", labelEn: "Find Vet Doctors", labelBn: "ভেট ডাক্তার" },
   { href: "/community", labelEn: "Community Q&A", labelBn: "কমিউনিটি প্রশ্ন" },
-  
 ];
 
 function getInitials(name) {
@@ -99,19 +98,21 @@ export const Header = ({
     activeUser?.fullName || activeUser?.name || activeUser?.nameBn || "My Account";
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
-      <div className="h-20 w-full px-4 md:px-8 flex items-center justify-between gap-4">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full overflow-x-hidden bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+      <div className="h-20 w-full max-w-full px-3 sm:px-4 md:px-8 flex items-center justify-between gap-1.5 sm:gap-3">
         <Link
           href="/"
           suppressHydrationWarning
           onClick={() => setMobileMenuOpen(false)}
-          className="flex items-center gap-2 shrink-0 text-left focus-visible:outline-2 focus-visible:outline-primary rounded-lg"
+          className="flex items-center gap-1.5 sm:gap-2 shrink-0 min-w-0 text-left focus-visible:outline-2 focus-visible:outline-primary rounded-lg"
         >
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-50 to-indigo-50 flex items-center justify-center border border-emerald-100 shrink-0">
-            <span className="material-symbols-outlined text-primary text-[22px]">eco</span>
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-emerald-50 to-indigo-50 flex items-center justify-center border border-emerald-100 shrink-0">
+            <span className="material-symbols-outlined text-primary text-[20px] sm:text-[22px]">
+              eco
+            </span>
           </div>
-          <div className="flex flex-col">
-            <span className="font-display text-[1.25rem] font-bold text-primary leading-tight tracking-tight whitespace-nowrap">
+          <div className="flex flex-col min-w-0">
+            <span className="font-display text-base sm:text-[1.25rem] font-bold text-primary leading-tight tracking-tight whitespace-nowrap">
               NatureCare
             </span>
             <span className="text-[11px] text-on-surface-variant font-medium whitespace-nowrap hidden sm:block">
@@ -143,7 +144,7 @@ export const Header = ({
           })}
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0 relative">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           <a
             href="tel:16123"
             suppressHydrationWarning
@@ -161,7 +162,7 @@ export const Header = ({
             type="button"
             suppressHydrationWarning
             onClick={onToggleLanguage}
-            className="px-2.5 py-1.5 rounded-lg bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="px-2 sm:px-2.5 py-1.5 rounded-lg bg-surface-container text-on-surface text-[11px] sm:text-xs font-semibold hover:bg-surface-container-high transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             title="Switch Language (Bangla / English)"
           >
             {isBn ? "EN / বাংলা" : "বাংলা / EN"}
@@ -170,18 +171,18 @@ export const Header = ({
           <Link
             href="/community"
             suppressHydrationWarning
-            className="inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-primary-container text-on-primary text-xs md:text-sm font-semibold hover:bg-primary transition-all shadow-[0_1px_2px_rgba(0,0,0,0.05)] whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center justify-center px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg bg-primary-container text-on-primary text-[11px] sm:text-xs md:text-sm font-semibold hover:bg-primary transition-all shadow-[0_1px_2px_rgba(0,0,0,0.05)] whitespace-nowrap cursor-pointer"
           >
             {isBn ? "প্রশ্ন করুন" : "Ask Question"}
           </Link>
 
-          <div className="relative">
+          <div className="relative shrink-0">
             <button
               type="button"
               suppressHydrationWarning
               onClick={() => setNotifOpen((prev) => !prev)}
               aria-label="Biosecurity notifications"
-              className="p-2 text-on-surface-variant hover:text-on-surface rounded-full hover:bg-surface-container transition-colors relative cursor-pointer"
+              className="p-1.5 sm:p-2 text-on-surface-variant hover:text-on-surface rounded-full hover:bg-surface-container transition-colors relative cursor-pointer"
             >
               <span className="material-symbols-outlined text-[20px]">notifications</span>
               {safeAlerts.length > 0 && (
@@ -190,7 +191,7 @@ export const Header = ({
             </button>
 
             {notifOpen && (
-              <div className="absolute right-0 mt-2 w-80 bg-surface-container-lowest rounded-xl shadow-xl border border-outline-variant/40 p-3 z-50">
+              <div className="fixed left-3 right-3 sm:left-auto sm:right-4 top-20 sm:w-80 bg-surface-container-lowest rounded-xl shadow-xl border border-outline-variant/40 p-3 z-50">
                 <div className="flex items-center justify-between pb-2 border-b border-surface-container">
                   <span className="text-xs font-bold uppercase tracking-wide text-primary">
                     {isBn
@@ -236,7 +237,7 @@ export const Header = ({
             )}
           </div>
 
-          <div className="hidden sm:flex items-center relative">
+          <div className="hidden sm:flex items-center relative shrink-0">
             {!activeUser ? (
               <Link
                 href="/register-account"
@@ -315,9 +316,9 @@ export const Header = ({
             suppressHydrationWarning
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
-            className="xl:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors"
+            className="xl:hidden p-1.5 sm:p-2 rounded-lg text-on-surface bg-surface-container-low hover:bg-surface-container transition-colors shrink-0 cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[22px]">
+            <span className="material-symbols-outlined text-[22px] leading-none block">
               {mobileMenuOpen ? "close" : "menu"}
             </span>
           </button>
@@ -325,7 +326,7 @@ export const Header = ({
       </div>
 
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-surface-container-lowest border-t border-surface-container px-4 py-3 space-y-1 shadow-lg">
+        <div className="xl:hidden bg-surface-container-lowest border-t border-surface-container px-4 py-3 space-y-1 shadow-lg max-h-[80vh] overflow-y-auto">
           {NAV_ITEMS.map((item) => {
             const isActive = pathname === item.href;
             return (
