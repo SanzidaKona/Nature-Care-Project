@@ -28,7 +28,7 @@ export async function register(req, res) {
   });
   if (user.role === 'veterinarian') {
     try {
-      await DoctorProfile.create({ user: user._id, bvcNumber, consultationFee, teleSlot, certificateName });
+      await DoctorProfile.create({ user: user._id, name: user.fullName, bvcNumber, fee: consultationFee, teleSlot, certificateName });
     } catch (err) {
       await user.deleteOne();
       throw err;

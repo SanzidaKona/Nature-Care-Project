@@ -2,6 +2,9 @@ import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
+import doctorRoutes from './routes/doctor.js';
+import appointmentRoutes from './routes/appointment.js';
+import animalRoutes from './routes/animal.js';
 import { env } from './config/env.js';
 import authRoutes from './routes/auth.js';
 import { notFound, errorHandler } from './middlewares/error.js';
@@ -23,5 +26,8 @@ app.use((req, res, next) => {
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/auth', authRoutes);
+app.use('/api/doctors', doctorRoutes);
+app.use('/api/appointments', appointmentRoutes);
+app.use('/api/animals', animalRoutes);
 app.use(notFound);
 app.use(errorHandler);
