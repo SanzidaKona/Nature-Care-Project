@@ -1,0 +1,27 @@
+import express from 'express';
+import helmet from 'helmet';
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
+import { env } from './config/env.js';
+import authRoutes from './routes/auth.js';
+import { notFound, errorHandler } from './middlewares/error.js';
+import { ApiError } from './utils/ApiError.js';
+
+export const app = express();
+
+app.use(helmet());
+app.use(cors({ origin: env.clientUrl, credentials: true }));
+app.use(express.json({ limit: '100kb' }));
+app.use(cookieParser());
+
+// CSRF protection: reject state-changing requests from other websites
+app.use((req, res, next) => {
+  const origin = req.get('origin');
+  if (req.method !== 'GET' && origin && origin !== env.clientUrl) throw new ApiError(403, 'Origin not allowed');
+  next();
+});
+
+app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
+app.use('/api/auth', authRoutes);
+app.use(notFound);
+app.use(errorHandler);
