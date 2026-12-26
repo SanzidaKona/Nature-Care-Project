@@ -28,3 +28,9 @@ export const requireRole = (...roles) => (req, res, next) => {
   if (!roles.includes(req.user?.role)) throw new ApiError(403, 'Access denied');
   next();
 };
+
+// Guests may continue; a sent token must still be valid
+export async function optionalAuth(req, res, next) {
+  if (!req.get('authorization')) return next();
+  return requireAuth(req, res, next);
+}
