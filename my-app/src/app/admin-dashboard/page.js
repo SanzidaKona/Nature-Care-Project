@@ -12,6 +12,8 @@ import {
   INITIAL_SESSIONS,
   INITIAL_SETTINGS,
 } from '../data/admin/initialData';
+import { RegisteredUsersView } from '../components/admin-dashboard/RegisteredUsersView';
+import { logout } from '../lib/api';
 import { Sidebar } from '../components/admin-dashboard/Sidebar';
 import { TopBar } from '../components/admin-dashboard/TopBar';
 import { OverviewView } from '../components/admin-dashboard/OverviewView';
@@ -486,7 +488,7 @@ export default function AdminDashboardPage() {
         pendingDoctorsCount={pendingDoctorsCount}
         liveSessionsCount={liveSessionsCount}
         flaggedPostsCount={flaggedPostsCount}
-        onSignOut={() => setSignedOut(true)}
+        onSignOut={() => logout().then(() => window.location.assign('/'))}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
       />
@@ -630,6 +632,8 @@ export default function AdminDashboardPage() {
               }}
             />
           )}
+
+          {activeRoute === 'registered-users' && <RegisteredUsersView />}
 
           {activeRoute === 'farmer-user-management' && (
             <FarmerRegistryView

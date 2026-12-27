@@ -1,4 +1,5 @@
 import bcrypt from 'bcrypt';
+import { OAuth2Client } from 'google-auth-library';
 import { User } from '../models/User.js';
 import { DoctorProfile } from '../models/DoctorProfile.js';
 import { RefreshToken } from '../models/RefreshToken.js';
@@ -41,7 +42,7 @@ export async function login(req, res) {
   const { mobileNumber, password, remember } = req.body;
   const user = await User.findOne({ mobileNumber }).select('+passwordHash');
   const ok = await bcrypt.compare(password, user?.passwordHash || DUMMY_HASH);
-  if (!user?.active || !ok) throw new ApiError(401, 'Invalid mobile number or password');
+  if (!user?.active || !user.passwordHash || !ok) throw new ApiError(401, 'Invalid mobile number or password');
   res.json(await startSession(req, res, user, remember));
 }
 
@@ -105,4 +106,27 @@ export async function revokeSession(req, res) {
 export async function revokeOthers(req, res) {
   await RefreshToken.deleteMany({ user: req.user._id, _id: { $ne: req.sessionId } });
   res.status(204).end();
+}
+
+const google = new OAuth2Client();
+
+export async function googleLogin(req, res) {
+  const audience = process.env.GOOGLE_CLIENT_ID;
+  if (!audience) throw new ApiError(503, 'Google sign-in is not configured');
+  let profile;
+  try {
+    profile = (await google.verifyIdToken({ idToken: req.body.credential, audience })).getPayload();
+  } catch {
+    throw new ApiError(401, 'Google sign-in failed');
+  }
+  if (!profile.email_verified) throw new ApiError(401, 'Google email is not verified');
+  let user = await User.findOne({ googleId: profile.sub });
+  user ||= await User.create({
+    googleId: profile.sub,
+    email: profile.email,
+    fullName: (profile.name || 'Community Member').slice(0, 80),
+    verified: true,
+  });
+  if (!user.active) throw new ApiError(401, 'Account not available');
+  res.json(await startSession(req, res, user));
 }

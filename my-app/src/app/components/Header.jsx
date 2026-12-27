@@ -1,5 +1,6 @@
 "use client";
 
+import { logout } from "../lib/api";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -82,7 +83,8 @@ export const Header = ({
     };
   }, [pathname]);
 
-  const handleSignOut = () => {
+  const handleSignOut = async () => {
+    await logout();
     try {
       window.localStorage.removeItem(PRIMARY_SESSION_KEY);
       window.localStorage.removeItem(LEGACY_SESSION_KEY);
@@ -276,13 +278,15 @@ export const Header = ({
 
                 {menuOpen && (
                   <div className="absolute right-0 top-12 z-50 w-52 rounded-xl bg-surface-container-lowest shadow-lg border border-outline-variant/30 p-1.5 flex flex-col gap-1">
-                    <Link
-                      href="/admin-dashboard"
-                      onClick={() => setMenuOpen(false)}
-                      className="px-3 py-2 rounded-lg text-xs font-bold text-primary hover:bg-surface-container"
-                    >
-                      {isBn ? "অ্যাডমিন ড্যাশবোর্ড" : "Admin Dashboard"}
-                    </Link>
+                    {activeUser?.role === 'admin' && (
+                      <Link
+                        href="/admin-dashboard"
+                        onClick={() => setMenuOpen(false)}
+                        className="px-3 py-2 rounded-lg text-xs font-bold text-primary hover:bg-surface-container"
+                      >
+                        {isBn ? "অ্যাডমিন ড্যাশবোর্ড" : "Admin Dashboard"}
+                      </Link>
+                    )}
                     <Link
                       href="/find-vet-doctors"
                       onClick={() => setMenuOpen(false)}
@@ -359,7 +363,7 @@ export const Header = ({
               : "Sign In / Register"}
           </Link>
 
-          {activeUser && (
+          {activeUser?.role === 'admin' && (
             <Link
               href="/admin-dashboard"
               suppressHydrationWarning

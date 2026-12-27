@@ -1,4 +1,5 @@
 "use client";
+import { api } from '../../lib/api';
 import { useEffect, useRef, useState } from 'react';
 import { DISTRICTS, UPAZILA_MAP } from "../../data/register/bangladeshLocations.js";
 import { TRANSLATIONS } from "../../data/register/translations.js";
@@ -27,7 +28,6 @@ export function RegistrationFlow({ language, onNavigate, onRegisterComplete }) {
   const [formError, setFormError] = useState(null);
 
   const [otpInput, setOtpInput] = useState('');
-  const [generatedOtp, setGeneratedOtp] = useState('482910');
   const [otpError, setOtpError] = useState(null);
   const [resendSeconds, setResendSeconds] = useState(30);
 
@@ -64,7 +64,13 @@ export function RegistrationFlow({ language, onNavigate, onRegisterComplete }) {
     setCertificateSize(`${(file.size / 1024).toFixed(0)} KB`);
   };
 
-  const handleFormSubmit = (e) => {
+  const requestOtp = () =>
+    api('/auth/otp/send', {
+      method: 'POST',
+      body: { mobileNumber: mobileNumber.replace(/\D/g, ''), purpose: 'register' },
+    });
+
+  const handleFormSubmit = async (e) => {
     e.preventDefault();
     setFormError(null);
 
@@ -123,33 +129,31 @@ export function RegistrationFlow({ language, onNavigate, onRegisterComplete }) {
       return;
     }
 
-    const code = String(Math.floor(100000 + Math.random() * 900000));
-    setGeneratedOtp(code);
+    try {
+      await requestOtp();
+    } catch (err) {
+      setFormError(err.message);
+      return;
+    }
     setOtpInput('');
     setOtpError(null);
     setResendSeconds(30);
     setStep('otp');
   };
 
-  const handleResendOtp = () => {
-    const code = String(Math.floor(100000 + Math.random() * 900000));
-    setGeneratedOtp(code);
-    setResendSeconds(30);
+  const handleResendOtp = async () => {
     setOtpError(null);
+    try {
+      await requestOtp();
+      setResendSeconds(30);
+    } catch (err) {
+      setOtpError(err.message);
+    }
   };
 
-  const handleVerifyOtp = (e) => {
+  const handleVerifyOtp = async (e) => {
     e.preventDefault();
     setOtpError(null);
-    if (otpInput.trim() !== generatedOtp) {
-      setOtpError(
-        language === 'bn'
-          ? 'ওটিপি কোডটি সঠিক নয়। অনুগ্রহ করে প্রদর্শিত ৬-অঙ্কের কোডটি লিখুন।'
-          : 'Invalid OTP code. Please enter the 6-digit verification code sent to your +880 number.'
-      );
-      return;
-    }
-
     const newUser = {
       id: `usr-${Date.now()}`,
       fullName: fullName.trim(),
@@ -162,15 +166,19 @@ export function RegistrationFlow({ language, onNavigate, onRegisterComplete }) {
       consultationFee: role === 'veterinarian' ? Number(consultationFee) || 300 : undefined,
       teleSlot: role === 'veterinarian' ? teleSlot : undefined,
       certificateName:
-        role === 'veterinarian' ? certificateName || 'BVC_Scan_Verified.pdf' : undefined,
+        role === 'veterinarian' ? certificateName || undefined : undefined,
       daeGovId: role === 'extension_officer' ? daeGovId.trim() : undefined,
       assignedBlock: role === 'extension_officer' ? assignedBlock.trim() : undefined,
-      verified: true,
-      deviceLabel: `Web Portal (${district} block)`,
-      createdAt: new Date().toISOString(),
     };
 
-    onRegisterComplete(newUser);
+    try {
+      const { id, ...body } = newUser;
+      await api('/auth/register', { method: 'POST', body: { ...body, otp: otpInput.trim() } });
+    } catch (err) {
+      setOtpError(err.message);
+      return;
+    }
+    onRegisterComplete();
     setStep('form');
     setFullName('');
     setMobileNumber('');
@@ -737,19 +745,6 @@ export function RegistrationFlow({ language, onNavigate, onRegisterComplete }) {
                   ? `আপনার +880 ${mobileNumber} নম্বরে একটি ৬-অঙ্কের ওটিপি পাঠানো হয়েছে। নিচে কোডটি লিখুন।`
                   : `Enter the 6-digit verification code dispatched to +880 ${mobileNumber} to activate your ${role.replace('_', ' ')} profile.`}
               </p>
-              <div className="mt-1 flex items-center justify-between bg-surface-container-lowest px-3.5 py-2.5 rounded-lg border border-outline-variant/40">
-                <span className="text-xs text-on-surface-variant">
-                  {language === 'bn' ? 'ডেমো এসএমএস কোড:' : 'SMS Gateway Preview Code:'}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setOtpInput(generatedOtp)}
-                  className="font-mono text-sm font-bold text-primary tabular-nums hover:underline cursor-pointer"
-                  title="Click to autofill OTP"
-                >
-                  {generatedOtp} (Autofill)
-                </button>
-              </div>
             </div>
 
             {otpError && (

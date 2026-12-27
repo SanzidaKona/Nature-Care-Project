@@ -1,5 +1,6 @@
 "use client";
 
+import { logout, restoreSession } from "../lib/api";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { BiosecuritySidebar } from "../components/register-account/BiosecuritySidebar.jsx";
@@ -20,7 +21,7 @@ export default function RegisterAccountPage() {
   const router = useRouter();
   const [language, setLanguage] = useState("en");
   const [view, setView] = useState("register"); // 'register' | 'login'
-  const [registeredUsers, setRegisteredUsers] = useState(DEFAULT_DEMO_USERS);
+  const [registeredUsers, setRegisteredUsers] = useState([]);
   const [activeUser, setActiveUser] = useState(null);
   const [hydrated, setHydrated] = useState(false);
   const [teleQueue, setTeleQueue] = useState(INITIAL_TELE_QUEUE);
@@ -33,14 +34,6 @@ export default function RegisterAccountPage() {
 
   useEffect(() => {
     try {
-      const rawUsers = window.localStorage.getItem(STORAGE_USERS_KEY);
-      if (rawUsers) {
-        const parsedUsers = JSON.parse(rawUsers);
-        if (Array.isArray(parsedUsers) && parsedUsers.length > 0) {
-          setRegisteredUsers(parsedUsers);
-        }
-      }
-
       const rawSession = window.localStorage.getItem(STORAGE_SESSION_KEY);
       if (rawSession && rawSession !== "null") {
         setActiveUser(JSON.parse(rawSession));
@@ -52,17 +45,15 @@ export default function RegisterAccountPage() {
     }
   }, []);
 
+  // The server decides whether the saved session is still valid
   useEffect(() => {
-    if (!hydrated) return;
-    try {
-      window.localStorage.setItem(
-        STORAGE_USERS_KEY,
-        JSON.stringify(registeredUsers)
-      );
-    } catch {
-      // ignore storage quota errors
-    }
-  }, [registeredUsers, hydrated]);
+    restoreSession()
+      .then(({ user }) => setActiveUser(user))
+      .catch(() => {
+        setActiveUser(null);
+        window.localStorage.removeItem("naturecare_registered_users_v1"); // old plain-text passwords
+      });
+  }, []);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -87,11 +78,7 @@ export default function RegisterAccountPage() {
   };
 
   // ১. প্রথমে Register সম্পন্ন হলে Sign In পেজে নিয়ে যাবে
-  const handleRegisterComplete = (newUser) => {
-    setRegisteredUsers((prev) => [
-      newUser,
-      ...prev.filter((u) => u.mobileNumber !== newUser.mobileNumber),
-    ]);
+  const handleRegisterComplete = () => {
     setView("login");
     showToast(
       isBn ? "নিবন্ধন সফল হয়েছে" : "Registration Complete",
@@ -113,7 +100,8 @@ export default function RegisterAccountPage() {
     router.push("/");
   };
 
-  const handleConfirmLogout = () => {
+  const handleConfirmLogout = async () => {
+    await logout();
     setLogoutModalOpen(false);
     setActiveUser(null);
     try {

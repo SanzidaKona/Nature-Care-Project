@@ -33,6 +33,7 @@ export function Sidebar({
     },
     { id: 'disease-pathology-records', label: 'Disease & Pathology', icon: 'microbiology' },
     { id: 'farmer-user-management', label: 'Farmer & User Registry', icon: 'groups' },
+    { id: 'registered-users', label: 'Registered Users', icon: 'person_search' },
     { id: 'system-settings', label: 'System Settings', icon: 'settings' },
   ];
 
