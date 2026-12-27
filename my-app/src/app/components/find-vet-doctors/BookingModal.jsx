@@ -1,5 +1,6 @@
 "use client";
-import { useState } from 'react';
+import { api } from '../../lib/api';
+import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   Calendar,
@@ -25,8 +26,10 @@ export default function BookingModal({
   onConfirmBooking,
   onJoinVideoRoom,
 }) {
-  const [animals, setAnimals] = useState(DEFAULT_ANIMALS);
-  const [selectedAnimalId, setSelectedAnimalId] = useState(DEFAULT_ANIMALS[0].id);
+  const [animals, setAnimals] = useState([]);
+  const [selectedAnimalId, setSelectedAnimalId] = useState('');
+  const [attachment, setAttachment] = useState(null);
+  const [saving, setSaving] = useState(false);
   const [addingAnimal, setAddingAnimal] = useState(false);
   const [newAnimalName, setNewAnimalName] = useState('');
   const [newAnimalMeta, setNewAnimalMeta] = useState('');
@@ -36,46 +39,62 @@ export default function BookingModal({
   const [channel, setChannel] = useState('Jitsi Meet HD');
   const [confirmedSession, setConfirmedSession] = useState(null);
 
+  const doctorId = doctor?.id;
+  useEffect(() => {
+    if (!doctorId) return;
+    api('/animals')
+      .then(({ animals: list }) => {
+        setAnimals(list);
+        setSelectedAnimalId((current) => current || list[0]?.id || '');
+      })
+      .catch(() => {}); // guests have no saved animals
+  }, [doctorId]);
+
   if (!doctor) return null;
 
-  const handleAddAnimal = () => {
+  const handleAddAnimal = async () => {
     if (!newAnimalName.trim()) return;
-    const id = `custom-${Date.now()}`;
-    setAnimals((prev) => [
-      ...prev,
-      {
-        id,
-        name: newAnimalName.trim(),
-        meta: newAnimalMeta.trim() || 'Registered Profile',
-      },
-    ]);
-    setSelectedAnimalId(id);
-    setNewAnimalName('');
-    setNewAnimalMeta('');
-    setAddingAnimal(false);
+    try {
+      const { animal } = await api('/animals', {
+        method: 'POST',
+        body: { name: newAnimalName.trim(), meta: newAnimalMeta.trim() || 'Registered Profile' },
+      });
+      setAnimals((prev) => [...prev, animal]);
+      setSelectedAnimalId(animal.id);
+      setNewAnimalName('');
+      setNewAnimalMeta('');
+      setAddingAnimal(false);
+    } catch (err) {
+      window.alert(err.status === 401 ? 'Please sign in first.' : err.message);
+    }
   };
 
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
     if (file) {
       setUploadedFileName(file.name);
+      setAttachment(file);
     }
   };
 
-  const handleConfirm = () => {
-    const code = Math.floor(100000 + Math.random() * 900000);
-    const chosenAnimal = animals.find((a) => a.id === selectedAnimalId)?.name ?? 'Livestock Profile';
-    const booking = {
-      id: `NC-BD-${code}`,
-      doctorName: doctor.name,
-      animalName: chosenAnimal,
-      slot,
-      channel,
-      jitsiLink: `https://meet.jit.si/NatureCare-Consult-${code}`,
-      symptoms: symptoms.trim() || 'General veterinary telehealth triage',
-    };
-    setConfirmedSession(booking);
-    onConfirmBooking(booking);
+  const handleConfirm = async () => {
+    const animalName = animals.find((a) => a.id === selectedAnimalId)?.name;
+    if (!animalName) return window.alert('Add or select an animal first (sign in as a farmer).');
+    const form = new FormData();
+    Object.entries({ doctorId: doctor.id, animalName, slot, channel }).forEach(([k, v]) => form.append(k, v));
+    if (symptoms.trim()) form.append('symptoms', symptoms.trim());
+    if (attachment) form.append('attachment', attachment);
+    setSaving(true);
+    try {
+      const { appointment } = await api('/appointments', { method: 'POST', body: form });
+      const booking = { ...appointment, id: appointment.code };
+      setConfirmedSession(booking);
+      onConfirmBooking(booking);
+    } catch (err) {
+      window.alert(err.status === 401 ? 'Please sign in to book.' : err.message);
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -395,6 +414,7 @@ export default function BookingModal({
               <button
                 type="button"
                 onClick={handleConfirm}
+              disabled={saving}
                 className="px-6 py-2.5 rounded-xl bg-primary text-on-primary text-sm font-bold hover:bg-primary-container transition-colors shadow-md flex items-center gap-2 cursor-pointer"
               >
                 <span>Confirm & Launch Session</span>

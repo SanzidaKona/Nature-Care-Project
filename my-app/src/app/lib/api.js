@@ -4,14 +4,15 @@ let accessToken = null; // kept in memory only, never in localStorage
 let pending = null;
 
 async function send(path, { method = 'GET', body } = {}) {
+  const isForm = typeof FormData !== 'undefined' && body instanceof FormData;
   const res = await fetch(`${API}${path}`, {
     method,
     credentials: 'include',
     headers: {
-      ...(body && { 'Content-Type': 'application/json' }),
+      ...(body && !isForm && { 'Content-Type': 'application/json' }),
       ...(accessToken && { Authorization: `Bearer ${accessToken}` }),
     },
-    body: body && JSON.stringify(body),
+    body: isForm ? body : body && JSON.stringify(body),
   });
   const data = res.status === 204 ? {} : await res.json().catch(() => ({}));
   if (!res.ok) {

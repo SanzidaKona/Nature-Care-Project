@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from 'react';
+import { api } from '../lib/api';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   BadgeCheck,
@@ -24,7 +25,7 @@ import TelehealthRoom from '../components/find-vet-doctors/TelehealthRoom.jsx';
 import {
   CADRES,
   DIVISIONS,
-  DOCTORS,
+  DOCTORS as SAMPLE_DOCTORS,
   SPECIALIZATIONS,
 } from '../data/find/doctors.js';
 
@@ -43,11 +44,25 @@ export default function FindVetDoctorsPage() {
   const [sortBy, setSortBy] = useState('rating');
   const [currentPage, setCurrentPage] = useState(1);
 
+  const [DOCTORS, setDoctors] = useState([]);
   const [bookingDoctor, setBookingDoctor] = useState(null);
   const [credentialsDoctor, setCredentialsDoctor] = useState(null);
-  const [activeRoomDoctor, setActiveRoomDoctor] = useState(DOCTORS[0]);
+  const [activeRoomDoctor, setActiveRoomDoctor] = useState(SAMPLE_DOCTORS[0]);
   const [activeSessionId, setActiveSessionId] = useState('NC-BD-9281-CONF');
   const [bookings, setBookings] = useState([]);
+
+  // Doctor list comes from the database
+  useEffect(() => {
+    const text = ['name', 'bnName', 'degree', 'hospital', 'division', 'districtLabel', 'cadre', 'avatarUrl', 'nextSlotLabel', 'feeNote', 'phone', 'whatsapp', 'dlsRegNo', 'modalSubtitle'];
+    api('/doctors?limit=50')
+      .then(({ doctors }) => {
+        // newly registered vets may not have filled every field yet
+        const list = doctors.map((d) => ({ ...Object.fromEntries(text.map((k) => [k, ''])), ...d }));
+        setDoctors(list);
+        if (list[0]) setActiveRoomDoctor(list[0]);
+      })
+      .catch((err) => window.alert(`Could not load doctors: ${err.message}`));
+  }, []);
 
   const toggleSpecialization = (key) => {
     setCurrentPage(1);
@@ -117,7 +132,7 @@ export default function FindVetDoctorsPage() {
       if (sortBy === 'experience') return b.experienceYears - a.experienceYears;
       return b.rating - a.rating;
     });
-  }, [
+  }, [DOCTORS, 
     searchQuery,
     division,
     selectedSpecs,

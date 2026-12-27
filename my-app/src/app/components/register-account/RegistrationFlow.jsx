@@ -1,5 +1,5 @@
 "use client";
-import { api } from '../../lib/api';
+import { api, logout } from '../../lib/api';
 import { useEffect, useRef, useState } from 'react';
 import { DISTRICTS, UPAZILA_MAP } from "../../data/register/bangladeshLocations.js";
 import { TRANSLATIONS } from "../../data/register/translations.js";
@@ -48,7 +48,9 @@ export function RegistrationFlow({ language, onNavigate, onRegisterComplete }) {
     setUpazila('');
   };
 
+  const [certificateFile, setCertificateFile] = useState(null);
   const handleFileChange = (e) => {
+    setCertificateFile(e.target.files?.[0] || null);
     const file = e.target.files?.[0];
     if (!file) return;
     if (file.size > 5 * 1024 * 1024) {
@@ -177,6 +179,19 @@ export function RegistrationFlow({ language, onNavigate, onRegisterComplete }) {
     } catch (err) {
       setOtpError(err.message);
       return;
+    }
+    // Upload needs a login: sign in briefly, send the certificate, sign out
+    if (role === 'veterinarian' && certificateFile) {
+      try {
+        await api('/auth/login', { method: 'POST', body: { mobileNumber: newUser.mobileNumber, password, remember: false } });
+        const form = new FormData();
+        form.append('certificate', certificateFile);
+        await api('/doctors/me/certificate', { method: 'POST', body: form });
+      } catch (err) {
+        window.alert(`Account created, but the certificate was not uploaded: ${err.message}`);
+      } finally {
+        await logout();
+      }
     }
     onRegisterComplete();
     setStep('form');
