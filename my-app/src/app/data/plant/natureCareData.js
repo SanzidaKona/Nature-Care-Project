@@ -1,17 +1,10 @@
-import amanPaddyImg from '../assets/images/plant_aman_paddy_1798468240910.jpg';
-import himsagarMangoImg from '../assets/images/plant_himsagar_mango_1798468240941.jpg';
-import rooftopGardenImg from '../assets/images/plant_rooftop_garden_1798468241890.jpg';
-import potatoBlightImg from '../assets/images/plant_potato_blight_1798468241746.jpg';
-import organicCompostImg from '../assets/images/plant_organic_compost_1798468242850.jpg';
-import indoorFoliageImg from '../assets/images/plant_indoor_foliage_1798468241608.jpg';
-
-export const ASSETS = {
-  amanPaddy: amanPaddyImg,
-  himsagarMango: himsagarMangoImg,
-  rooftopGarden: rooftopGardenImg,
-  potatoBlight: potatoBlightImg,
-  organicCompost: organicCompostImg,
-  indoorFoliage: indoorFoliageImg,
+ export const ASSETS = {
+  amanPaddy: '/images/plant_aman_paddy_1798468240910.jpg',
+  himsagarMango: '/images/plant_himsagar_mango_1798468240941.jpg',
+  rooftopGarden: '/images/plant_rooftop_garden_1798468241890.jpg',
+  potatoBlight: '/images/plant_potato_blight_1798468241746.jpg',
+  organicCompost: '/images/plant_organic_compost_1798468242850.jpg',
+  indoorFoliage: '/images/plant_indoor_foliage_1798468241608.jpg',
 };
 
 export const NAV_ITEMS = [
@@ -42,8 +35,8 @@ export const PLANT_GUIDES = [
       'ব্রি ধান-২৮, ২৯ ও ৮৭-এর জন্য পাতায় দাগ পর্যবেক্ষণ, এডব্লিউডি সেচ পদ্ধতি এবং ইউরিয়া-পটাশ প্রয়োগের নিয়ম।',
     readTime: '6 min protocol',
     readTimeBn: '৬ মিনিটের নির্দেশিকা',
-    image: amanPaddyImg,
-    imageUrl: amanPaddyImg,
+    image: ASSETS.amanPaddy,
+    imageUrl: ASSETS.amanPaddy,
     imageAlt: 'Lush green Aman rice paddy fields in Bangladesh',
     keywords: 'aman boro paddy rice blast stem borer sylhet dinajpur brri',
     regions: 'Sylhet, Dinajpur, Naogaon, Mymensingh',
@@ -99,8 +92,8 @@ export const PLANT_GUIDES = [
       'রপ্তানিযোগ্য রাজশাহী আমের জন্য মুকুল সুরক্ষা স্প্রে, ফেরোমন ফাঁদ স্থাপন এবং ফ্রুট ব্যাগিং পদ্ধতি।',
     readTime: '5 min protocol',
     readTimeBn: '৫ মিনিটের নির্দেশিকা',
-    image: himsagarMangoImg,
-    imageUrl: himsagarMangoImg,
+    image: ASSETS.himsagarMango,
+    imageUrl: ASSETS.himsagarMango,
     imageAlt: 'Ripe Himsagar mangoes on orchard tree in Rajshahi',
     keywords: 'mango himsagar amrapali rajshahi chapainawabganj hopper fruit fly orchard',
     regions: 'Rajshahi, Chapainawabganj, Satkhira, Naogaon',
@@ -156,8 +149,8 @@ export const PLANT_GUIDES = [
       'হালকা কোকোপিট-ভার্মিকম্পোস্ট মাটির মিশ্রণ, ড্রিপ সেচ এবং মিলিবাগ দমনে জৈব নিম তেল স্প্রে।',
     readTime: '5 min guide',
     readTimeBn: '৫ মিনিটের নির্দেশিকা',
-    image: rooftopGardenImg,
-    imageUrl: rooftopGardenImg,
+    image: ASSETS.rooftopGarden,
+    imageUrl: ASSETS.rooftopGarden,
     imageAlt: 'Thriving urban rooftop garden with lemon and tomato pots',
     keywords: 'rooftop garden chhadbagan lemon chili tomato dhaka chattogram pot grow bag',
     regions: 'Dhaka, Chattogram, Sylhet, Khulna Urban Areas',
@@ -213,8 +206,8 @@ export const PLANT_GUIDES = [
       'রাতের তাপমাত্রা ১৫°সে-এর নিচে নামলে প্রতিরোধমূলক ছত্রাকনাশক স্প্রে, ভেলি নিষ্কাশন ও নিচের পাতা ছাঁটাই।',
     readTime: '6 min protocol',
     readTimeBn: '৬ মিনিটের নির্দেশিকা',
-    image: potatoBlightImg,
-    imageUrl: potatoBlightImg,
+    image: ASSETS.potatoBlight,
+    imageUrl: ASSETS.potatoBlight,
     imageAlt: 'Green potato crop rows in rural Bangladesh',
     keywords: 'potato tomato late blight early blight munshiganj bogura rangpur winter fog',
     regions: 'Bogura, Rangpur, Munshiganj, Joypurhat',
@@ -270,8 +263,8 @@ export const PLANT_GUIDES = [
       'মাটির জৈব পদার্থ বৃদ্ধি, দস্তা ও বোরনের ঘাটতি পূরণ এবং প্রাকৃতিকভাবে ঢলে পড়া রোগ দমন।',
     readTime: '7 min guide',
     readTimeBn: '৭ মিনিটের নির্দেশিকা',
-    image: organicCompostImg,
-    imageUrl: organicCompostImg,
+    image: ASSETS.organicCompost,
+    imageUrl: ASSETS.organicCompost,
     imageAlt: 'Rich organic vermicompost soil with hand trowel',
     keywords: 'soil vermicompost trichoderma npk fertilizer zinc boron organic compost',
     regions: 'All 30 Agro-Ecological Zones (AEZ)',
@@ -327,8 +320,8 @@ export const PLANT_GUIDES = [
       'পানি দেওয়ার আগে মাটির আর্দ্রতা পরীক্ষা, উজ্জ্বল পরোক্ষ আলোয় অবস্থান এবং টব পরিবর্তনের সঠিক নিয়ম।',
     readTime: '4 min guide',
     readTimeBn: '৪ মিনিটের নির্দেশিকা',
-    image: indoorFoliageImg,
-    imageUrl: indoorFoliageImg,
+    image: ASSETS.indoorFoliage,
+    imageUrl: ASSETS.indoorFoliage,
     imageAlt: 'Healthy potted indoor monstera and snake plant',
     keywords: 'indoor plant monstera snake plant root rot watering balcony ornamentals',
     regions: 'Apartment Balconies & Indoor Spaces',
@@ -1045,5 +1038,92 @@ export const INITIAL_NOTIFICATIONS = [
     timeAgo: '1d ago',
     category: 'schedule',
     read: true,
+  },
+];
+export const ANIMAL_GUIDES = LIVESTOCK_GUIDES;
+export const LIVESTOCK_SCHEDULES = LIVESTOCK_GUIDES;
+export const CROP_CALENDAR_DATA = CROP_CALENDAR;
+export const TRANSLATIONS = UI_COPY;
+export const INITIAL_COMMUNITY_POSTS = INITIAL_QUESTIONS;
+export const SYMPTOM_RULES = SYMPTOM_LIBRARY;
+
+export const VET_DOCTORS = [
+  {
+    id: 'dr-anjali-das',
+    name: 'Dr. Anjali Das',
+    role: 'Senior Livestock & Dairy Vet',
+    regNumber: 'BVC-4821',
+    division: 'Dhaka',
+    district: 'Savar / Gazipur',
+    specialty: 'Livestock Vet',
+    languages: 'বাংলা, English',
+    nextSlot: 'Today, 4:30 PM',
+    fee: 'Free (Community Roster)',
+    experience: '11 yrs clinical experience',
+  },
+  {
+    id: 'dr-mahmud-hasan',
+    name: 'Dr. Mahmudul Hasan',
+    role: 'Principal Scientific Officer (Agronomy)',
+    regNumber: 'DAE-BARI-209',
+    division: 'Rajshahi',
+    district: 'Chapainawabganj / Rajshahi',
+    specialty: 'Agronomist (DAE)',
+    languages: 'বাংলা, English',
+    nextSlot: 'Today, 5:15 PM',
+    fee: 'Free (DAE Advisory)',
+    experience: '14 yrs orchard & paddy',
+  },
+  {
+    id: 'dr-farhana-akter',
+    name: 'Dr. Farhana Akter',
+    role: 'Poultry & Hatchery Biosecurity Specialist',
+    regNumber: 'BVC-5194',
+    division: 'Bogura',
+    district: 'Bogura / Rangpur',
+    specialty: 'Poultry Specialist',
+    languages: 'বাংলা, English',
+    nextSlot: 'Tomorrow, 10:00 AM',
+    fee: 'BDT 150 Telehealth',
+    experience: '8 yrs commercial poultry',
+  },
+  {
+    id: 'dr-tanvir-ahmed',
+    name: 'Dr. Tanvir Ahmed',
+    role: 'Small Animal & Companion Pet Surgeon',
+    regNumber: 'BVC-6032',
+    division: 'Dhaka',
+    district: 'Dhanmondi / Uttara',
+    specialty: 'Pet Surgeon',
+    languages: 'বাংলা, English',
+    nextSlot: 'Today, 7:00 PM',
+    fee: 'BDT 300 Telehealth',
+    experience: '7 yrs companion practice',
+  },
+  {
+    id: 'dr-shafiqul-islam',
+    name: 'Dr. Shafiqul Islam',
+    role: 'Haor Livestock & Duck Disease Officer',
+    regNumber: 'BVC-3910',
+    division: 'Sylhet',
+    district: 'Sunamganj / Sylhet',
+    specialty: 'Livestock Vet',
+    languages: 'বাংলা, Sylheti, English',
+    nextSlot: 'Tomorrow, 9:30 AM',
+    fee: 'Free (DLS Extension)',
+    experience: '15 yrs wetland livestock',
+  },
+  {
+    id: 'dr-nusrat-jahan',
+    name: 'Dr. Nusrat Jahan',
+    role: 'Horticulture & Rooftop Crop Advisor',
+    regNumber: 'DAE-HORT-412',
+    division: 'Chattogram',
+    district: 'Chattogram / Cox’s Bazar',
+    specialty: 'Agronomist (DAE)',
+    languages: 'বাংলা, English',
+    nextSlot: 'Today, 6:00 PM',
+    fee: 'Free (DAE Advisory)',
+    experience: '9 yrs urban & coastal crops',
   },
 ];
