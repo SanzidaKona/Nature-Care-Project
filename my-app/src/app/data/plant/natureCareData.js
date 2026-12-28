@@ -1,9 +1,9 @@
-import amanPaddyImg from '../../assets/images/plant_aman_paddy_1798468240910.jpg';
-import himsagarMangoImg from '../../assets/images/plant_himsagar_mango_1798468240941.jpg';
-import rooftopGardenImg from '../../assets/images/plant_rooftop_garden_1798468241890.jpg';
-import potatoBlightImg from '../../assets/images/plant_potato_blight_1798468241746.jpg';
-import organicCompostImg from '../../assets/images/plant_organic_compost_1798468242850.jpg';
-import indoorFoliageImg from '../../assets/images/plant_indoor_foliage_1798468241608.jpg';
+import amanPaddyImg from '../assets/images/plant_aman_paddy_1798468240910.jpg';
+import himsagarMangoImg from '../assets/images/plant_himsagar_mango_1798468240941.jpg';
+import rooftopGardenImg from '../assets/images/plant_rooftop_garden_1798468241890.jpg';
+import potatoBlightImg from '../assets/images/plant_potato_blight_1798468241746.jpg';
+import organicCompostImg from '../assets/images/plant_organic_compost_1798468242850.jpg';
+import indoorFoliageImg from '../assets/images/plant_indoor_foliage_1798468241608.jpg';
 
 export const ASSETS = {
   amanPaddy: amanPaddyImg,
