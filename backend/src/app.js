@@ -19,15 +19,36 @@ import { ApiError } from './utils/ApiError.js';
 
 export const app = express();
 
+// Render-এর HTTPS প্রক্সিতে সিকিউর কুকি সঠিকভাবে কাজ করার জন্য
+app.set('trust proxy', 1);
+
+const allowedOrigins = [
+  'http://localhost:3000',
+  'https://nature-care-project.vercel.app',
+  ...(env.clientUrl ? env.clientUrl.split(',').map((url) => url.trim()) : []),
+];
+
 app.use(helmet());
-app.use(cors({ origin: env.clientUrl, credentials: true }));
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new ApiError(403, 'Origin not allowed'));
+    },
+    credentials: true,
+  })
+);
 app.use(express.json({ limit: '100kb' }));
 app.use(cookieParser());
 
 // CSRF protection: reject state-changing requests from other websites
 app.use((req, res, next) => {
   const origin = req.get('origin');
-  if (req.method !== 'GET' && origin && origin !== env.clientUrl) throw new ApiError(403, 'Origin not allowed');
+  if (req.method !== 'GET' && origin && !allowedOrigins.includes(origin)) {
+    throw new ApiError(403, 'Origin not allowed');
+  }
   next();
 });
 

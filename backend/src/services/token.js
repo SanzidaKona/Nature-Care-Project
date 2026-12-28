@@ -8,7 +8,7 @@ export const COOKIE = 'nc_refresh';
 export const cookieOptions = {
   httpOnly: true,
   secure: env.isProd,
-  sameSite: 'lax',
+  sameSite: env.isProd ? 'none' : 'lax',
   path: '/api/auth',
 };
 export const hashToken = (t) => crypto.createHash('sha256').update(t).digest('hex');
