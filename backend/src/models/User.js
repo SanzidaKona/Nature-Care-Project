@@ -5,8 +5,10 @@ export const ROLES = ['farmer', 'veterinarian', 'extension_officer', 'admin'];
 const userSchema = new mongoose.Schema(
   {
     fullName: { type: String, required: true, trim: true, maxlength: 80 },
-    mobileNumber: { type: String, required: true, unique: true }, // 10 digits, without +880
-    passwordHash: { type: String, required: true, select: false },
+    mobileNumber: { type: String, unique: true, sparse: true }, // 10 digits; empty for Google accounts
+    googleId: { type: String, unique: true, sparse: true },
+    email: String,
+    passwordHash: { type: String, select: false },
     role: { type: String, enum: ROLES, default: 'farmer' },
     district: String,
     upazila: String,

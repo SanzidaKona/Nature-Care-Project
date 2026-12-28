@@ -5,10 +5,10 @@ import { ApiError } from '../utils/ApiError.js';
 const { CLOUDINARY_CLOUD_NAME: cloud_name, CLOUDINARY_API_KEY: api_key, CLOUDINARY_API_SECRET: api_secret } = process.env;
 cloudinary.config({ cloud_name, api_key, api_secret, secure: true });
 
-export const uploader = (types, files = 1) =>
+export const uploader = (types, files = 1, maxMb = 10) =>
   multer({
     storage: multer.memoryStorage(),
-    limits: { fileSize: 10 * 1024 * 1024, files },
+    limits: { fileSize: maxMb * 1024 * 1024, files },
     fileFilter: (req, file, done) =>
       types.includes(file.mimetype) ? done(null, true) : done(new ApiError(400, 'File type not allowed')),
   });

@@ -1,0 +1,23 @@
+// URL name -> [frontend data file, exported constant]
+export const SETS = {
+  diseases: ['disease/agroVetData.js', 'DISEASES_CATALOG'],
+  'district-alerts': ['disease/agroVetData.js', 'DISTRICT_ALERTS'],
+  'care-guides': ['disease/agroVetData.js', 'CARE_GUIDES'],
+  'livestock-guides': ['nature/natureCareData.js', 'LIVESTOCK_GUIDES'],
+  'nature-plant-guides': ['nature/natureCareData.js', 'PLANT_GUIDES'],
+  'vaccine-schedules': ['nature/natureCareData.js', 'VAX_SCHEDULES'],
+  'triage-subjects': ['nature/natureCareData.js', 'TRIAGE_SUBJECTS'],
+  'triage-outcomes': ['nature/natureCareData.js', 'TRIAGE_OUTCOMES'],
+  'plant-guides': ['plant/natureCareData.js', 'PLANT_GUIDES'],
+  'animal-guides': ['plant/natureCareData.js', 'ANIMAL_GUIDES'],
+  'crop-calendar': ['plant/natureCareData.js', 'CROP_CALENDAR_DATA'],
+  'livestock-schedules': ['plant/natureCareData.js', 'LIVESTOCK_SCHEDULES'],
+  'symptom-rules': ['plant/natureCareData.js', 'SYMPTOM_RULES'],
+  'home-plant-guides': ['naturecareData.js', 'PLANT_GUIDES'],
+  'home-livestock-protocols': ['naturecareData.js', 'LIVESTOCK_PROTOCOLS'],
+  'home-symptom-triage': ['naturecareData.js', 'SYMPTOM_TRIAGE_DB'],
+  'biosecurity-alerts': ['naturecareData.js', 'BIOSECURITY_ALERTS'],
+  'sample-reports': ['naturecareData.js', 'SAMPLE_LEAF_REPORTS'],
+  'seed-plant-guides': ['seed/seedData.js', 'PLANT_GUIDES'],
+  'seed-livestock-guides': ['seed/seedData.js', 'LIVESTOCK_GUIDES'],
+};

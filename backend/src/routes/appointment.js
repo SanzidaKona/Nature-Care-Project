@@ -6,7 +6,7 @@ import * as v from '../validators/care.js';
 import { uploader } from '../services/upload.js';
 
 const router = Router();
-const attachment = uploader(['image/jpeg', 'image/png', 'image/webp', 'video/mp4']).single('attachment');
+const attachment = uploader(['image/jpeg', 'image/png', 'image/webp', 'video/mp4'], 1, 20).single('attachment');
 router.use(requireAuth);
 
 router.get('/', appointment.list);

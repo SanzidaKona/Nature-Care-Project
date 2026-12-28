@@ -1,4 +1,5 @@
 "use client";
+import { api } from '../../lib/api';
 import { useState } from 'react';
 
 export function SignInView({ language, registeredUsers, onSignInSuccess, onNavigate }) {
@@ -7,22 +8,16 @@ export function SignInView({ language, registeredUsers, onSignInSuccess, onNavig
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState(null);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError(null);
     const cleaned = mobileNumber.replace(/\D/g, '');
-    const found = registeredUsers.find(
-      (u) => u.mobileNumber === cleaned && (!u.password || u.password === password)
-    );
-    if (!found) {
-      setError(
-        language === 'bn'
-          ? 'মোবাইল নম্বর বা পাসওয়ার্ড সঠিক নয়। নিচের ডেমো অ্যাকাউন্ট অথবা নিবন্ধিত তথ্য ব্যবহার করুন।'
-          : 'Invalid +880 mobile number or password. Use a registered account or select a quick demo profile below.'
-      );
-      return;
+    try {
+      const { user } = await api('/auth/login', { method: 'POST', body: { mobileNumber: cleaned, password } });
+      onSignInSuccess(user);
+    } catch (err) {
+      setError(err.message);
     }
-    onSignInSuccess(found);
   };
 
   return (
@@ -120,31 +115,6 @@ export function SignInView({ language, registeredUsers, onSignInSuccess, onNavig
         </form>
 
         {/* Quick Demo Sign-In Directory */}
-        <div className="pt-4 border-t border-outline-variant/40 flex flex-col gap-3">
-          <span className="text-xs font-bold text-on-surface-variant tracking-wider uppercase">
-            {language === 'bn'
-              ? 'দ্রুত পরীক্ষার জন্য নিবন্ধিত অ্যাকাউন্ট (এক ক্লিকে লগইন)'
-              : 'Registered Registry Profiles (One-Click Demo Sign In)'}
-          </span>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {registeredUsers.slice(0, 3).map((u) => (
-              <button
-                key={u.id}
-                type="button"
-                onClick={() => onSignInSuccess(u)}
-                className="text-left p-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors flex flex-col gap-1 cursor-pointer"
-              >
-                <span className="text-sm font-bold text-on-surface truncate">{u.fullName}</span>
-                <span className="text-xs text-primary font-semibold capitalize">
-                  {u.role.replace('_', ' ')}
-                </span>
-                <span className="text-[11px] font-mono text-on-surface-variant tabular-nums">
-                  +880 {u.mobileNumber}
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
     </div>
   );
