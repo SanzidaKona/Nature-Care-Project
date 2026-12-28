@@ -1,16 +1,34 @@
 "use client";
-import { useState } from 'react';
+import { useEffect, useState } from "react";
 
 export const SmartImage = ({
   src,
   alt,
-  className = '',
-  fallbackIcon = 'eco',
+  className = "",
+  fallbackIcon = "eco",
   fallbackLabel,
+  fallbackSrc = "",
 }) => {
-  const [failed, setFailed] = useState(false);
+  const [currentSrc, setCurrentSrc] = useState(src || "");
+  const [failed, setFailed] = useState(!src);
 
-  if (failed || !src) {
+  useEffect(() => {
+    setCurrentSrc(src || "");
+    setFailed(!src);
+  }, [src]);
+
+  const handleError = () => {
+    if (fallbackSrc && currentSrc !== fallbackSrc) {
+      setCurrentSrc(fallbackSrc);
+      return;
+    }
+    if (process.env.NODE_ENV !== "production" && currentSrc) {
+      console.warn("[SmartImage] Failed to load:", currentSrc);
+    }
+    setFailed(true);
+  };
+
+  if (failed || !currentSrc) {
     return (
       <div
         className={`flex flex-col items-center justify-center bg-gradient-to-br from-surface-container-low via-primary-fixed/30 to-surface-container text-primary p-4 text-center ${className}`}
@@ -31,12 +49,12 @@ export const SmartImage = ({
 
   return (
     <img
-      src={src}
+      src={currentSrc}
       alt={alt}
-      referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      onError={handleError}
       className={className}
-      loading="lazy"
+      loading="eager"
+      decoding="async"
     />
   );
 };
