@@ -1,29 +1,31 @@
 "use client";
-import { useMemo, useState } from 'react';
-import { ANIMAL_GUIDES, LIVESTOCK_SCHEDULES } from '../../data/plant/natureCareData.js';
+import { useMemo, useState } from "react";
+import { SmartImage } from "../../components/plant-guides/SmartImage.jsx";
+import { ANIMAL_GUIDES, LIVESTOCK_SCHEDULES } from "../../data/plant/natureCareData.js";
+
 const ANIMAL_CATEGORIES = [
-  { id: 'all', icon: 'apps', label: 'All Animals' },
-  { id: 'cattle', icon: 'pets', label: 'Dairy & Cattle' },
-  { id: 'goat', icon: 'cruelty_free', label: 'Goats & Sheep' },
-  { id: 'poultry', icon: 'egg', label: 'Poultry & Ducks' },
-  { id: 'pets', icon: 'favorite', label: 'Pets & Companion' },
+  { id: "all", icon: "apps", label: "All Animals" },
+  { id: "cattle", icon: "pets", label: "Dairy & Cattle" },
+  { id: "goat", icon: "cruelty_free", label: "Goats & Sheep" },
+  { id: "poultry", icon: "egg", label: "Poultry & Ducks" },
+  { id: "pets", icon: "favorite", label: "Pets & Companion" },
 ];
 
 export const AnimalLivestockScreen = ({ onNavigate, onOpenGuide }) => {
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [scheduleSpecies, setScheduleSpecies] = useState('cattle');
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [scheduleSpecies, setScheduleSpecies] = useState("cattle");
 
   const filteredGuides = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return ANIMAL_GUIDES.filter((g) => {
-      const matchesCat = activeCategory === 'all' || g.category === activeCategory;
-      const hay = `${g.title} ${g.summary} ${g.categoryLabel} ${g.kickerText}`.toLowerCase();
+      const matchesCat = activeCategory === "all" || g.category === activeCategory;
+      const hay = `${g.title || ""} ${g.summary || ""} ${g.categoryLabel || ""} ${g.kickerText || ""}`.toLowerCase();
       return matchesCat && (!q || hay.includes(q));
     });
   }, [activeCategory, searchQuery]);
 
-  const scheduleRows = LIVESTOCK_SCHEDULES[scheduleSpecies];
+  const scheduleRows = LIVESTOCK_SCHEDULES[scheduleSpecies] || [];
 
   return (
     <div className="flex flex-col w-full">
@@ -70,7 +72,7 @@ export const AnimalLivestockScreen = ({ onNavigate, onOpenGuide }) => {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
-                onClick={() => onNavigate('disease-symptom-checker')}
+                onClick={() => onNavigate("disease-symptom-checker")}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary text-sm font-semibold shadow-sm hover:bg-primary transition-colors cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[18px]">stethoscope</span>
@@ -78,7 +80,7 @@ export const AnimalLivestockScreen = ({ onNavigate, onOpenGuide }) => {
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('find-vet-doctors')}
+                onClick={() => onNavigate("find-vet-doctors")}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant text-sm font-semibold hover:bg-surface-container transition-colors cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[18px] text-primary">
@@ -139,8 +141,8 @@ export const AnimalLivestockScreen = ({ onNavigate, onOpenGuide }) => {
                   onClick={() => setActiveCategory(cat.id)}
                   className={`px-3.5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                     isActive
-                      ? 'bg-primary text-on-primary shadow-sm'
-                      : 'bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
+                      ? "bg-primary text-on-primary shadow-sm"
+                      : "bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high"
                   }`}
                 >
                   <span className="material-symbols-outlined text-[18px]">{cat.icon}</span>
@@ -186,13 +188,25 @@ export const AnimalLivestockScreen = ({ onNavigate, onOpenGuide }) => {
             {filteredGuides.map((guide) => (
               <article
                 key={guide.id}
-                className="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm hover:shadow-md transition-shadow p-6 flex flex-col justify-between gap-4"
+                className="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col justify-between gap-4"
               >
-                <div className="space-y-3">
+                {guide.imageUrl && (
+                  <div className="h-44 w-full overflow-hidden bg-surface-container">
+                    <SmartImage
+                      src={guide.imageUrl}
+                      alt={guide.imageAlt || guide.title}
+                      className="w-full h-full object-cover"
+                      fallbackIcon={guide.speciesIcon || "pets"}
+                      fallbackLabel={guide.categoryLabel}
+                    />
+                  </div>
+                )}
+
+                <div className="p-6 pb-0 space-y-3">
                   <div className="flex items-center justify-between gap-3">
                     <div
                       className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
-                        guide.kickerColor === 'secondary' ? 'text-secondary' : 'text-primary'
+                        guide.kickerColor === "secondary" ? "text-secondary" : "text-primary"
                       }`}
                     >
                       <span className="material-symbols-outlined text-[16px]">
@@ -203,7 +217,7 @@ export const AnimalLivestockScreen = ({ onNavigate, onOpenGuide }) => {
                       </span>
                     </div>
                     <span
-                      className={`inline-flex items-center justify-center w-9 h-9 rounded-lg ${guide.accentBg}`}
+                      className={`inline-flex items-center justify-center w-9 h-9 rounded-lg ${guide.accentBg || "bg-surface-container-low"}`}
                     >
                       <span className="material-symbols-outlined text-[20px]">
                         {guide.speciesIcon}
@@ -217,7 +231,7 @@ export const AnimalLivestockScreen = ({ onNavigate, onOpenGuide }) => {
                   <p className="text-sm text-on-surface-variant leading-relaxed">{guide.summary}</p>
                 </div>
 
-                <div className="pt-3 border-t border-surface-container flex items-center justify-between">
+                <div className="px-6 py-4 border-t border-surface-container flex items-center justify-between">
                   <span className="text-xs font-medium text-on-surface-variant">
                     {guide.readTime}
                   </span>
@@ -227,9 +241,11 @@ export const AnimalLivestockScreen = ({ onNavigate, onOpenGuide }) => {
                       onOpenGuide({
                         badge: guide.categoryLabel,
                         title: guide.title,
+                        imageUrl: guide.imageUrl,
+                        imageAlt: guide.imageAlt || guide.title,
                         steps: guide.steps,
                         dosageNote: guide.dosageNote,
-                        domain: 'animal',
+                        domain: "animal",
                       })
                     }
                     className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline cursor-pointer"
@@ -260,9 +276,9 @@ export const AnimalLivestockScreen = ({ onNavigate, onOpenGuide }) => {
 
             <div className="inline-flex bg-surface-container-high p-1 rounded-xl shrink-0 self-start md:self-auto">
               {[
-                { key: 'cattle', label: 'Cattle & Buffalo' },
-                { key: 'goat', label: 'Goat & Sheep' },
-                { key: 'poultry', label: 'Poultry & Duck' },
+                { key: "cattle", label: "Cattle & Buffalo" },
+                { key: "goat", label: "Goat & Sheep" },
+                { key: "poultry", label: "Poultry & Duck" },
               ].map((tab) => (
                 <button
                   key={tab.key}
@@ -270,8 +286,8 @@ export const AnimalLivestockScreen = ({ onNavigate, onOpenGuide }) => {
                   onClick={() => setScheduleSpecies(tab.key)}
                   className={`px-3.5 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-colors cursor-pointer ${
                     scheduleSpecies === tab.key
-                      ? 'bg-primary text-on-primary shadow-sm'
-                      : 'text-on-surface-variant hover:text-on-surface'
+                      ? "bg-primary text-on-primary shadow-sm"
+                      : "text-on-surface-variant hover:text-on-surface"
                   }`}
                 >
                   {tab.label}
