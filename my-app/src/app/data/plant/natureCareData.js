@@ -1,19 +1,16 @@
 export const ASSETS = {
-  logo: 'https://lh3.googleusercontent.com/aida/ALJJyrDa_0JgGLX5VtlTPS8BbrWQ5uLnbA4-zPUEIczGYRxBGDGyCSKsvGDrrb9TMLYpGhAAGRlbj26XKYJfGIJdoBiE8zeaexml45Pm5LlgEczIcYOUkUspMv7sS2JDiQMVHvzfChMz_g3BVM3Mzzs-uXM5jgWHP1WNM_ZljdZgJ52k-iFXVoetdHCEhZpPc_p1R65tL63Ks32m_yLTRv_poXrOpTlNrGHlysk7m5YJ8LMycQ',
-  profileAvatar:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCKsUPWngmaf9FQq7luZ7OmbaiKvGqalMXSJkeOPvBBZpKAXpLPl3QQkt1s8OzsbBM8qLlMwJLJt_xWBtL0MVN4ugMVCfzYhxH-LZeHHPQLiggX_AEPcDJd-3y9t7IPbyVwvJCTtxN0CFdqxyjjT3htX010P7nrXrDPsIsayOt22fo5ScHgO-rOMpfHQsPz1rEV-0-oHJue7PYJh52sN-YJKTGYa0yZXiSvDJJ_KaavtF0',
-  amanPaddy:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB_m-wOy2Bg4I-SVqJgLt9ni-O_42FSCxMB6ZKuejb4xl7yAGOxNWb3hcQIQ717CsJ9J27rKo6yduyvfmEtsnhUkJXVuOcM3mG1wjzhlgSPICdPYhcwR77XwbEEBkTbjSRWaKjD8RFBS7ChcfoFeRhcKLOZ1pf7cjK5DqL8Djku4Z7JA_z4LsK-Z2DjbtOG1uc4YLuqI64h0lijP9ZBU9AnE8xEaH4tY9nQUDwlbseoV2McWF-MBDz_0Q',
-  himsagarMango:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBzYZa9-z2dm1eIQ9HqMgQobdy3ouappvwrwKaCR1UD5XDCChkIESFLgim8SgDxjAorloHOHRPAaO7axHbVy1zJDDgKsTOwotEx2Nn_Tp_avCpnOEp0iY6G-PafP8Jvy8TMh1deDhW5j8OkdWks3RQwPQgEgaV7qWH1ILL0iQEHQN8jJgMhq1VQJgOsY7P-L7h1qq8WyE-EvJTPDjRSg-kSD33Zl7OBQYju_5D9eBf1fj0dUfFEPdfCMNLHjdc',
-  rooftopGarden:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDS9hn39nVHV5DREnjDAbiWmGWnVPWewnmQtFv3W3otDNzqF3nnGnWgmt9b87q9bdV9NbbAyy0LSoalS7E1akjBVuQ-YCtMOl7P2Q3yao9I1QHf4VCW3gA3TO4ughZuGp0iexry0X4fMmQ4R0nBWx8sJKHJnXbGLDeZqvpl1w3u_OCMPhPqpBZbh7o_seuOf2g2U7OZ-oWheYuws-dwiQt8NH17kKxuiie28ghBuyidHf1bwRbvW0Q9LOW8Lw',
-  potatoBlight:
-    'https://lh3.googleusercontent.com/aida/ALJJyrASpocBeqmA_P5bWVWBHyArjc-ktuIA8JQMGwqI6twXbqr6D-kU8r3TRTMTzypzZtshtLf-1bUzPDtF9odefV3pI39kVzEe0jq-C_C7D8JI1JQnVgaLf95nrmHK2feKYS2ux4R_TjTbiRgsr82roqy9EzITZrb4O7ctY21hU2VQj3YEd02uKENZHKu8BsNQ9AX6EMWWRZH6cGS23IBySmfpwGNp4Isl_jGfhb_1oeqRlH9tCImO25nzGVdr_g',
-  organicCompost:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAExCTnjnRlsrN16TvxKFAiDqxuv5ikvu_JNMiKDqd9bb6Mg_8R8YyZG8RB39bqvopSpqYD4VHN1xA7X313mxqn2vxr_XBySFXbhpf04coRG8JKO2G2TaSBmLyw5YCtbf7NF35vun2UyC_gejrbjH5FwAj2v9fYa_uXaAaXAa6u-O6DjPuYNbdB8SAJDbn90iUKHHZonc5vKAHVEvFirG7HgPcpcfsFAfb0vbYkfYJDiEGS_1kMCah_eVjuAa_N',
-  indoorFoliage:
-    'https://lh3.googleusercontent.com/aida/ALJJyrD2vYZmQCwwd5X0fRAH5kQz5zzHX2UcMTXqJXN-F68BtBzGVgtopdyMJKwiQl4Bp7UT4xhBO9w9VVgr-NriZSU3da-kwCi4xT82sp-MC4CrQjjEx5J6NjpYHFQ5iXrvwHcTmmwIOGhbqswFk2aose5O6ioLz2jeGh98orIFolKfNfaTOnZ3CyxhJyGwF7oddD5wengIGYuUhziWb8GkVxyit3YlrKWnu1z_vEAJiZK68E4FzRA9ZOB1o9k1DC8',
+  logo: '/images/logo.png',
+  profileAvatar: '/images/avatar.jpg',
+  amanPaddy: '/images/aman-paddy.jpg',
+  himsagarMango: '/images/himsagar-mango.jpg',
+  rooftopGarden: '/images/rooftop-garden.jpg',
+  potatoBlight: '/images/potato-blight.jpg',
+  organicCompost: '/images/organic-compost.jpg',
+  indoorFoliage: '/images/indoor-foliage.jpg',
+  cattleLsdfmd: '/images/cattle-lsd-fmd.jpg',
+  goatPpr: '/images/goat-ppr.jpg',
+  poultryRanikhet: '/images/poultry-ranikhet.jpg',
+  companionPet: '/images/companion-pet.jpg',
 };
 
 export const NAV_ITEMS = [
@@ -94,7 +91,8 @@ export const TRANSLATIONS = {
     kbAdvisoryValue: 'BARI ২০২৫ মানদণ্ড',
     searchPlaceholder: 'ধান, আম, ছাদবাগান, সার খুঁজুন...',
     gridTitle: 'যাচাইকৃত চাষাবাদ ও উদ্ভিদ সুরক্ষা নির্দেশিকা',
-    gridSubtitle: 'বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (BRRI), বিএআরআই এবং ডিএই কৃষিবিদদের তত্ত্বাবধানে প্রণীত।',
+    gridSubtitle:
+      'বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (BRRI), বিএআরআই এবং ডিএই কৃষিবিদদের তত্ত্বাবধানে প্রণীত।',
     readCareGuide: 'পূর্ণ নির্দেশিকা পড়ুন',
     calendarKicker: 'বিএআরআই ও ডিএই ফসল পঞ্জিকা',
     calendarTitle: 'মৌসুমী বপন ও সার প্রয়োগের সময়সূচি',
@@ -128,7 +126,8 @@ export const PLANT_GUIDES = [
     imageUrl: ASSETS.amanPaddy,
     imageAlt: 'Lush green Aman rice paddy fields in Bangladesh',
     keywords: 'aman boro paddy rice blast stem borer sylhet dinajpur brri',
-    dosageNote: 'Tricyclazole 75 WP @ 0.8 g/L water only above economic threshold; always pair with MoP top-dressing.',
+    dosageNote:
+      'Tricyclazole 75 WP @ 0.8 g/L water only above economic threshold; always pair with MoP top-dressing.',
     steps: [
       {
         stepTitle: '1. Early Scouting',
@@ -165,7 +164,8 @@ export const PLANT_GUIDES = [
     imageUrl: ASSETS.himsagarMango,
     imageAlt: 'Ripe Himsagar mangoes on orchard tree in Rajshahi',
     keywords: 'mango himsagar amrapali rajshahi chapainawabganj hopper fruit fly orchard',
-    dosageNote: 'Never spray insecticides while flowers are fully open to protect pollinating honeybees.',
+    dosageNote:
+      'Never spray insecticides while flowers are fully open to protect pollinating honeybees.',
     steps: [
       {
         stepTitle: '1. Panicle Protection',
@@ -202,7 +202,8 @@ export const PLANT_GUIDES = [
     imageUrl: ASSETS.rooftopGarden,
     imageAlt: 'Thriving urban rooftop garden with lemon and tomato pots',
     keywords: 'rooftop garden chhadbagan lemon chili tomato dhaka chattogram pot grow bag',
-    dosageNote: '5 ml cold-pressed neem oil + 2 ml mild soap per liter of water, sprayed at dusk.',
+    dosageNote:
+      '5 ml cold-pressed neem oil + 2 ml mild soap per liter of water, sprayed at dusk.',
     steps: [
       {
         stepTitle: '1. Lightweight Potting Mix',
@@ -239,7 +240,8 @@ export const PLANT_GUIDES = [
     imageUrl: ASSETS.potatoBlight,
     imageAlt: 'Green potato crop rows in rural Bangladesh',
     keywords: 'potato tomato late blight early blight munshiganj bogura rangpur winter fog',
-    dosageNote: 'Spray preventive Mancozeb (2 g/L) before 2-day fog spells; rotate to Cymoxanil+Mancozeb on first lesion.',
+    dosageNote:
+      'Spray preventive Mancozeb (2 g/L) before 2-day fog spells; rotate to Cymoxanil+Mancozeb on first lesion.',
     steps: [
       {
         stepTitle: '1. Weather Trigger',
@@ -276,7 +278,8 @@ export const PLANT_GUIDES = [
     imageUrl: ASSETS.organicCompost,
     imageAlt: 'Rich organic vermicompost soil with hand trowel',
     keywords: 'soil vermicompost trichoderma npk fertilizer zinc boron organic compost',
-    dosageNote: 'Apply 3–5 tons/ha compost at land prep; avoid mixing Trichoderma directly with chemical fungicides.',
+    dosageNote:
+      'Apply 3–5 tons/ha compost at land prep; avoid mixing Trichoderma directly with chemical fungicides.',
     steps: [
       {
         stepTitle: '1. Organic Matter First',
@@ -313,7 +316,8 @@ export const PLANT_GUIDES = [
     imageUrl: ASSETS.indoorFoliage,
     imageAlt: 'Healthy potted indoor monstera and snake plant',
     keywords: 'indoor plant monstera snake plant root rot watering balcony ornamentals',
-    dosageNote: 'Always empty saucer trays 15 minutes after watering to prevent anaerobic root rot.',
+    dosageNote:
+      'Always empty saucer trays 15 minutes after watering to prevent anaerobic root rot.',
     steps: [
       {
         stepTitle: '1. Finger-Test Watering',
@@ -418,9 +422,12 @@ export const ANIMAL_GUIDES = [
     summary:
       'Recognizing skin nodules vs. hoof/mouth lesions, fever management, mosquito vector control, and herd quarantine.',
     readTime: '6 min protocol',
+    imageUrl: ASSETS.cattleLsdfmd,
+    imageAlt: 'Dairy cattle in rural Bangladesh shed',
     speciesIcon: 'pets',
     accentBg: 'bg-secondary-fixed/50 text-on-secondary-fixed',
-    dosageNote: 'Never administer steroids in viral LSD; consult Upazila Livestock Officer for secondary antibiotic cover.',
+    dosageNote:
+      'Never administer steroids in viral LSD; consult Upazila Livestock Officer for secondary antibiotic cover.',
     steps: [
       {
         stepTitle: '1. Early Isolation & Shed Hygiene',
@@ -450,9 +457,12 @@ export const ANIMAL_GUIDES = [
     summary:
       'Preventing high-mortality PPR viral diarrhea, raised slatted housing (Macha), and seasonal liver-fluke deworming.',
     readTime: '5 min protocol',
+    imageUrl: ASSETS.goatPpr,
+    imageAlt: 'Black Bengal goats on raised slatted housing',
     speciesIcon: 'cruelty_free',
     accentBg: 'bg-primary-fixed/60 text-on-primary-fixed-variant',
-    dosageNote: 'Vaccinate kids at 4 months of age with DLS PPR vaccine; avoid wet grazing after heavy rain.',
+    dosageNote:
+      'Vaccinate kids at 4 months of age with DLS PPR vaccine; avoid wet grazing after heavy rain.',
     steps: [
       {
         stepTitle: '1. Raised Macha Housing',
@@ -482,9 +492,12 @@ export const ANIMAL_GUIDES = [
     summary:
       'Eye-drop BCRDV schedule for chicks, footbath biosecurity at coop entry, and electrolyte support during heatwaves.',
     readTime: '5 min guide',
+    imageUrl: ASSETS.poultryRanikhet,
+    imageAlt: 'Backyard poultry and ducks in farmyard',
     speciesIcon: 'egg',
     accentBg: 'bg-secondary-fixed/50 text-on-secondary-fixed',
-    dosageNote: 'Mix chilled BCRDV vaccine in distilled water and finish eye-drop dosing within 2 hours.',
+    dosageNote:
+      'Mix chilled BCRDV vaccine in distilled water and finish eye-drop dosing within 2 hours.',
     steps: [
       {
         stepTitle: '1. Chick Vaccination Days 5 & 21',
@@ -514,9 +527,12 @@ export const ANIMAL_GUIDES = [
     summary:
       'Core vaccination milestones, safe tick/flea control during humid months, and emergency toxin checklist.',
     readTime: '4 min guide',
+    imageUrl: ASSETS.companionPet,
+    imageAlt: 'Healthy companion dog and cat indoors',
     speciesIcon: 'sound_detection_dog_barking',
     accentBg: 'bg-tertiary-fixed/70 text-on-tertiary-fixed',
-    dosageNote: 'Never give human Paracetamol or Ibuprofen to cats or dogs — both are acutely toxic.',
+    dosageNote:
+      'Never give human Paracetamol or Ibuprofen to cats or dogs — both are acutely toxic.',
     steps: [
       {
         stepTitle: '1. Core Puppy & Kitten Vaccines',
