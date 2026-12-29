@@ -1,36 +1,38 @@
 "use client";
-import { useMemo, useState } from 'react';
-import { SmartImage } from '../../components/plant-guides/SmartImage.jsx';
-import { CROP_CALENDAR_DATA, PLANT_GUIDES, TRANSLATIONS } from '../../data/plant/natureCareData.js';
+import { useContent } from '../../lib/useContent';
+import { useMemo, useState } from "react";
+import { SmartImage } from "../../components/plant-guides/SmartImage.jsx";
+import { CROP_CALENDAR_DATA as CROP_CALENDAR_DATA_DATA, PLANT_GUIDES as PLANT_GUIDES_DATA, TRANSLATIONS } from "../../data/plant/natureCareData.js";
 
 const PLANT_CATEGORIES = [
-  { id: 'all', icon: 'apps', labelEn: 'All Plants', labelBn: 'সকল উদ্ভিদ' },
-  { id: 'crops', icon: 'grass', labelEn: 'Field Crops', labelBn: 'মাঠ ফসল' },
-  { id: 'orchards', icon: 'park', labelEn: 'Fruits & Orchards', labelBn: 'ফল ও বাগান' },
-  { id: 'vegetables', icon: 'nutrition', labelEn: 'Vegetables', labelBn: 'শাকসবজি' },
-  { id: 'rooftop', icon: 'potted_plant', labelEn: 'Rooftop & Indoor', labelBn: 'ছাদবাগান ও ইনডোর' },
-  { id: 'soil', icon: 'compost', labelEn: 'Soil & Fertilizer', labelBn: 'মাটি ও সার' },
+  { id: "all", icon: "apps", labelEn: "All Plants", labelBn: "সকল উদ্ভিদ" },
+  { id: "crops", icon: "grass", labelEn: "Field Crops", labelBn: "মাঠ ফসল" },
+  { id: "orchards", icon: "park", labelEn: "Fruits & Orchards", labelBn: "ফল ও বাগান" },
+  { id: "vegetables", icon: "nutrition", labelEn: "Vegetables", labelBn: "শাকসবজি" },
+  { id: "rooftop", icon: "potted_plant", labelEn: "Rooftop & Indoor", labelBn: "ছাদবাগান ও ইনডোর" },
+  { id: "soil", icon: "compost", labelEn: "Soil & Fertilizer", labelBn: "মাটি ও সার" },
 ];
 
 export const PlantGuidesScreen = ({ lang, onNavigate, onOpenGuide }) => {
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeSeason, setActiveSeason] = useState('rabi');
+  const CROP_CALENDAR_DATA = useContent('crop-calendar', CROP_CALENDAR_DATA_DATA);
+  const PLANT_GUIDES = useContent('plant-guides', PLANT_GUIDES_DATA);
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeSeason, setActiveSeason] = useState("rabi");
 
-  const t = TRANSLATIONS[lang];
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
 
   const filteredGuides = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return PLANT_GUIDES.filter((guide) => {
-      const matchesCat = activeCategory === 'all' || guide.category === activeCategory;
-      const hay =
-        `${guide.keywords} ${guide.title} ${guide.titleBn} ${guide.summary} ${guide.categoryLabel}`.toLowerCase();
+      const matchesCat = activeCategory === "all" || guide.category === activeCategory;
+      const hay = `${guide.keywords || ""} ${guide.title || ""} ${guide.titleBn || ""} ${guide.summary || ""} ${guide.categoryLabel || ""}`.toLowerCase();
       const matchesQuery = !q || hay.includes(q);
       return matchesCat && matchesQuery;
     });
-  }, [activeCategory, searchQuery]);
+  }, [PLANT_GUIDES, activeCategory, searchQuery]);
 
-  const calendarRows = CROP_CALENDAR_DATA[activeSeason];
+  const calendarRows = CROP_CALENDAR_DATA[activeSeason] || [];
 
   return (
     <div className="flex flex-col w-full">
@@ -77,7 +79,7 @@ export const PlantGuidesScreen = ({ lang, onNavigate, onOpenGuide }) => {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
-                onClick={() => onNavigate('disease-symptom-checker')}
+                onClick={() => onNavigate("disease-symptom-checker")}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary text-sm font-semibold shadow-sm hover:bg-primary transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[18px]">document_scanner</span>
@@ -85,7 +87,7 @@ export const PlantGuidesScreen = ({ lang, onNavigate, onOpenGuide }) => {
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('community-qa')}
+                onClick={() => onNavigate("community-qa")}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant text-sm font-semibold hover:bg-surface-container transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[18px] text-primary">forum</span>
@@ -101,7 +103,6 @@ export const PlantGuidesScreen = ({ lang, onNavigate, onOpenGuide }) => {
             </div>
           </div>
 
-          {/* Right Summary Card */}
           <div className="lg:col-span-4">
             <div className="bg-surface-container-lowest p-6 rounded-xl shadow-md border border-outline-variant/40 space-y-4">
               <div className="flex items-center justify-between gap-2">
@@ -158,12 +159,12 @@ export const PlantGuidesScreen = ({ lang, onNavigate, onOpenGuide }) => {
                   onClick={() => setActiveCategory(cat.id)}
                   className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
-                      ? 'bg-primary text-on-primary shadow-sm'
-                      : 'bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
+                      ? "bg-primary text-on-primary shadow-sm"
+                      : "bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high"
                   }`}
                 >
                   <span className="material-symbols-outlined text-[18px]">{cat.icon}</span>
-                  <span>{lang === 'bn' ? cat.labelBn : cat.labelEn}</span>
+                  <span>{lang === "bn" ? cat.labelBn : cat.labelEn}</span>
                 </button>
               );
             })}
@@ -184,7 +185,7 @@ export const PlantGuidesScreen = ({ lang, onNavigate, onOpenGuide }) => {
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => setSearchQuery('')}
+                onClick={() => setSearchQuery("")}
                 className="text-on-surface-variant hover:text-on-surface ml-1 cursor-pointer"
                 aria-label="Clear search"
               >
@@ -218,7 +219,7 @@ export const PlantGuidesScreen = ({ lang, onNavigate, onOpenGuide }) => {
                   <div className="relative h-48 w-full overflow-hidden bg-surface-container">
                     <SmartImage
                       src={guide.imageUrl}
-                      alt={guide.imageAlt}
+                      alt={guide.imageAlt || guide.title}
                       className="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.03]"
                       fallbackIcon={guide.kickerIcon}
                       fallbackLabel={guide.categoryLabel}
@@ -229,24 +230,24 @@ export const PlantGuidesScreen = ({ lang, onNavigate, onOpenGuide }) => {
                     <div className="space-y-2">
                       <div
                         className={`flex items-center gap-1.5 text-xs font-semibold ${
-                          guide.kickerColor === 'secondary' ? 'text-secondary' : 'text-primary'
+                          guide.kickerColor === "secondary" ? "text-secondary" : "text-primary"
                         }`}
                       >
                         <span className="material-symbols-outlined text-[16px]">
                           {guide.kickerIcon}
                         </span>
                         <span>
-                          {lang === 'bn' ? guide.categoryLabelBn : guide.categoryLabel} ·{' '}
+                          {lang === "bn" ? guide.categoryLabelBn : guide.categoryLabel} ·{" "}
                           {guide.kickerText}
                         </span>
                       </div>
 
                       <h3 className="font-display text-lg text-on-surface font-semibold leading-snug text-balance">
-                        {lang === 'bn' ? guide.titleBn : guide.title}
+                        {lang === "bn" ? guide.titleBn : guide.title}
                       </h3>
 
                       <p className="text-sm text-on-surface-variant leading-relaxed text-pretty">
-                        {lang === 'bn' ? guide.summaryBn : guide.summary}
+                        {lang === "bn" ? guide.summaryBn : guide.summary}
                       </p>
                     </div>
 
@@ -258,11 +259,13 @@ export const PlantGuidesScreen = ({ lang, onNavigate, onOpenGuide }) => {
                         type="button"
                         onClick={() =>
                           onOpenGuide({
-                            badge: lang === 'bn' ? guide.categoryLabelBn : guide.categoryLabel,
-                            title: lang === 'bn' ? guide.titleBn : guide.title,
+                            badge: lang === "bn" ? guide.categoryLabelBn : guide.categoryLabel,
+                            title: lang === "bn" ? guide.titleBn : guide.title,
+                            imageUrl: guide.imageUrl,
+                            imageAlt: guide.imageAlt || guide.title,
                             steps: guide.steps,
                             dosageNote: guide.dosageNote,
-                            domain: 'plant',
+                            domain: "plant",
                           })
                         }
                         className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline cursor-pointer whitespace-nowrap"
@@ -289,8 +292,8 @@ export const PlantGuidesScreen = ({ lang, onNavigate, onOpenGuide }) => {
               <button
                 type="button"
                 onClick={() => {
-                  setActiveCategory('all');
-                  setSearchQuery('');
+                  setActiveCategory("all");
+                  setSearchQuery("");
                 }}
                 className="px-4 py-2 rounded-lg bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container transition-colors cursor-pointer"
               >
@@ -319,9 +322,9 @@ export const PlantGuidesScreen = ({ lang, onNavigate, onOpenGuide }) => {
               aria-label="Cropping Season"
             >
               {[
-                { key: 'rabi', label: 'Rabi (Winter)' },
-                { key: 'kharif1', label: 'Kharif-1 (Summer)' },
-                { key: 'kharif2', label: 'Kharif-2 (Monsoon)' },
+                { key: "rabi", label: "Rabi (Winter)" },
+                { key: "kharif1", label: "Kharif-1 (Summer)" },
+                { key: "kharif2", label: "Kharif-2 (Monsoon)" },
               ].map((season) => {
                 const isActive = activeSeason === season.key;
                 return (
@@ -333,8 +336,8 @@ export const PlantGuidesScreen = ({ lang, onNavigate, onOpenGuide }) => {
                     onClick={() => setActiveSeason(season.key)}
                     className={`px-3.5 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       isActive
-                        ? 'bg-primary text-on-primary shadow-sm'
-                        : 'text-on-surface-variant hover:text-on-surface'
+                        ? "bg-primary text-on-primary shadow-sm"
+                        : "text-on-surface-variant hover:text-on-surface"
                     }`}
                   >
                     {season.label}
@@ -394,7 +397,7 @@ export const PlantGuidesScreen = ({ lang, onNavigate, onOpenGuide }) => {
             <div className="flex flex-wrap gap-3 pt-2">
               <button
                 type="button"
-                onClick={() => onNavigate('disease-symptom-checker')}
+                onClick={() => onNavigate("disease-symptom-checker")}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-fixed text-on-primary-fixed text-sm font-semibold hover:brightness-105 transition-all whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[18px]">stethoscope</span>
@@ -402,7 +405,7 @@ export const PlantGuidesScreen = ({ lang, onNavigate, onOpenGuide }) => {
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('community-qa')}
+                onClick={() => onNavigate("community-qa")}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface-container-lowest/10 text-inverse-on-surface text-sm font-semibold hover:bg-surface-container-lowest/20 transition-all whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[18px]">forum</span>

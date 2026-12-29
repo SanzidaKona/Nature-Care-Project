@@ -1,4 +1,5 @@
 "use client";
+import { api, restoreSession } from '../lib/api';
 import { useEffect, useState } from 'react';
 import { AskQuestionModal } from '../components/disease-symptom-checker/AskQuestionModel.jsx';
 import { CommunityQAView } from '../components/disease-symptom-checker/CommunityQAView.jsx';
@@ -119,6 +120,16 @@ export default function DiseaseSymptomCheckerPage() {
 
   const handleRunDiagnostics = () => {
     triggerDiagnosticEvaluation(domain, selectedTargetId, selectedZone, checkedSymptoms);
+    // Save a report for signed-in users; the result on screen does not depend on it
+    if (!checkedSymptoms.length) return;
+    restoreSession()
+      .then(() =>
+        api('/diagnosis', {
+          method: 'POST',
+          body: { engine: 'workbench', domain, targetId: selectedTargetId, zone: selectedZone, symptoms: [...checkedSymptoms] },
+        }),
+      )
+      .catch(() => {}); // guests and offline users keep the on-screen result only
   };
 
   const handleLoadDiseaseInChecker = (disease) => {

@@ -1,7 +1,9 @@
+import { useContent } from '../lib/useContent';
 import React, { useState } from 'react';
-import { LIVESTOCK_PROTOCOLS } from '../data/naturecareData';
+import { LIVESTOCK_PROTOCOLS as LIVESTOCK_PROTOCOLS_DATA } from '../data/naturecareData';
 
 export const LivestockView = ({ language, onNavigate }) => {
+  const LIVESTOCK_PROTOCOLS = useContent('home-livestock-protocols', LIVESTOCK_PROTOCOLS_DATA);
   const [selectedSpecies, setSelectedSpecies] = useState('cattle');
   const [bodyWeightKg, setBodyWeightKg] = useState(250);
   const [milkYieldLiters, setMilkYieldLiters] = useState(10);

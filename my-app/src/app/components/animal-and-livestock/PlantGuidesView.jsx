@@ -1,6 +1,7 @@
 "use client";
+import { useContent } from '../../lib/useContent';
 import { useMemo, useState } from 'react';
-import { PLANT_GUIDES } from '../../data/nature/natureCareData';
+import { PLANT_GUIDES as PLANT_GUIDES_DATA } from '../../data/nature/natureCareData';
 import { GuideModal } from './GuideModal';
 
 const FERTILIZER_RATES_PER_DECIMAL = {
@@ -10,6 +11,7 @@ const FERTILIZER_RATES_PER_DECIMAL = {
 };
 
 export function PlantGuidesView({ lang, onNavigate }) {
+  const PLANT_GUIDES = useContent('nature-plant-guides', PLANT_GUIDES_DATA);
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedGuide, setSelectedGuide] = useState(null);
@@ -31,7 +33,7 @@ export function PlantGuidesView({ lang, onNavigate }) {
       const text = `${g.title} ${g.titleBn} ${g.summary} ${g.categoryLabel}`.toLowerCase();
       return matchCat && (!q || text.includes(q));
     });
-  }, [activeCategory, searchQuery]);
+  }, [PLANT_GUIDES, activeCategory, searchQuery]);
 
   const rate = FERTILIZER_RATES_PER_DECIMAL[calcCrop];
   const safeUnits = Math.max(1, Math.min(5000, Number.isFinite(decimals) ? decimals : 1));
