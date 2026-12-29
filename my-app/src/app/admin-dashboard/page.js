@@ -13,7 +13,7 @@ import {
   INITIAL_SETTINGS,
 } from '../data/admin/initialData';
 import { RegisteredUsersView } from '../components/admin-dashboard/RegisteredUsersView';
-import { logout } from '../lib/api';
+import { api, logout } from '../lib/api';
 import { Sidebar } from '../components/admin-dashboard/Sidebar';
 import { TopBar } from '../components/admin-dashboard/TopBar';
 import { OverviewView } from '../components/admin-dashboard/OverviewView';
@@ -35,7 +35,46 @@ export default function AdminDashboardPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [hydrated, setHydrated] = useState(false);
 
-  const [doctors, setDoctors] = useState(INITIAL_DOCTORS);
+  const [doctors, setDoctors] = useState([]);
+
+  // Doctor applications come from the database
+  useEffect(() => {
+    api('/doctors/admin/all')
+      .then(({ doctors: list }) =>
+        setDoctors(
+          list.map((d) => ({
+            id: d.id,
+            initials: d.name.replace(/^Dr\.?\s*/i, '').split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase(),
+            avatarTone: 'primary',
+            name: d.name,
+            bvcId: d.bvcNumber || d.dlsRegNo || '-',
+            university: d.degree || '-',
+            specialty: d.specializations?.join(', ') || 'Veterinary',
+            specialtyIcon: 'stethoscope',
+            specialtyTone: 'tertiary',
+            documentName: d.certificateName || 'No certificate uploaded',
+            submittedAt: new Date(d.createdAt).toLocaleDateString('en-GB'),
+            metaDetail: '',
+            token: d.id.slice(-8).toUpperCase(),
+            district: d.districtLabel || d.division || '-',
+            phone: d.phone || '-',
+            experienceYears: d.experienceYears,
+            status: d.status,
+            auditTrail: [],
+          })),
+        ),
+      )
+      .catch((err) => window.alert(`Could not load doctors: ${err.message}`));
+  }, []);
+
+  // Saves approve/reject; the screen changes only if the server accepts it
+  const saveDoctorStatus = (doc, status) =>
+    api(`/doctors/admin/${doc.id}/status`, { method: 'PATCH', body: { status } })
+      .then(() => true)
+      .catch((err) => {
+        window.alert(err.message);
+        return false;
+      });
   const [sessions, setSessions] = useState(INITIAL_SESSIONS);
   const [posts, setPosts] = useState(INITIAL_POSTS);
   const [pathology, setPathology] = useState(INITIAL_PATHOLOGY);
@@ -225,7 +264,8 @@ export default function AdminDashboardPage() {
     showToast('Exported NatureCare national operations CSV audit.');
   };
 
-  const handleApproveDoctor = (doc) => {
+  const handleApproveDoctor = async (doc) => {
+    if (!(await saveDoctorStatus(doc, 'approved'))) return;
     setDoctors((prev) =>
       prev.map((d) =>
         d.id === doc.id
@@ -274,7 +314,8 @@ export default function AdminDashboardPage() {
     showToast(`Moved ${doc.name} to Reviewing queue.`);
   };
 
-  const handleConfirmRejectDoctor = (doc, reason) => {
+  const handleConfirmRejectDoctor = async (doc, reason) => {
+    if (!(await saveDoctorStatus(doc, 'rejected'))) return;
     setDoctors((prev) =>
       prev.map((d) =>
         d.id === doc.id

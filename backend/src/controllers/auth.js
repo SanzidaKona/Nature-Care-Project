@@ -5,6 +5,7 @@ import { DoctorProfile } from '../models/DoctorProfile.js';
 import { RefreshToken } from '../models/RefreshToken.js';
 import { sendOtp, verifyOtp } from '../services/otp.js';
 import { startSession, hashToken, COOKIE, cookieOptions } from '../services/token.js';
+import { env } from '../config/env.js';
 import { ApiError } from '../utils/ApiError.js';
 
 // Used when a user does not exist, so login takes about the same time
@@ -14,13 +15,14 @@ export async function requestOtp(req, res) {
   const { mobileNumber, purpose } = req.body;
   const exists = await User.exists({ mobileNumber });
   if (purpose === 'register' && exists) throw new ApiError(409, 'This number is already registered');
+  if (purpose === 'register' && !env.otpRequired) return res.json({ otpRequired: false });
   if (purpose === 'register' || exists) await sendOtp(mobileNumber, purpose);
   res.json({ message: 'If the number is eligible, a code has been sent' });
 }
 
 export async function register(req, res) {
   const { otp, password, bvcNumber, consultationFee, teleSlot, certificateName, ...data } = req.body;
-  await verifyOtp(data.mobileNumber, 'register', otp);
+  if (env.otpRequired) await verifyOtp(data.mobileNumber, 'register', otp || '');
 
   const user = await User.create({
     ...data,
