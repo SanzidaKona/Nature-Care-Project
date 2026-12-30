@@ -283,6 +283,12 @@ export const Header = ({
 
                 {menuOpen && (
                   <div className="absolute right-0 top-12 z-50 w-52 rounded-xl bg-surface-container-lowest shadow-lg border border-outline-variant/30 p-1.5 flex flex-col gap-1">
+                    {activeUser && (
+                      <Link href="/my-appointments" className="px-3 py-2 rounded-lg text-xs font-bold text-primary hover:bg-surface-container">
+                        My Appointments
+                      </Link>
+                    )}
+
                     {activeUser?.role === 'admin' && (
                       <Link
                         href="/admin-dashboard"
@@ -367,6 +373,12 @@ export const Header = ({
               ? "সাইন ইন / রেজিস্টার"
               : "Sign In / Register"}
           </Link>
+
+          {activeUser && (
+            <Link href="/my-appointments" className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-on-surface hover:bg-surface-container-low">
+              My Appointments
+            </Link>
+          )}
 
           {activeUser?.role === 'admin' && (
             <Link

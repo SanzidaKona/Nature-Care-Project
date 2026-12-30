@@ -165,7 +165,7 @@ export default function App() {
             onToggleUpvote={handleToggleUpvote}
             onNavigate={handleNavigate}
             onSelectAlert={(a) => setSelectedAlert(a)}
-            onBookVideoConsult={(doc) => setBookingDoctor(doc)}
+            onBookVideoConsult={() => window.location.assign('/find-vet-doctors')}
             onOpenAskModal={() => setAskModalOpen(true)}
             onOpenThread={(t) => setActiveThreadId(t.id)}
             onOpenSampleReports={() => setSampleReportsOpen(true)}
@@ -194,7 +194,7 @@ export default function App() {
             language={language}
             doctors={VET_DOCTORS}
             initialIntent={searchIntent}
-            onBookVideoConsult={(doc) => setBookingDoctor(doc)}
+            onBookVideoConsult={() => window.location.assign('/find-vet-doctors')}
           />
         )}
 
