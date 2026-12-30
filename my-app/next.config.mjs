@@ -4,6 +4,10 @@ const nextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  // The old /sign-in demo accepted any password; send visitors to the real login
+  async redirects() {
+    return [{ source: '/sign-in', destination: '/register-account', permanent: false }];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

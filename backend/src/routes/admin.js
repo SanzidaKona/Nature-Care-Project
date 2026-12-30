@@ -115,6 +115,11 @@ router.patch('/users/:id/active', validate(v.activeSchema), async (req, res) => 
   res.json({ user: user.toPublic() });
 });
 
+// Includes hidden questions, so an admin can review them
+router.get('/questions', async (req, res) => {
+  res.json({ questions: await newest(Question).populate('author', 'fullName district') });
+});
+
 router.get('/audit-logs', async (req, res) => {
   res.json({ logs: await newest(AuditLog).populate('actor', 'fullName') });
 });

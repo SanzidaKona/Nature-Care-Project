@@ -12,7 +12,7 @@ export const questionSchema = z.object({
   ),
 });
 export const replySchema = z.object({ body: z.string().trim().min(5).max(3000) });
-export const moderateSchema = z.object({ hidden: z.boolean() });
+export const moderateSchema = z.object({ hidden: z.boolean(), status: z.string().max(30).optional() });
 export const taskSchema = z.object({
   task: z.string().trim().min(1).max(200),
   category: z.string().trim().max(40).optional(),

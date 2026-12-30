@@ -13,6 +13,7 @@ export const Question = model('Question', new Schema(
     replyCount: { type: Number, default: 0 },
     hasVerifiedAnswer: { type: Boolean, default: false },
     hidden: { type: Boolean, default: false },
+    moderationStatus: { type: String, default: 'pending' },
   },
   { timestamps: true },
 ));
