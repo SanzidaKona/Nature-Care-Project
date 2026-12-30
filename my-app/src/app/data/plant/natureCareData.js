@@ -1,113 +1,20 @@
-export const ASSETS = {
-  logo: 'https://lh3.googleusercontent.com/aida/ALJJyrDa_0JgGLX5VtlTPS8BbrWQ5uLnbA4-zPUEIczGYRxBGDGyCSKsvGDrrb9TMLYpGhAAGRlbj26XKYJfGIJdoBiE8zeaexml45Pm5LlgEczIcYOUkUspMv7sS2JDiQMVHvzfChMz_g3BVM3Mzzs-uXM5jgWHP1WNM_ZljdZgJ52k-iFXVoetdHCEhZpPc_p1R65tL63Ks32m_yLTRv_poXrOpTlNrGHlysk7m5YJ8LMycQ',
-  profileAvatar:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCKsUPWngmaf9FQq7luZ7OmbaiKvGqalMXSJkeOPvBBZpKAXpLPl3QQkt1s8OzsbBM8qLlMwJLJt_xWBtL0MVN4ugMVCfzYhxH-LZeHHPQLiggX_AEPcDJd-3y9t7IPbyVwvJCTtxN0CFdqxyjjT3htX010P7nrXrDPsIsayOt22fo5ScHgO-rOMpfHQsPz1rEV-0-oHJue7PYJh52sN-YJKTGYa0yZXiSvDJJ_KaavtF0',
-  amanPaddy:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB_m-wOy2Bg4I-SVqJgLt9ni-O_42FSCxMB6ZKuejb4xl7yAGOxNWb3hcQIQ717CsJ9J27rKo6yduyvfmEtsnhUkJXVuOcM3mG1wjzhlgSPICdPYhcwR77XwbEEBkTbjSRWaKjD8RFBS7ChcfoFeRhcKLOZ1pf7cjK5DqL8Djku4Z7JA_z4LsK-Z2DjbtOG1uc4YLuqI64h0lijP9ZBU9AnE8xEaH4tY9nQUDwlbseoV2McWF-MBDz_0Q',
-  himsagarMango:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBzYZa9-z2dm1eIQ9HqMgQobdy3ouappvwrwKaCR1UD5XDCChkIESFLgim8SgDxjAorloHOHRPAaO7axHbVy1zJDDgKsTOwotEx2Nn_Tp_avCpnOEp0iY6G-PafP8Jvy8TMh1deDhW5j8OkdWks3RQwPQgEgaV7qWH1ILL0iQEHQN8jJgMhq1VQJgOsY7P-L7h1qq8WyE-EvJTPDjRSg-kSD33Zl7OBQYju_5D9eBf1fj0dUfFEPdfCMNLHjdc',
-  rooftopGarden:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDS9hn39nVHV5DREnjDAbiWmGWnVPWewnmQtFv3W3otDNzqF3nnGnWgmt9b87q9bdV9NbbAyy0LSoalS7E1akjBVuQ-YCtMOl7P2Q3yao9I1QHf4VCW3gA3TO4ughZuGp0iexry0X4fMmQ4R0nBWx8sJKHJnXbGLDeZqvpl1w3u_OCMPhPqpBZbh7o_seuOf2g2U7OZ-oWheYuws-dwiQt8NH17kKxuiie28ghBuyidHf1bwRbvW0Q9LOW8Lw',
-  potatoBlight:
-    'https://lh3.googleusercontent.com/aida/ALJJyrASpocBeqmA_P5bWVWBHyArjc-ktuIA8JQMGwqI6twXbqr6D-kU8r3TRTMTzypzZtshtLf-1bUzPDtF9odefV3pI39kVzEe0jq-C_C7D8JI1JQnVgaLf95nrmHK2feKYS2ux4R_TjTbiRgsr82roqy9EzITZrb4O7ctY21hU2VQj3YEd02uKENZHKu8BsNQ9AX6EMWWRZH6cGS23IBySmfpwGNp4Isl_jGfhb_1oeqRlH9tCImO25nzGVdr_g',
-  organicCompost:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAExCTnjnRlsrN16TvxKFAiDqxuv5ikvu_JNMiKDqd9bb6Mg_8R8YyZG8RB39bqvopSpqYD4VHN1xA7X313mxqn2vxr_XBySFXbhpf04coRG8JKO2G2TaSBmLyw5YCtbf7NF35vun2UyC_gejrbjH5FwAj2v9fYa_uXaAaXAa6u-O6DjPuYNbdB8SAJDbn90iUKHHZonc5vKAHVEvFirG7HgPcpcfsFAfb0vbYkfYJDiEGS_1kMCah_eVjuAa_N',
-  indoorFoliage:
-    'https://lh3.googleusercontent.com/aida/ALJJyrD2vYZmQCwwd5X0fRAH5kQz5zzHX2UcMTXqJXN-F68BtBzGVgtopdyMJKwiQl4Bp7UT4xhBO9w9VVgr-NriZSU3da-kwCi4xT82sp-MC4CrQjjEx5J6NjpYHFQ5iXrvwHcTmmwIOGhbqswFk2aose5O6ioLz2jeGh98orIFolKfNfaTOnZ3CyxhJyGwF7oddD5wengIGYuUhziWb8GkVxyit3YlrKWnu1z_vEAJiZK68E4FzRA9ZOB1o9k1DC8',
+ export const ASSETS = {
+  amanPaddy: '/images/plant_aman_paddy_1798468240910.jpg',
+  himsagarMango: '/images/plant_himsagar_mango_1798468240941.jpg',
+  rooftopGarden: '/images/plant_rooftop_garden_1798468241890.jpg',
+  potatoBlight: '/images/plant_potato_blight_1798468241746.jpg',
+  organicCompost: '/images/plant_organic_compost_1798468242850.jpg',
+  indoorFoliage: '/images/plant_indoor_foliage_1798468241608.jpg',
 };
 
 export const NAV_ITEMS = [
   { path: 'home', labelEn: 'Home', labelBn: 'হোম' },
-  { path: 'plant-guides', labelEn: 'Plant Guides', labelBn: 'গাছ ও ফসল' },
-  { path: 'animal-and-livestock', labelEn: 'Animal & Livestock', labelBn: 'পশু ও খামার' },
-  { path: 'disease-symptom-checker', labelEn: 'Disease Symptom Checker', labelBn: 'রোগ নির্ণয়' },
-  { path: 'find-vet-doctors', labelEn: 'Find Vet Doctors', labelBn: 'ভেট ডাক্তার' },
-  { path: 'community-qa', labelEn: 'Community Q&A', labelBn: 'প্রশ্নোত্তর' },
+  { path: 'plant-guides', labelEn: 'Plant Guides', labelBn: 'গাছ ও ফসল গাইড' },
+  { path: 'animal-and-livestock', labelEn: 'Animal & Livestock', labelBn: 'প্রাণী ও পশুসম্পদ' },
+  { path: 'disease-symptom-checker', labelEn: 'Disease Symptom Checker', labelBn: 'রোগের লক্ষণ যাচাই' },
+  { path: 'find-vet-doctors', labelEn: 'Find Vet Doctors', labelBn: 'ভেট ডাক্তার খুঁজুন' },
+  { path: 'community-qa', labelEn: 'Community Q&A', labelBn: 'কমিউনিটি প্রশ্নোত্তর' },
 ];
-
-export const TRANSLATIONS = {
-  en: {
-    brandTagline: 'Digital Care for Plants & Animals',
-    helpline: 'Call 16123 (Krishi/Vet Helpline)',
-    askQuestion: 'Ask Question',
-    advisoryPrefix: 'DAE AgroMet Advisory:',
-    advisoryText:
-      'Morning fog & >85% RH increasing Late Blight risk in Bogura, Rangpur & Munshiganj potato belts.',
-    viewCropCalendar: 'View Seasonal Crop Calendar',
-    heroBadge: 'Department of Agricultural Extension (DAE) & BARI Aligned',
-    heroTitlePrefix: 'Plant & ',
-    heroTitleAccent: 'Crop Care',
-    heroTitleSuffix: ' Guides',
-    heroSubtitle:
-      "Season-by-season cultivation protocols, NPK fertilizer schedules, organic pest control, and urban rooftop gardening guides tailored for Bangladesh's soil and climate.",
-    scanLeafBtn: 'Scan Leaf Disease',
-    askAgronomistBtn: 'Ask Agronomist',
-    krishiCallBtn: 'Krishi Call Center: 16123',
-    kbHeader: 'Botanical Knowledge Base',
-    kbZones: '30 AEZ Zones',
-    kbGuidesCount: '140+',
-    kbGuidesLabel: 'Crop & Garden Guides',
-    kbAccuracyCount: '98.4%',
-    kbAccuracyLabel: 'Leaf Scan Accuracy',
-    kbAdvisoryLabel: 'Soil & NPK Advisory',
-    kbAdvisoryValue: 'BARI 2025 Standard',
-    searchPlaceholder: 'Search paddy, mango, rooftop, NPK...',
-    gridTitle: 'Verified Cultivation & Plant Protection Guides',
-    gridSubtitle:
-      'Curated with Bangladesh Rice Research Institute (BRRI), BARI, and DAE field agronomists.',
-    readCareGuide: 'Read Care Guide',
-    calendarKicker: 'BARI & DAE Crop Calendar',
-    calendarTitle: 'Seasonal Sowing & Fertilizer Schedule',
-    calendarSubtitle:
-      'Switch cropping seasons to check planting windows, recommended NPK doses, and primary pest alerts.',
-    triageKicker: 'Instant Botanical Triage',
-    triageTitle: 'Spotted Leaf Yellowing, Curl, or Fungal Dust?',
-    triageSubtitle:
-      'Avoid guesswork spraying. Run our Symptom Checker to distinguish nutrient deficiency from bacterial or fungal blight, or post a leaf photo to verified DAE agronomists.',
-    openSymptomChecker: 'Open Symptom Checker',
-    askCommunityForum: 'Ask Community Forum',
-  },
-  bn: {
-    brandTagline: 'উদ্ভিদ ও প্রাণীর ডিজিটাল সেবা',
-    helpline: 'কল ১৬১২৩ (কৃষি ও ভেট হেল্পলাইন)',
-    askQuestion: 'প্রশ্ন করুন',
-    advisoryPrefix: 'ডিএই অ্যাগ্রোমেট সতর্কতা:',
-    advisoryText:
-      'সকালের কুয়াশা ও >৮৫% আর্দ্রতায় বগুড়া, রংপুর ও মুন্সীগঞ্জে আলুর নাবি ধসা রোগের ঝুঁকি বেড়েছে।',
-    viewCropCalendar: 'মৌসুমী ফসল পঞ্জিকা দেখুন',
-    heroBadge: 'কৃষি সম্প্রসারণ অধিদপ্তর (DAE) ও বিএআরআই অনুমোদিত',
-    heroTitlePrefix: 'উদ্ভিদ ও ',
-    heroTitleAccent: 'ফসল পরিচর্যা',
-    heroTitleSuffix: ' নির্দেশিকা',
-    heroSubtitle:
-      'বাংলাদেশের মাটি ও জলবায়ু উপযোগী মৌসুমী চাষাবাদ পদ্ধতি, এনপিকে সার ব্যবস্থাপনা, জৈব বালাইদমন এবং ছাদবাগান নির্দেশিকা।',
-    scanLeafBtn: 'পাতার রোগ যাচাই করুন',
-    askAgronomistBtn: 'কৃষিবিদকে জিজ্ঞাসা করুন',
-    krishiCallBtn: 'কৃষি কল সেন্টার: ১৬১২৩',
-    kbHeader: 'উদ্ভিদ তথ্যভাণ্ডার',
-    kbZones: '৩০টি কৃষি অঞ্চল',
-    kbGuidesCount: '১৪০+',
-    kbGuidesLabel: 'ফসল ও বাগান নির্দেশিকা',
-    kbAccuracyCount: '৯৮.৪%',
-    kbAccuracyLabel: 'পাতা শনাক্তকরণ নির্ভুলতা',
-    kbAdvisoryLabel: 'মাটি ও এনপিকে নির্দেশিকা',
-    kbAdvisoryValue: 'BARI ২০২৫ মানদণ্ড',
-    searchPlaceholder: 'ধান, আম, ছাদবাগান, সার খুঁজুন...',
-    gridTitle: 'যাচাইকৃত চাষাবাদ ও উদ্ভিদ সুরক্ষা নির্দেশিকা',
-    gridSubtitle: 'বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (BRRI), বিএআরআই এবং ডিএই কৃষিবিদদের তত্ত্বাবধানে প্রণীত।',
-    readCareGuide: 'পূর্ণ নির্দেশিকা পড়ুন',
-    calendarKicker: 'বিএআরআই ও ডিএই ফসল পঞ্জিকা',
-    calendarTitle: 'মৌসুমী বপন ও সার প্রয়োগের সময়সূচি',
-    calendarSubtitle:
-      'ফসলের মৌসুম পরিবর্তন করে রোপণের সময়, এনপিকে সার মাত্রা ও রোগবালাই সতর্কতা দেখুন।',
-    triageKicker: 'তাৎক্ষণিক উদ্ভিদ রোগ যাচাই',
-    triageTitle: 'পাতা হলুদ হওয়া, কোঁকড়ানো বা ছত্রাকের দাগ দেখেছেন?',
-    triageSubtitle:
-      'অনুমান নির্ভর স্প্রে এড়িয়ে চলুন। পুষ্টি ঘাটতি নাকি ব্যাকটেরিয়া বা ছত্রাকজনিত রোগ তা যাচাই করতে সিম্পটম চেকার ব্যবহার করুন।',
-    openSymptomChecker: 'রোগ যাচাই শুরু করুন',
-    askCommunityForum: 'কমিউনিটি ফোরামে প্রশ্ন করুন',
-  },
-};
 
 export const PLANT_GUIDES = [
   {
@@ -115,499 +22,1030 @@ export const PLANT_GUIDES = [
     category: 'crops',
     categoryLabel: 'Field Crops',
     categoryLabelBn: 'মাঠ ফসল',
-    kickerIcon: 'shield_with_heart',
-    kickerText: 'Pest & Blast Control · Kharif-2',
-    kickerColor: 'primary',
+    badgeTone: 'primary',
+    kicker: 'Pest & Blast Control · Kharif-2',
+    kickerBn: 'ব্লাস্ট ও মাজরা দমন · খরিফ-২',
+    kickerTone: 'primary',
+    kickerIcon: 'shield',
     title: 'Aman & Boro Paddy: Rice Blast & Stem Borer Protocol',
-    titleBn: 'আমন ও বোরো ধান: ব্লাস্ট ও মাজরা পোকা দমন পদ্ধতি',
+    titleBn: 'আমন ও বোরো ধান: ব্লাস্ট ও মাজরা পোকা ব্যবস্থাপনা',
     summary:
       'Early leaf-spot scouting, AWD water management, and split urea-potash dosing for BRRI Dhan-28, 29, and 87.',
     summaryBn:
-      'ব্রি ধান-২৮, ২৯ ও ৮৭ এর জন্য প্রাথমিক পাতা পর্যবেক্ষণ, এডব্লিউডি সেচ ব্যবস্থাপনা এবং ইউরিয়া-পটাশ সার বিভাজন মাত্রা।',
+      'ব্রি ধান-২৮, ২৯ ও ৮৭-এর জন্য পাতায় দাগ পর্যবেক্ষণ, এডব্লিউডি সেচ পদ্ধতি এবং ইউরিয়া-পটাশ প্রয়োগের নিয়ম।',
     readTime: '6 min protocol',
+    readTimeBn: '৬ মিনিটের নির্দেশিকা',
+    image: ASSETS.amanPaddy,
     imageUrl: ASSETS.amanPaddy,
     imageAlt: 'Lush green Aman rice paddy fields in Bangladesh',
     keywords: 'aman boro paddy rice blast stem borer sylhet dinajpur brri',
-    dosageNote: 'Tricyclazole 75 WP @ 0.8 g/L water only above economic threshold; always pair with MoP top-dressing.',
+    regions: 'Sylhet, Dinajpur, Naogaon, Mymensingh',
+    regionsBn: 'সিলেট, দিনাজপুর, নওগাঁ, ময়মনসিংহ',
+    npkNote: 'LCC-guided Urea 3-split + MoP top-dressing at active tillering',
+    npkNoteBn: 'লিফ কালার চার্ট অনুযায়ী ৩ কিস্তিতে ইউরিয়া ও কুশি পর্যায়ে পটাশ',
     steps: [
       {
-        stepTitle: '1. Early Scouting',
+        title: '1. Early Scouting',
+        titleBn: '১. প্রাথমিক পর্যবেক্ষণ',
         description:
           'Look for spindle-shaped lesions on leaves (Blast) or "dead heart" central shoots (Stem Borer) every 5 days during tillering.',
+        descriptionBn:
+          'কুশি পর্যায়ে প্রতি ৫ দিন পরপর পাতায় মাকু আকৃতির দাগ (ব্লাস্ট) বা মাঝখানের ডগা মরা (মাজরা) পরীক্ষা করুন।',
       },
       {
-        stepTitle: '2. Water & Fertilizer Balance',
+        title: '2. Water & Fertilizer Balance',
+        titleBn: '২. পানি ও সারের ভারসাম্য',
         description:
-          'Avoid excess urea during cloudy weather. Use Leaf Color Chart (LCC) to time nitrogen splits and add Potash (MoP) for stem strength.',
+          'Avoid excess urea during cloudy weather. Use a Leaf Color Chart (LCC) to time nitrogen splits and add Potash (MoP) for stem strength.',
+        descriptionBn:
+          'মেঘলা আবহাওয়ায় অতিরিক্ত ইউরিয়া প্রয়োগ থেকে বিরত থাকুন। লিফ কালার চার্ট দেখে সার দিন এবং কাণ্ড শক্ত করতে পটাশ প্রয়োগ করুন।',
       },
       {
-        stepTitle: '3. Biological & Targeted Control',
+        title: '3. Biological & Targeted Control',
+        titleBn: '৩. জৈব ও লক্ষ্যভিত্তিক দমন',
         description:
           'Place perching sticks (20/hectare) for insect-eating birds; apply recommended Tricyclazole only if Blast exceeds threshold.',
+        descriptionBn:
+          'পোকাখেকো পাখির বসার জন্য হেক্টর প্রতি ২০টি ডাল পুঁতে দিন; ব্লাস্টের মাত্রা বাড়লে অনুমোদিত ট্রাইসাইক্লাজল স্প্রে করুন।',
       },
     ],
+    safetyNote:
+      'Always drain standing water briefly before inspecting basal stems for Brown Planthopper (BPH).',
+    safetyNoteBn:
+      'বাদামি গাছফড়িং দেখার জন্য গোড়ার অংশ পরীক্ষা করার আগে জমির জমে থাকা পানি সাময়িকভাবে সরিয়ে নিন।',
   },
   {
     id: 'mango-care',
     category: 'orchards',
     categoryLabel: 'Fruits & Orchards',
     categoryLabelBn: 'ফল ও বাগান',
-    kickerIcon: 'pest_control',
-    kickerText: 'Orchard Care · Pre-Flowering',
-    kickerColor: 'secondary',
+    badgeTone: 'secondary',
+    kicker: 'Orchard Care · Pre-Flowering',
+    kickerBn: 'বাগান পরিচর্যা · মুকুল পূর্ব',
+    kickerTone: 'secondary',
+    kickerIcon: 'bug',
     title: 'Himsagar & Amrapali Mango: Hopper & Fruit Fly Care',
-    titleBn: 'হিমসাগর ও আম্রপালি আম: হপার ও ফলের মাছি দমন',
+    titleBn: 'হিমসাগর ও আম্রপালি আম: হপার ও মাছি পোকা দমন',
     summary:
       'Panicle protection sprays before bloom, pheromone trap placement, and fruit bagging for export-grade Rajshahi mangoes.',
     summaryBn:
-      'মুকুল ফোটার আগে সুরক্ষা স্প্রে, ফেরোমন ফাঁদ স্থাপন এবং রপ্তানিযোগ্য রাজশাহী আমের ফ্রুট ব্যাগিং কৌশল।',
+      'রপ্তানিযোগ্য রাজশাহী আমের জন্য মুকুল সুরক্ষা স্প্রে, ফেরোমন ফাঁদ স্থাপন এবং ফ্রুট ব্যাগিং পদ্ধতি।',
     readTime: '5 min protocol',
+    readTimeBn: '৫ মিনিটের নির্দেশিকা',
+    image: ASSETS.himsagarMango,
     imageUrl: ASSETS.himsagarMango,
     imageAlt: 'Ripe Himsagar mangoes on orchard tree in Rajshahi',
     keywords: 'mango himsagar amrapali rajshahi chapainawabganj hopper fruit fly orchard',
-    dosageNote: 'Never spray insecticides while flowers are fully open to protect pollinating honeybees.',
+    regions: 'Rajshahi, Chapainawabganj, Satkhira, Naogaon',
+    regionsBn: 'রাজশাহী, চাঁপাইনবাবগঞ্জ, সাতক্ষীরা, নওগাঁ',
+    npkNote: 'Post-harvest balanced NPK + Boron foliar spray for fruit retention',
+    npkNoteBn: 'ফল সংগ্রহের পর সুষম এনপিকে ও ফল ঝরা রোধে বোরন স্প্রে',
     steps: [
       {
-        stepTitle: '1. Panicle Protection',
+        title: '1. Panicle Protection',
+        titleBn: '১. মুকুল সুরক্ষা',
         description:
           'Inspect flower panicles for tiny wedge-shaped Mango Hoppers secreting sticky honeydew that causes sooty mold.',
+        descriptionBn:
+          'মুকুলে আঠালো মধুরস নিঃসরণকারী ক্ষুদ্র হপার পোকার উপস্থিতি নিয়মিত পরীক্ষা করুন যা সুটি মোল্ড সৃষ্টি করে।',
       },
       {
-        stepTitle: '2. Methyl Eugenol Traps',
+        title: '2. Methyl Eugenol Traps',
+        titleBn: '২. মিথাইল ইউজেনল ফাঁদ',
         description:
-          'Hang pheromone traps (10 per acre) at marble-sized fruit stage to capture male Fruit Flies.',
+          'Hang pheromone traps (10 per acre) at marble-sized fruit stage to capture male Fruit Flies before egg-laying.',
+        descriptionBn:
+          'আম মার্বেল আকারের হলে একর প্রতি ১০টি সেক্স ফেরোমন ফাঁদ ঝুলিয়ে পুরুষ মাছি পোকা দমন করুন।',
       },
       {
-        stepTitle: '3. Fruit Bagging',
+        title: '3. Fruit Bagging',
+        titleBn: '৩. ফ্রুট ব্যাগিং',
         description:
           'Bag mangoes 40–45 days after fruit set using double-layered brown paper bags for blemish-free, pesticide-free skin.',
+        descriptionBn:
+          'ফল গুটি বাঁধার ৪০–৪৫ দিন পর দুই স্তরের বাদামি কাগজের ব্যাগ পরিয়ে দাগমুক্ত ও নিরাপদ আম উৎপাদন করুন।',
       },
     ],
+    safetyNote:
+      'Avoid spraying insecticides when blossoms are fully open so honeybees and pollinators remain safe.',
+    safetyNoteBn:
+      'মুকুলের ফুল সম্পূর্ণ ফুটে থাকা অবস্থায় কীটনাশক স্প্রে করা থেকে বিরত থাকুন যাতে পরাগায়নকারী মৌমাছি নিরাপদ থাকে।',
   },
   {
     id: 'rooftop-garden',
     category: 'rooftop',
     categoryLabel: 'Rooftop & Indoor',
     categoryLabelBn: 'ছাদবাগান ও ইনডোর',
-    kickerIcon: 'potted_plant',
-    kickerText: 'Chhadbagan · Year-Round',
-    kickerColor: 'primary',
+    badgeTone: 'tertiary',
+    kicker: 'Chhadbagan · Year-Round',
+    kickerBn: 'ছাদবাগান · বারোমাসি',
+    kickerTone: 'primary',
+    kickerIcon: 'potted',
     title: 'Urban Rooftop Garden: Lemon, Chili & Tomato Guide',
-    titleBn: 'শহুরে ছাদবাগান: লেবু, মরিচ ও টমেটো চাষ নির্দেশিকা',
+    titleBn: 'শহুরে ছাদবাগান: লেবু, মরিচ ও টমেটো পরিচর্যা',
     summary:
       'Lightweight cocopeat-vermicompost potting mixes, drip watering schedules, and organic neem oil sprays for mealybugs.',
     summaryBn:
-      'ছাদের ভার কমাতে হালকা কোকোপিট-ভার্মিকম্পোস্ট মিশ্রণ, ড্রিপ সেচ এবং মিলিবাগ দমনে জৈব নিম তেল স্প্রে।',
+      'হালকা কোকোপিট-ভার্মিকম্পোস্ট মাটির মিশ্রণ, ড্রিপ সেচ এবং মিলিবাগ দমনে জৈব নিম তেল স্প্রে।',
     readTime: '5 min guide',
+    readTimeBn: '৫ মিনিটের নির্দেশিকা',
+    image: ASSETS.rooftopGarden,
     imageUrl: ASSETS.rooftopGarden,
     imageAlt: 'Thriving urban rooftop garden with lemon and tomato pots',
     keywords: 'rooftop garden chhadbagan lemon chili tomato dhaka chattogram pot grow bag',
-    dosageNote: '5 ml cold-pressed neem oil + 2 ml mild soap per liter of water, sprayed at dusk.',
+    regions: 'Dhaka, Chattogram, Sylhet, Khulna Urban Areas',
+    regionsBn: 'ঢাকা, চট্টগ্রাম, সিলেট ও খুলনা শহরাঞ্চল',
+    npkNote: 'Mustard-cake liquid or vermicompost top-dressing every 21 days',
+    npkNoteBn: 'প্রতি ২১ দিন পরপর সরিষার খৈল ভেজানো পানি বা ভার্মিকম্পোস্ট',
     steps: [
       {
-        stepTitle: '1. Lightweight Potting Mix',
+        title: '1. Lightweight Potting Mix',
+        titleBn: '১. হালকা টবের মাটি তৈরি',
         description:
           'Mix 40% loamy garden soil, 30% vermicompost, 20% cocopeat, and 10% perlite/brick chips to protect roof slabs and prevent waterlogging.',
+        descriptionBn:
+          'ছাদের সুরক্ষা ও পানি নিষ্কাশনের জন্য ৪০% দোআঁশ মাটি, ৩০% ভার্মিকম্পোস্ট, ২০% কোকোপিট ও ১০% ইটের কুচি মেশান।',
       },
       {
-        stepTitle: '2. Organic Pest Spray',
+        title: '2. Organic Pest Spray',
+        titleBn: '২. জৈব কীটনাশক স্প্রে',
         description:
           'Mix 5 ml cold-pressed neem oil + 2 ml mild liquid soap in 1 liter water; spray leaf undersides at dusk for mealybugs and aphids.',
+        descriptionBn:
+          '১ লিটার পানিতে ৫ মিলি খাঁটি নিম তেল ও ২ মিলি তরল সাবান মিশিয়ে সন্ধ্যায় পাতার নিচের দিকে স্প্রে করুন।',
       },
       {
-        stepTitle: '3. Feeding Rhythm',
+        title: '3. Feeding Rhythm',
+        titleBn: '৩. নিয়মিত পুষ্টি প্রয়োগ',
         description:
-          'Top-dress pots with mustard-cake liquid or vermicompost every 21 days during fruiting.',
+          'Top-dress pots with mustard-cake liquid or vermicompost every 21 days during flowering and fruiting stages.',
+        descriptionBn:
+          'ফুল ও ফল আসার সময় প্রতি ২১ দিন পরপর টবের উপরের মাটিতে ভার্মিকম্পোস্ট বা খৈলের তরল সার দিন।',
       },
     ],
+    safetyNote:
+      'Elevate containers slightly on bricks or stands to prevent dampness and keep drainage holes clear.',
+    safetyNoteBn:
+      'ছাদে স্যাঁতসেঁতে ভাব এড়াতে টবগুলো ইট বা স্ট্যান্ডের উপর বসান এবং নিষ্কাশন ছিদ্র পরিষ্কার রাখুন।',
   },
   {
     id: 'potato-blight',
     category: 'vegetables',
     categoryLabel: 'Vegetables',
     categoryLabelBn: 'শাকসবজি',
+    badgeTone: 'primary',
+    kicker: 'Winter Fog Alert · Rabi Season',
+    kickerBn: 'কুয়াশা সতর্কতা · রবি মৌসুম',
+    kickerTone: 'secondary',
     kickerIcon: 'cloud',
-    kickerText: 'Winter Fog Alert · Rabi Season',
-    kickerColor: 'secondary',
     title: 'Potato & Tomato: Late Blight Prevention in Fog',
-    titleBn: 'আলু ও টমেটো: ঘন কুয়াশায় নাবি ধসা প্রতিরোধ',
+    titleBn: 'আলু ও টমেটো: ঘন কুয়াশায় নাবি ধসা রোগ প্রতিরোধ',
     summary:
       'Preventive copper-fungicide timing, ridge drainage, and pruning lower leaves when night temperatures drop below 15°C.',
     summaryBn:
-      'রাতের তাপমাত্রা ১৫°সে এর নিচে নামলে প্রতিরোধমূলক ছত্রাকনাশক স্প্রে, নালা নিষ্কাশন ও নিচের পাতা ছাঁটাই।',
+      'রাতের তাপমাত্রা ১৫°সে-এর নিচে নামলে প্রতিরোধমূলক ছত্রাকনাশক স্প্রে, ভেলি নিষ্কাশন ও নিচের পাতা ছাঁটাই।',
     readTime: '6 min protocol',
+    readTimeBn: '৬ মিনিটের নির্দেশিকা',
+    image: ASSETS.potatoBlight,
     imageUrl: ASSETS.potatoBlight,
     imageAlt: 'Green potato crop rows in rural Bangladesh',
     keywords: 'potato tomato late blight early blight munshiganj bogura rangpur winter fog',
-    dosageNote: 'Spray preventive Mancozeb (2 g/L) before 2-day fog spells; rotate to Cymoxanil+Mancozeb on first lesion.',
+    regions: 'Bogura, Rangpur, Munshiganj, Joypurhat',
+    regionsBn: 'বগুড়া, রংপুর, মুন্সীগঞ্জ, জয়পুরহাট',
+    npkNote: 'Balanced Urea, TSP, MoP + Boron & Gypsum for tuber skin quality',
+    npkNoteBn: 'সুষম ইউরিয়া, টিএসপি, এমওপি ও কন্দের মানের জন্য বোরন ও জিপসাম',
     steps: [
       {
-        stepTitle: '1. Weather Trigger',
+        title: '1. Weather Trigger',
+        titleBn: '১. আবহাওয়া সতর্কতা',
         description:
-          'When dense fog persists for 2+ days with night temps at 10–15°C, Late Blight can spread within 72 hours.',
+          'When dense fog persists for 2+ days with night temperatures at 10–15°C, Late Blight can spread across fields within 72 hours.',
+        descriptionBn:
+          '২ দিনের বেশি ঘন কুয়াশা ও রাতের তাপমাত্রা ১০–১৫°সে থাকলে ৭২ ঘণ্টার মধ্যে নাবি ধসা রোগ দ্রুত ছড়িয়ে পড়তে পারে।',
       },
       {
-        stepTitle: '2. Preventive Spray',
+        title: '2. Preventive Spray',
+        titleBn: '২. প্রতিরোধমূলক স্প্রে',
         description:
-          'Apply protective Mancozeb or Copper Oxychloride before lesions appear; switch to systemic Cymoxanil+Mancozeb at first water-soaked spot.',
+          'Apply protective Mancozeb or Copper Oxychloride before lesions appear; switch to systemic Cymoxanil + Mancozeb at first water-soaked spot.',
+        descriptionBn:
+          'রোগের দাগ দেখার আগেই ম্যানকোজেব বা কপার অক্সিক্লোরাইড স্প্রে করুন; জল-সিক্ত দাগ দেখা গেলে সাইমোক্সানিল + ম্যানকোজেব ব্যবহার করুন।',
       },
       {
-        stepTitle: '3. Airflow & Drainage',
+        title: '3. Airflow & Drainage',
+        titleBn: '৩. বাতাস চলাচল ও নিষ্কাশন',
         description:
-          'Prune lower yellowing tomato leaves touching soil and keep potato ridges well-drained.',
+          'Prune lower yellowing tomato leaves touching soil and keep potato ridges raised and well-drained.',
+        descriptionBn:
+          'মাটি স্পর্শ করা টমেটোর নিচের হলুদ পাতা ছেঁটে দিন এবং আলুর ভেলি উঁচু ও পানি-মুক্ত রাখুন।',
       },
     ],
+    safetyNote:
+      'Stop overhead watering during foggy spells; irrigate gently along furrows only during warm midday hours.',
+    safetyNoteBn:
+      'কুয়াশার সময় গাছের পাতায় পানি দেওয়া বন্ধ রাখুন; কেবল দুপুরের হালকা রোদে নালার মাধ্যমে সেচ দিন।',
   },
   {
     id: 'soil-npk',
     category: 'soil',
     categoryLabel: 'Soil & Fertilizer',
     categoryLabelBn: 'মাটি ও সার',
+    badgeTone: 'neutral',
+    kicker: 'Soil Health · All 64 Districts',
+    kickerBn: 'মাটির স্বাস্থ্য · ৬৪ জেলা',
+    kickerTone: 'primary',
     kickerIcon: 'compost',
-    kickerText: 'Soil Health · All 64 Districts',
-    kickerColor: 'primary',
     title: 'Vermicompost, Trichoderma & Balanced NPK Prep',
-    titleBn: 'কেঁচো সার, ট্রাইকোডার্মা ও সুষম এনপিকে প্রস্তুতি',
+    titleBn: 'ভার্মিকম্পোস্ট, ট্রাইকোডার্মা ও সুষম এনপিকে প্রস্তুতি',
     summary:
       'Restoring soil organic matter, correcting zinc/boron deficiencies, and suppressing soil-borne fungal wilt naturally.',
     summaryBn:
-      'মাটির জৈব পদার্থ বৃদ্ধি, জিঙ্ক ও বোরন ঘাটতি পূরণ এবং প্রাকৃতিকভাবে মাটিবাহিত উইল্ট রোগ দমন।',
+      'মাটির জৈব পদার্থ বৃদ্ধি, দস্তা ও বোরনের ঘাটতি পূরণ এবং প্রাকৃতিকভাবে ঢলে পড়া রোগ দমন।',
     readTime: '7 min guide',
+    readTimeBn: '৭ মিনিটের নির্দেশিকা',
+    image: ASSETS.organicCompost,
     imageUrl: ASSETS.organicCompost,
     imageAlt: 'Rich organic vermicompost soil with hand trowel',
     keywords: 'soil vermicompost trichoderma npk fertilizer zinc boron organic compost',
-    dosageNote: 'Apply 3–5 tons/ha compost at land prep; avoid mixing Trichoderma directly with chemical fungicides.',
+    regions: 'All 30 Agro-Ecological Zones (AEZ)',
+    regionsBn: 'দেশের ৩০টি কৃষি পরিবেশ অঞ্চল (এইজেড)',
+    npkNote: 'Combine 3–5 tons/ha compost with BARI soil-test-based NPK doses',
+    npkNoteBn: 'হেক্টর প্রতি ৩–৫ টন জৈব সারের সাথে মাটি পরীক্ষাভিত্তিক এনপিকে',
     steps: [
       {
-        stepTitle: '1. Organic Matter First',
+        title: '1. Organic Matter First',
+        titleBn: '১. প্রথমে জৈব পদার্থ',
         description:
           'Incorporate 3–5 tons/hectare of well-rotted compost or vermicompost during final land preparation to boost water retention.',
+        descriptionBn:
+          'মাটির পানি ধারণক্ষমতা বাড়াতে শেষ চাষে হেক্টর প্রতি ৩–৫ টন পচা গোবর বা ভার্মিকম্পোস্ট মিশিয়ে দিন।',
       },
       {
-        stepTitle: '2. Trichoderma Bio-Shield',
+        title: '2. Trichoderma Bio-Shield',
+        titleBn: '২. ট্রাইকোডার্মা জৈব সুরক্ষা',
         description:
-          'Mix Trichoderma-enriched compost around seedling roots to suppress Fusarium and Sclerotium wilt.',
+          'Mix Trichoderma-enriched compost around seedling roots to suppress Fusarium and Sclerotium wilt naturally.',
+        descriptionBn:
+          'চারার গোড়ায় ট্রাইকোডার্মা সমৃদ্ধ কম্পোস্ট প্রয়োগ করে ফিউজেরিয়াম ও স্ক্লেরোশিয়াম জনিত ঢলে পড়া রোগ প্রতিরোধ করুন।',
       },
       {
-        stepTitle: '3. Micronutrients',
+        title: '3. Micronutrients',
+        titleBn: '৩. অণুখাদ্য প্রয়োগ',
         description:
-          'Apply Zinc Sulfate and Solubor Boron where stunted growth or hollow stems appear.',
+          'Apply Zinc Sulfate and Solubor Boron where stunted growth, pale interveinal spots, or hollow stems appear.',
+        descriptionBn:
+          'গাছ খর্বাকৃতি হলে বা কাণ্ড ফাঁপা দেখা দিলে নির্ধারিত মাত্রায় জিঙ্ক সালফেট ও সলিউবর বোরন প্রয়োগ করুন।',
       },
     ],
+    safetyNote:
+      'Never apply Urea and TSP/Zinc simultaneously in direct contact; space Zinc Sulfate 10–14 days apart from Phosphate.',
+    safetyNoteBn:
+      'টিএসপি ও জিঙ্ক সালফেট একসাথে মিশিয়ে প্রয়োগ করবেন না; উভয়ের মাঝে ১০–১৪ দিনের ব্যবধান রাখুন।',
   },
   {
     id: 'indoor-foliage',
     category: 'rooftop',
     categoryLabel: 'Rooftop & Indoor',
     categoryLabelBn: 'ছাদবাগান ও ইনডোর',
-    kickerIcon: 'wb_sunny',
-    kickerText: 'Home Care · Light & Watering',
-    kickerColor: 'primary',
+    badgeTone: 'tertiary',
+    kicker: 'Home Care · Light & Watering',
+    kickerBn: 'ঘরোয়া পরিচর্যা · আলো ও পানি',
+    kickerTone: 'primary',
+    kickerIcon: 'sun',
     title: 'Indoor Foliage & Balcony Plants: Root Rot Rescue',
-    titleBn: 'ইনডোর ও বারান্দার গাছ: শিকড় পচা রোধ ও পরিচর্যা',
+    titleBn: 'ইনডোর ও বারান্দার গাছ: শিকড় পচা প্রতিরোধ ও উদ্ধার',
     summary:
       'Checking topsoil moisture before watering, bright-indirect light placement, and repotting root-bound ornamentals.',
     summaryBn:
-      'পানি দেওয়ার আগে মাটির আর্দ্রতা পরীক্ষা, পরোক্ষ আলো নির্বাচন এবং শিকড় পচা গাছ পুনরায় রোপণ পদ্ধতি।',
+      'পানি দেওয়ার আগে মাটির আর্দ্রতা পরীক্ষা, উজ্জ্বল পরোক্ষ আলোয় অবস্থান এবং টব পরিবর্তনের সঠিক নিয়ম।',
     readTime: '4 min guide',
+    readTimeBn: '৪ মিনিটের নির্দেশিকা',
+    image: ASSETS.indoorFoliage,
     imageUrl: ASSETS.indoorFoliage,
     imageAlt: 'Healthy potted indoor monstera and snake plant',
     keywords: 'indoor plant monstera snake plant root rot watering balcony ornamentals',
-    dosageNote: 'Always empty saucer trays 15 minutes after watering to prevent anaerobic root rot.',
+    regions: 'Apartment Balconies & Indoor Spaces',
+    regionsBn: 'ফ্ল্যাটের বারান্দা ও ঘরের অন্দরসজ্জা',
+    npkNote: 'Half-strength balanced liquid feed once a month in warm seasons',
+    npkNoteBn: 'গ্রীষ্ম ও বর্ষায় মাসে একবার অর্ধেক মাত্রার তরল সার',
     steps: [
       {
-        stepTitle: '1. Finger-Test Watering',
+        title: '1. Finger-Test Watering',
+        titleBn: '১. আঙুল পরীক্ষা পদ্ধতি',
         description:
-          'Only water when the top 2 inches of soil feel dry. Empty saucer trays 15 minutes after watering.',
+          'Only water when the top 2 inches of soil feel dry. Empty saucer trays 15 minutes after watering to prevent suffocation.',
+        descriptionBn:
+          'টবের উপরের ২ ইঞ্চি মাটি শুষ্ক মনে হলেই পানি দিন। পানি দেওয়ার ১৫ মিনিট পর নিচের প্লেট খালি করুন।',
       },
       {
-        stepTitle: '2. Root Rot Recovery',
+        title: '2. Root Rot Recovery',
+        titleBn: '২. শিকড় পচা থেকে উদ্ধার',
         description:
           'If leaves droop despite wet soil, unpot, trim mushy brown roots with clean shears, dust with cinnamon or Trichoderma, and repot in fresh airy mix.',
+        descriptionBn:
+          'মাটি ভেজা থাকা সত্ত্বেও পাতা নেতিয়ে পড়লে গাছ তুলে পচা শিকড় কেটে ফেলুন, দারুচিনি গুঁড়ো বা ট্রাইকোডার্মা লাগিয়ে নতুন ঝুরঝুরে মাটিতে লাগান।',
       },
       {
-        stepTitle: '3. Light Placement',
+        title: '3. Light Placement',
+        titleBn: '৩. আলোর অবস্থান',
         description:
-          'Rotate pots 90° weekly near east- or south-facing windows for even growth.',
+          'Rotate pots 90° weekly near east- or south-facing windows for even stem growth and balanced leaf color.',
+        descriptionBn:
+          'সুষম বৃদ্ধির জন্য পূর্ব বা দক্ষিণমুখী জানালার পাশে থাকা টবগুলো সপ্তাহে একবার ৯০° ঘুরিয়ে দিন।',
       },
     ],
+    safetyNote:
+      'Wipe dusty leaf blades gently with a damp soft cloth every two weeks to maximize indoor light absorption.',
+    safetyNoteBn:
+      'গাছের সালোকসংশ্লেষণ ভালো রাখতে প্রতি দুই সপ্তাহে ভেজা নরম কাপড় দিয়ে পাতার ধুলা পরিষ্কার করুন।',
   },
 ];
 
-export const CROP_CALENDAR_DATA = {
+export const CROP_CALENDAR = {
   rabi: [
     {
       crop: 'Boro Paddy (BRRI Dhan-28 / 29 / 89)',
+      cropBn: 'বোরো ধান (ব্রি ধান-২৮ / ২৯ / ৮৯)',
       window: 'Nov – Jan (Transplant)',
+      windowBn: 'নভেম্বর – জানুয়ারি (রোপণ)',
       npk: 'Urea 3-split, TSP, MoP, Zinc',
+      npkBn: 'ইউরিয়া ৩ কিস্তি, টিএসপি, এমওপি, জিঙ্ক',
       pest: 'Neck Blast & Brown Planthopper',
+      pestBn: 'নেক ব্লাস্ট ও বাদামি গাছফড়িং',
       note: 'AWD Irrigation Recommended',
+      noteBn: 'এডব্লিউডি সেচ পদ্ধতি প্রযোজ্য',
+      tip: 'Keep a perforated PVC pipe in the paddy to irrigate only when water recedes 15 cm below soil level.',
+      tipBn: 'মাটির ১৫ সেমি নিচে পানি নেমে গেলে তবেই সেচ দিতে জমিতে ছিদ্রযুক্ত পাইপ স্থাপন করুন।',
+      relatedGuideId: 'aman-paddy',
     },
     {
       crop: 'Potato (Diamant / Cardinal)',
+      cropBn: 'আলু (ডায়মন্ড / কার্ডিনাল)',
       window: 'Nov – Dec',
+      windowBn: 'নভেম্বর – ডিসেম্বর',
       npk: 'Urea, TSP, MoP, Boron & Gypsum',
+      npkBn: 'ইউরিয়া, টিএসপি, এমওপি, বোরন ও জিপসাম',
       pest: 'Late Blight (High Fog >85% RH)',
+      pestBn: 'নাবি ধসা (ঘন কুয়াশা >৮৫% আর্দ্রতা)',
       note: 'Ridge & Furrow Drainage',
+      noteBn: 'ভেলি ও নালা নিষ্কাশন',
+      tip: 'Spray preventive Mancozeb immediately when consecutive foggy mornings persist.',
+      tipBn: 'টানা ঘন কুয়াশা থাকলে দ্রুত প্রতিরোধমূলক ম্যানকোজেব স্প্রে করুন।',
+      relatedGuideId: 'potato-blight',
     },
     {
       crop: 'Winter Tomato & Brinjal',
+      cropBn: 'শীতকালীন টমেটো ও বেগুন',
       window: 'Oct – Dec',
+      windowBn: 'অক্টোবর – ডিসেম্বর',
       npk: 'Vermicompost + Balanced NPK',
+      npkBn: 'ভার্মিকম্পোস্ট + সুষম এনপিকে',
       pest: 'Fruit Borer & Bacterial Wilt',
+      pestBn: 'ফল ছিদ্রকারী ও ঢলে পড়া রোগ',
       note: 'Pheromone Traps + Grafting',
+      noteBn: 'ফেরোমন ফাঁদ ও গ্রাফটিং চারা',
+      tip: 'Grafted brinjal seedlings on wild Solanum rootstock drastically reduce bacterial wilt loss.',
+      tipBn: 'জংলি বেগুনের সাথে গ্রাফটিং করা চারা ব্যবহার করলে ঢলে পড়া রোগ অনেক কমে যায়।',
+      relatedGuideId: 'soil-npk',
     },
   ],
   kharif1: [
     {
       crop: 'Aus Paddy (BRRI Dhan-48 / 82)',
+      cropBn: 'আউশ ধান (ব্রি ধান-৪৮ / ৮২)',
       window: 'Mar – May',
+      windowBn: 'মার্চ – মে',
       npk: 'Moderate Urea + Potash',
+      npkBn: 'পরিমিত ইউরিয়া + পটাশ',
       pest: 'Stem Borer & Leaf Folder',
+      pestBn: 'মাজরা পোকা ও পাতা মোড়ানো পোকা',
       note: 'Pre-Monsoon Drought Check',
+      noteBn: 'প্রাক-মৌসুমি খরা সতর্কতা',
+      tip: 'Maintain light mulching or supplemental irrigation during dry April spells before monsoon onset.',
+      tipBn: 'বর্ষা শুরুর আগে এপ্রিলের খরায় হালকা সম্পূরক সেচ নিশ্চিত করুন।',
+      relatedGuideId: 'aman-paddy',
     },
     {
       crop: 'Mango (Himsagar / Amrapali)',
+      cropBn: 'আম (হিমসাগর / আম্রপালি)',
       window: 'Feb – Apr (Fruit Set)',
+      windowBn: 'ফেব্রুয়ারি – এপ্রিল (গুটি গঠন)',
       npk: 'Post-harvest NPK + Boron',
+      npkBn: 'সংগ্রহোত্তর এনপিকে + বোরন',
       pest: 'Mango Hopper & Fruit Fly',
+      pestBn: 'আম হপার ও মাছি পোকা',
       note: 'Bagging at 45 Days',
+      noteBn: '৪৫ দিনে ফ্রুট ব্যাগিং',
+      tip: 'Install Methyl Eugenol traps early when fruit reaches marble size to prevent sting damage.',
+      tipBn: 'আম মার্বেল আকারের হলেই মিথাইল ইউজেনল ফাঁদ স্থাপন করুন।',
+      relatedGuideId: 'mango-care',
     },
     {
       crop: 'Summer Gourds (Bitter, Ridge, Bottle)',
+      cropBn: 'গ্রীষ্মকালীন লাউ, করলা ও ঝিঙা',
       window: 'Feb – May',
+      windowBn: 'ফেব্রুয়ারি – মে',
       npk: 'Organic Compost + MoP',
+      npkBn: 'জৈব কম্পোস্ট + এমওপি',
       pest: 'Cucurbit Fruit Fly & Downy Mildew',
+      pestBn: 'কুমড়ার মাছি ও ডাউনি মিলডিউ',
       note: 'Trellis & Cue-Lure Traps',
+      noteBn: 'মাচা ও কিউ-লুর ফাঁদ',
+      tip: 'Raise vines on clean bamboo trellises to reduce soil contact rot and improve airflow.',
+      tipBn: 'ফল পচন রোধে ও ভালো বাতাস চলাচলের জন্য পরিষ্কার বাঁশের মাচা ব্যবহার করুন।',
+      relatedGuideId: 'soil-npk',
     },
   ],
   kharif2: [
     {
       crop: 'T. Aman Paddy (BRRI Dhan-49 / 87)',
+      cropBn: 'রোপা আমন ধান (ব্রি ধান-৪৯ / ৮৭)',
       window: 'Jul – Aug (Transplant)',
+      windowBn: 'জুলাই – আগস্ট (রোপণ)',
       npk: 'LCC-guided Urea + MoP',
+      npkBn: 'লিফ কালার চার্ট ইউরিয়া + পটাশ',
       pest: 'Sheath Blight & Rice Hispa',
+      pestBn: 'খোলপোড়া ও পামরি পোকা',
       note: 'Flood-Tolerant Varieties in Lowlands',
+      noteBn: 'নিচু জমিতে জলমগ্নতা-সহনশীল জাত',
+      tip: 'Use BRRI Dhan-51 or 52 in flood-prone haor and char belts to survive up to 14 days submergence.',
+      tipBn: 'বন্যাপ্রবণ এলাকায় ১৪ দিন পর্যন্ত জলমগ্নতা সহ্য করতে ব্রি ধান-৫১ বা ৫২ চাষ করুন।',
+      relatedGuideId: 'aman-paddy',
     },
     {
       crop: 'Rooftop Lemon (Kagozi / Seedless)',
+      cropBn: 'ছাদবাগানের লেবু (কাগজি / বীজবিহীন)',
       window: 'Jun – Sep (Monsoon Flush)',
+      windowBn: 'জুন – সেপ্টেম্বর (বর্ষার কুশি)',
       npk: 'Mustard Cake + Bone Meal',
+      npkBn: 'সরিষার খৈল + হাড়ের গুঁড়ো',
       pest: 'Citrus Canker & Leaf Miner',
+      pestBn: 'সাইট্রাস ক্যাংকার ও লিফ মাইনার',
       note: 'Ensure Pot Drainage Holes',
+      noteBn: 'টবের নিষ্কাশন ছিদ্র পরিষ্কার রাখুন',
+      tip: 'Spray neem oil on tender new monsoon shoots to deter leaf miner tunneling.',
+      tipBn: 'লিফ মাইনার ঠেকাতে বর্ষার কচি পাতায় নিম তেল স্প্রে করুন।',
+      relatedGuideId: 'rooftop-garden',
     },
     {
       crop: 'Monsoon Okra & Red Amaranth',
+      cropBn: 'বর্ষাকালীন ঢেঁড়স ও লালশাক',
       window: 'Jun – Aug',
+      windowBn: 'জুন – আগস্ট',
       npk: 'Vermicompost Top-Dressing',
+      npkBn: 'ভার্মিকম্পোস্ট উপরিপ্রয়োগ',
       pest: 'Yellow Vein Mosaic Virus',
+      pestBn: 'হলদে শিরা মোজাইক ভাইরাস',
       note: 'Control Whitefly Vectors',
+      noteBn: 'সাদা মাছি বাহক নিয়ন্ত্রণ',
+      tip: 'Hang yellow sticky traps around beds and uproot infected yellowing plants early.',
+      tipBn: 'হলুদ আঠালো ফাঁদ ঝোলান এবং আক্রান্ত গাছ দ্রুত তুলে ফেলুন।',
+      relatedGuideId: 'rooftop-garden',
     },
   ],
 };
 
-export const ANIMAL_GUIDES = [
+export const UI_COPY = {
+  en: {
+    brandTagline: 'Digital Care for Plants & Animals',
+    nav: {
+      home: 'Home',
+      'plant-guides': 'Plant Guides',
+      'animal-and-livestock': 'Animal & Livestock',
+      'disease-symptom-checker': 'Disease Symptom Checker',
+      'find-vet-doctors': 'Find Vet Doctors',
+      'community-qa': 'Community Q&A',
+    },
+    callHelpline: 'Call 16123 (Krishi/Vet Helpline)',
+    askQuestion: 'Ask Question',
+    profileRole: 'Farmer Rafiq Support',
+    advisoryPrefix: 'DAE AgroMet Advisory:',
+    advisoryText:
+      'Morning fog & >85% RH increasing Late Blight risk in Bogura, Rangpur & Munshiganj potato belts.',
+    viewCalendar: 'View Seasonal Crop Calendar',
+    heroBadge: 'Department of Agricultural Extension (DAE) & BARI Aligned',
+    heroTitleStart: 'Plant &',
+    heroTitleAccent: 'Crop Care',
+    heroTitleEnd: 'Guides',
+    heroDesc:
+      "Season-by-season cultivation protocols, NPK fertilizer schedules, organic pest control, and urban rooftop gardening guides tailored for Bangladesh's soil and climate.",
+    ctaScan: 'Scan Leaf Disease',
+    ctaAsk: 'Ask Agronomist',
+    ctaCall: 'Krishi Call Center: 16123',
+    kbLabel: 'Botanical Knowledge Base',
+    kbZones: '30 AEZ Zones',
+    kbGuidesCount: '140+',
+    kbGuidesLabel: 'Crop & Garden Guides',
+    kbAccuracy: '98.4%',
+    kbAccuracyLabel: 'Leaf Scan Accuracy',
+    kbSoilLabel: 'Soil & NPK Advisory',
+    kbSoilValue: 'BARI 2025 Standard',
+    searchPlaceholder: 'Search paddy, mango, rooftop, NPK...',
+    categories: {
+      all: 'All Plants',
+      crops: 'Field Crops',
+      orchards: 'Fruits & Orchards',
+      vegetables: 'Vegetables',
+      rooftop: 'Rooftop & Indoor',
+      soil: 'Soil & Fertilizer',
+    },
+    savedFilterLabel: 'Saved',
+    sectionTitle: 'Verified Cultivation & Plant Protection Guides',
+    sectionSubtitle:
+      'Curated with Bangladesh Rice Research Institute (BRRI), BARI, and DAE field agronomists.',
+    showingCount: (visible, total) => `Showing ${visible} of ${total} guides`,
+    readCareGuide: 'Read Care Guide',
+    emptyTitle: 'No matching plant guides found',
+    emptyDesc: 'Try clearing your search or switching back to All Plants.',
+    resetFilters: 'Reset Filters',
+    calendarKicker: 'BARI & DAE Crop Calendar',
+    calendarTitle: 'Seasonal Sowing & Fertilizer Schedule',
+    calendarSubtitle:
+      'Switch cropping seasons to check planting windows, recommended NPK doses, and primary pest alerts.',
+    seasons: {
+      rabi: 'Rabi (Winter)',
+      kharif1: 'Kharif-1 (Summer)',
+      kharif2: 'Kharif-2 (Monsoon)',
+    },
+    tableHeaders: {
+      crop: 'Crop / Plant',
+      window: 'Sowing / Transplanting Window',
+      npk: 'Key NPK & Micronutrients',
+      pest: 'Primary Pest / Disease Watch',
+      note: 'DAE Extension Note',
+    },
+    calendarHint: 'Select any crop row to inspect its field tip and linked guide.',
+    triageBadge: 'Instant Botanical Triage',
+    triageTitle: 'Spotted Leaf Yellowing, Curl, or Fungal Dust?',
+    triageDesc:
+      'Avoid guesswork spraying. Run our Symptom Checker to distinguish nutrient deficiency from bacterial or fungal blight, or post a leaf photo to verified DAE agronomists.',
+    triageBtnChecker: 'Open Symptom Checker',
+    triageBtnForum: 'Ask Community Forum',
+    triageTip1Title: 'Nitrogen vs. Iron Chlorosis',
+    triageTip1Desc:
+      'Older leaves yellowing first signals Nitrogen lack; young leaves turning yellow signals Iron/Zinc deficiency.',
+    triageTip2Title: 'Sap-Sucking Whiteflies & Aphids',
+    triageTip2Desc:
+      'Check leaf undersides for sticky honeydew; install yellow sticky traps before chemical sprays.',
+    modalCheckSymptoms: 'Check Leaf Symptoms',
+    modalClose: 'Close',
+    modalSave: 'Save Guide',
+    modalSaved: 'Saved',
+    modalCopy: 'Copy Protocol',
+    modalCopied: 'Copied',
+    modalRegions: 'Key Regions',
+    modalNpk: 'Nutrient Standard',
+    modalNote: 'Field Caution',
+    footerBadge: 'Bangladesh AgroVet',
+    footerDesc:
+      'Empowering farmers, homesteaders, pet parents, and commercial horticulturists across all 64 districts in Bangladesh. Combining remote telehealth, verified vet networks, and structured botanical care workflows.',
+    footerTrust: 'DAE & BARI Aligned Guides',
+    footerWhatsapp: 'WhatsApp Agro Support',
+    footerCol1: 'Clinical & Guides',
+    footerCol2: 'Community & Portal',
+    footerCol3: 'Govt & Emergency',
+    footerCopyright:
+      'Copyright © 2025 NatureCare Digital. All rights reserved. Across 64 Districts, Bangladesh.',
+  },
+  bn: {
+    brandTagline: 'গাছ ও প্রাণীর ডিজিটাল যত্ন',
+    nav: {
+      home: 'হোম',
+      'plant-guides': 'গাছ ও ফসল গাইড',
+      'animal-and-livestock': 'প্রাণী ও পশুসম্পদ',
+      'disease-symptom-checker': 'রোগের লক্ষণ যাচাই',
+      'find-vet-doctors': 'ভেট ডাক্তার খুঁজুন',
+      'community-qa': 'কমিউনিটি প্রশ্নোত্তর',
+    },
+    callHelpline: 'কল ১৬১২৩ (কৃষি/ভেট হেল্পলাইন)',
+    askQuestion: 'প্রশ্ন করুন',
+    profileRole: 'কৃষক রফিক সহায়তা',
+    advisoryPrefix: 'ডিএই কৃষি-আবহাওয়া সতর্কতা:',
+    advisoryText:
+      'সকালের ঘন কুয়াশা ও >৮৫% আর্দ্রতায় বগুড়া, রংপুর ও মুন্সীগঞ্জের আলুক্ষেতে নাবি ধসা রোগের ঝুঁকি বাড়ছে।',
+    viewCalendar: 'মৌসুমি ফসল পঞ্জিকা দেখুন',
+    heroBadge: 'কৃষি সম্প্রসারণ অধিদপ্তর (ডিএই) ও বারি নির্দেশিকা অনুযায়ী',
+    heroTitleStart: 'গাছ ও',
+    heroTitleAccent: 'ফসলের যত্ন',
+    heroTitleEnd: 'নির্দেশিকা',
+    heroDesc:
+      'বাংলাদেশের মাটি ও জলবায়ুর উপযোগী মৌসুমি চাষাবাদ পদ্ধতি, এনপিকে সার প্রয়োগসূচি, জৈব বালাইনাশক ও শহুরে ছাদবাগান নির্দেশিকা।',
+    ctaScan: 'পাতার রোগ যাচাই',
+    ctaAsk: 'কৃষিবিদকে জিজ্ঞাসা',
+    ctaCall: 'কৃষি কল সেন্টার: ১৬১২৩',
+    kbLabel: 'উদ্ভিদ জ্ঞানভাণ্ডার',
+    kbZones: '৩০টি এইজেড অঞ্চল',
+    kbGuidesCount: '১৪০+',
+    kbGuidesLabel: 'ফসল ও বাগান গাইড',
+    kbAccuracy: '৯৮.৪%',
+    kbAccuracyLabel: 'লক্ষণ যাচাই নির্ভুলতা',
+    kbSoilLabel: 'মাটি ও এনপিকে পরামর্শ',
+    kbSoilValue: 'বারি ২০২৫ মানদণ্ড',
+    searchPlaceholder: 'ধান, আম, ছাদবাগান, সার খুঁজুন...',
+    categories: {
+      all: 'সকল গাছ',
+      crops: 'মাঠ ফসল',
+      orchards: 'ফল ও বাগান',
+      vegetables: 'শাকসবজি',
+      rooftop: 'ছাদবাগান ও ইনডোর',
+      soil: 'মাটি ও সার',
+    },
+    savedFilterLabel: 'সংরক্ষিত',
+    sectionTitle: 'যাচাইকৃত চাষাবাদ ও উদ্ভিদ সুরক্ষা নির্দেশিকা',
+    sectionSubtitle:
+      'বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (ব্রি), বারি ও ডিএই মাঠ কৃষিবিদদের সহায়তায় প্রণীত।',
+    showingCount: (visible, total) => `${total}টির মধ্যে ${visible}টি নির্দেশিকা দেখানো হচ্ছে`,
+    readCareGuide: 'সম্পূর্ণ গাইড পড়ুন',
+    emptyTitle: 'কোনো মিল থাকা নির্দেশিকা পাওয়া যায়নি',
+    emptyDesc: 'অনুসন্ধান শব্দ মুছে ফেলুন অথবা সকল গাছ নির্বাচন করুন।',
+    resetFilters: 'ফিল্টার রিসেট করুন',
+    calendarKicker: 'বারি ও ডিএই ফসল পঞ্জিকা',
+    calendarTitle: 'মৌসুমি বপন ও সার প্রয়োগসূচি',
+    calendarSubtitle:
+      'রোপণ সময়, অনুমোদিত এনপিকে মাত্রা ও প্রধান রোগবালাই সতর্কতা জানতে মৌসুম পরিবর্তন করুন।',
+    seasons: {
+      rabi: 'রবি (শীতকাল)',
+      kharif1: 'খরিফ-১ (গ্রীষ্মকাল)',
+      kharif2: 'খরিফ-২ (বর্ষাকাল)',
+    },
+    tableHeaders: {
+      crop: 'ফসল / গাছ',
+      window: 'বপন / রোপণের সময়',
+      npk: 'প্রধান এনপিকে ও অণুখাদ্য',
+      pest: 'প্রধান পোকা / রোগ সতর্কতা',
+      note: 'ডিএই সম্প্রসারণ নোট',
+    },
+    calendarHint: 'বিস্তারিত পরামর্শ ও সংশ্লিষ্ট গাইড দেখতে যেকোনো সারিতে ক্লিক করুন।',
+    triageBadge: 'তাৎক্ষণিক উদ্ভিদ যাচাই',
+    triageTitle: 'পাতা হলুদ হওয়া, কোঁকড়ানো বা ছত্রাকের দাগ দেখেছেন?',
+    triageDesc:
+      'অনুমাননির্ভর স্প্রে এড়িয়ে চলুন। পুষ্টি ঘাটতি ও ছত্রাকজনিত রোগ আলাদা করতে আমাদের লক্ষণ যাচাই টুল ব্যবহার করুন অথবা কৃষিবিদের কাছে প্রশ্ন করুন।',
+    triageBtnChecker: 'লক্ষণ যাচাই চালু করুন',
+    triageBtnForum: 'কমিউনিটি ফোরামে প্রশ্ন',
+    triageTip1Title: 'নাইট্রোজেন বনাম আয়রন ক্লোরোসিস',
+    triageTip1Desc:
+      'পুরোনো পাতা আগে হলুদ হলে নাইট্রোজেনের অভাব; কচি পাতা হলুদ হলে আয়রন বা জিঙ্কের ঘাটতি নির্দেশ করে।',
+    triageTip2Title: 'রস শোষণকারী সাদা মাছি ও জাবপোকা',
+    triageTip2Desc:
+      'পাতার নিচে আঠালো পদার্থ পরীক্ষা করুন; রাসায়নিক স্প্রের আগে হলুদ আঠালো ফাঁদ ব্যবহার করুন।',
+    modalCheckSymptoms: 'পাতার লক্ষণ যাচাই করুন',
+    modalClose: 'বন্ধ করুন',
+    modalSave: 'সংরক্ষণ করুন',
+    modalSaved: 'সংরক্ষিত',
+    modalCopy: 'কপি করুন',
+    modalCopied: 'কপি হয়েছে',
+    modalRegions: 'প্রধান অঞ্চল',
+    modalNpk: 'সার মানদণ্ড',
+    modalNote: 'মাঠ সতর্কতা',
+    footerBadge: 'বাংলাদেশ অ্যাগ্রোভেট',
+    footerDesc:
+      'বাংলাদেশের ৬৪ জেলায় কৃষক, ছাদবাগানি ও খামারিদের ডিজিটাল সহায়তায় কাজ করছে NatureCare। দূরবর্তী ভেট পরামর্শ, যাচাইকৃত ডাক্তার তালিকা ও উদ্ভিদ পরিচর্যা নির্দেশিকা একসাথে।',
+    footerTrust: 'ডিএই ও বারি সমন্বিত গাইড',
+    footerWhatsapp: 'হোয়াটসঅ্যাপ কৃষি সহায়তা',
+    footerCol1: 'ক্লিনিক্যাল ও গাইড',
+    footerCol2: 'কমিউনিটি ও পোর্টাল',
+    footerCol3: 'সরকারি ও জরুরি সেবা',
+    footerCopyright:
+      'স্বত্ব © ২০২৫ NatureCare ডিজিটাল। সর্বস্বত্ব সংরক্ষিত। বাংলাদেশের ৬৪ জেলায়।',
+  },
+};
+
+export const LIVESTOCK_GUIDES = [
   {
-    id: 'dairy-lsd-fmd',
+    id: 'dairy-lumpy',
     category: 'cattle',
-    categoryLabel: 'Dairy & Cattle',
-    kickerIcon: 'vaccines',
-    kickerText: 'Viral Triage · DLS Bangladesh',
-    kickerColor: 'secondary',
-    title: 'Cattle Lumpy Skin Disease (LSD) & FMD Isolation Protocol',
-    summary:
-      'Recognizing skin nodules vs. hoof/mouth lesions, fever management, mosquito vector control, and herd quarantine.',
+    categoryLabel: 'Cattle & Dairy',
+    title: 'Dairy Cattle: Lumpy Skin Disease (LSD) & Foot Care',
+    subtitle:
+      'Vector mosquito control, wound hygiene, isolating feverish cows, and safe supportive nutrition during outbreaks.',
     readTime: '6 min protocol',
-    speciesIcon: 'pets',
-    accentBg: 'bg-secondary-fixed/50 text-on-secondary-fixed',
-    dosageNote: 'Never administer steroids in viral LSD; consult Upazila Livestock Officer for secondary antibiotic cover.',
-    steps: [
-      {
-        stepTitle: '1. Early Isolation & Shed Hygiene',
-        description:
-          'Separate animals showing 104°F+ fever, nasal discharge, or round skin nodules immediately. Hang mosquito nets in cattle sheds.',
-      },
-      {
-        stepTitle: '2. Mouth & Hoof Dressing (FMD)',
-        description:
-          'Wash oral blisters gently with 2% Potassium Permanganate or alum water and apply glycerin-borax paste to soothe feeding pain.',
-      },
-      {
-        stepTitle: '3. Nutritional Support',
-        description:
-          'Offer soft rice gruel, molasses-electrolyte water, and green fodder until oral sores heal.',
-      },
+    seasonTag: 'Monsoon / Humid Spells',
+    image: null,
+    imageUrl: null,
+    checklist: [
+      'Use clean mosquito nets or neem-leaf smoke around cattle sheds at dusk.',
+      'Isolate animals showing high fever (>104°F) and raised skin nodules immediately.',
+      'Keep drinking troughs topped with clean water and electrolytes; avoid antibiotic overuse without a DLS vet.',
     ],
+    helplineNote: 'Contact your Upazila Livestock Officer or dial 16123 for emergency vaccination.',
   },
   {
-    id: 'black-bengal-ppr',
+    id: 'poultry-newcastle',
+    category: 'poultry',
+    categoryLabel: 'Poultry',
+    title: 'Broiler & Sonali Poultry: Ranikhet (Newcastle) Schedule',
+    subtitle:
+      'Cold-chain eye-drop vaccine timing, footbath biosecurity at shed entrances, and heat-stress management.',
+    readTime: '5 min protocol',
+    seasonTag: 'Year-Round Biosecurity',
+    image: null,
+    imageUrl: null,
+    checklist: [
+      'Administer BCRDV eye-drop vaccine at Day 4–5 and booster at Day 21; follow RDV schedule for layers.',
+      'Keep shed litter dry to suppress ammonia buildup and coccidiosis.',
+      'Add Vitamin C and chilled saline during afternoon temperatures exceeding 34°C.',
+    ],
+    helplineNote: 'Maintain a separate pair of slippers strictly for shed entry.',
+  },
+  {
+    id: 'goat-ppr',
     category: 'goat',
     categoryLabel: 'Goats & Sheep',
-    kickerIcon: 'medical_services',
-    kickerText: 'Herd Protection · Black Bengal',
-    kickerColor: 'primary',
-    title: 'Black Bengal Goat: PPR Prevention & Deworming Calendar',
-    summary:
-      'Preventing high-mortality PPR viral diarrhea, raised slatted housing (Macha), and seasonal liver-fluke deworming.',
+    title: 'Black Bengal Goat: PPR Vaccination & Deworming Plan',
+    subtitle:
+      'Preventing respiratory discharge and diarrhea in small ruminants with raised slatted bamboo housing.',
     readTime: '5 min protocol',
-    speciesIcon: 'cruelty_free',
-    accentBg: 'bg-primary-fixed/60 text-on-primary-fixed-variant',
-    dosageNote: 'Vaccinate kids at 4 months of age with DLS PPR vaccine; avoid wet grazing after heavy rain.',
-    steps: [
-      {
-        stepTitle: '1. Raised Macha Housing',
-        description:
-          'Keep goats 3 feet above damp ground on slatted bamboo or wooden platforms to cut pneumonia and foot-rot risk.',
-      },
-      {
-        stepTitle: '2. PPR Vaccination Timing',
-        description:
-          'Administer 1 ml subcutaneous PPR vaccine at 4 months of age (single dose provides multi-year immunity).',
-      },
-      {
-        stepTitle: '3. Pre-Monsoon Deworming',
-        description:
-          'Deworm every 3–4 months alternating Albendazole and Levamisole based on body weight.',
-      },
+    seasonTag: 'Pre-Winter Prep',
+    image: null,
+    imageUrl: null,
+    checklist: [
+      'Vaccinate healthy kids against PPR from 4 months of age via DLS field camps.',
+      'Raise goat floors 1.5–2 feet off damp earth using slatted bamboo machas.',
+      'Deworm every 3–4 months after consulting a registered vet on body-weight dosing.',
     ],
+    helplineNote: 'Never graze goats on wet dew-soaked grass immediately after dawn.',
   },
   {
-    id: 'poultry-ranikhet',
-    category: 'poultry',
-    categoryLabel: 'Poultry & Ducks',
-    kickerIcon: 'shield',
-    kickerText: 'Flock Biosecurity · Sonali & Layer',
-    kickerColor: 'secondary',
-    title: 'Backyard Poultry: Ranikhet (Newcastle) & Duck Plague Care',
-    summary:
-      'Eye-drop BCRDV schedule for chicks, footbath biosecurity at coop entry, and electrolyte support during heatwaves.',
-    readTime: '5 min guide',
-    speciesIcon: 'egg',
-    accentBg: 'bg-secondary-fixed/50 text-on-secondary-fixed',
-    dosageNote: 'Mix chilled BCRDV vaccine in distilled water and finish eye-drop dosing within 2 hours.',
-    steps: [
-      {
-        stepTitle: '1. Chick Vaccination Days 5 & 21',
-        description:
-          'Administer BCRDV eye-drop at Day 5 and booster at Day 21; follow with RDV intramuscular dose at 60 days.',
-      },
-      {
-        stepTitle: '2. Heat Stress Hydration',
-        description:
-          'During >35°C afternoons, provide cool water with Vitamin C and oral saline; avoid midday feeding.',
-      },
-      {
-        stepTitle: '3. Litter & Coop Sanitation',
-        description:
-          'Keep rice-husk litter dry and use slaked lime + bleaching powder footbaths at coop entrances.',
-      },
-    ],
-  },
-  {
-    id: 'companion-pet-care',
-    category: 'pets',
-    categoryLabel: 'Pets & Companion',
-    kickerIcon: 'favorite',
-    kickerText: 'Urban Vet · Dogs & Cats',
-    kickerColor: 'primary',
-    title: 'Companion Dogs & Cats: Rabies, Parvo & Monsoon Tick Care',
-    summary:
-      'Core vaccination milestones, safe tick/flea control during humid months, and emergency toxin checklist.',
+    id: 'pond-oxygen',
+    category: 'aquaculture',
+    categoryLabel: 'Fisheries',
+    title: 'Carp & Tilapia Ponds: Low Oxygen & Lime Treatment',
+    subtitle:
+      'Managing early-morning surface gasping, ammonia spikes, and pH stabilization in homestead ponds.',
     readTime: '4 min guide',
-    speciesIcon: 'sound_detection_dog_barking',
-    accentBg: 'bg-tertiary-fixed/70 text-on-tertiary-fixed',
-    dosageNote: 'Never give human Paracetamol or Ibuprofen to cats or dogs — both are acutely toxic.',
-    steps: [
-      {
-        stepTitle: '1. Core Puppy & Kitten Vaccines',
-        description:
-          'Start DHPPiL (dogs) or FVRCP (cats) at 8 weeks, repeating every 3–4 weeks until 16 weeks, plus annual Rabies.',
-      },
-      {
-        stepTitle: '2. Monsoon Coat & Ear Checks',
-        description:
-          'Dry paws thoroughly after walks and check ear flaps weekly for yeast or tick attachment.',
-      },
-      {
-        stepTitle: '3. Household Toxin Watch',
-        description:
-          'Keep lilies, onions, grapes, chocolate, and mosquito-coil liquids completely out of pet reach.',
-      },
+    seasonTag: 'Cloudy / Post-Rain',
+    image: null,
+    imageUrl: null,
+    checklist: [
+      'Watch pond edges at 5:30 AM for fish gulping air; run aerators or splash surface water immediately.',
+      'Apply agricultural lime (1 kg/decimal) only after checking water clarity and pH.',
+      'Pause supplemental floating feed for 24 hours during deep overcast spells.',
     ],
+    helplineNote: 'Check stocking density if plankton blooms turn water deep dark green.',
   },
 ];
 
-export const LIVESTOCK_SCHEDULES = {
-  cattle: [
-    {
-      vaccine: 'FMD (Foot & Mouth Disease)',
-      ageStage: '4 Months & Above',
-      dosage: '2 ml Subcutaneous',
-      booster: 'Every 6 Months',
-      dlsNote: 'Priority before Eid-ul-Adha transit',
+export const SYMPTOM_LIBRARY = [
+  {
+    id: 'rice-spindle-lesion',
+    target: 'plant',
+    host: 'Paddy (Aman / Boro)',
+    symptom: 'Diamond/spindle-shaped gray lesions with brown edges on leaves',
+    severity: 'High',
+    likelyCause: 'Rice Leaf Blast (Magnaporthe oryzae)',
+    immediateAction: [
+      'Pause urea top-dressing immediately while lesions are spreading.',
+      'Maintain thin standing water or avoid drought stress in the plot.',
+      'Apply recommended Tricyclazole or Isoprothiolane following DAE label dosage.',
+    ],
+    prevention: 'Use balanced Potash (MoP), wider spacing, and LCC-guided nitrogen splits.',
+    relatedGuideId: 'aman-paddy',
+  },
+  {
+    id: 'potato-water-soaked',
+    target: 'plant',
+    host: 'Potato / Tomato',
+    symptom: 'Dark water-soaked patches with white fuzzy rim underneath during fog',
+    severity: 'High',
+    likelyCause: 'Late Blight (Phytophthora infestans)',
+    immediateAction: [
+      'Switch from preventive contact fungicide to systemic Cymoxanil + Mancozeb immediately.',
+      'Avoid overhead irrigation and remove severely blackened lower stems.',
+      'Alert neighboring plots if thick fog continues over 48 hours.',
+    ],
+    prevention: 'Apply protective Mancozeb before winter fog waves reach >85% RH.',
+    relatedGuideId: 'potato-blight',
+  },
+  {
+    id: 'older-leaf-yellowing',
+    target: 'plant',
+    host: 'Vegetables / Rooftop Pots',
+    symptom: 'Lower older leaves turning pale yellow while new top shoots remain green',
+    severity: 'Low',
+    likelyCause: 'Nitrogen Deficiency (Mobile Nutrient Lack)',
+    immediateAction: [
+      'Top-dress containers with vermicompost or diluted mustard-cake liquid feed.',
+      'Inspect pot drainage holes to confirm roots are not waterlogged.',
+      'Re-check foliage color after 7 days before repeating light feeding.',
+    ],
+    prevention: 'Incorporate organic compost every 21 days during active fruiting.',
+    relatedGuideId: 'rooftop-garden',
+  },
+  {
+    id: 'young-leaf-chlorosis',
+    target: 'plant',
+    host: 'Lemon / Indoor Foliage',
+    symptom: 'New young leaves yellowing between dark green veins',
+    severity: 'Moderate',
+    likelyCause: 'Iron or Zinc Micronutrient Chlorosis',
+    immediateAction: [
+      'Apply chelated iron or mild Zinc Sulfate foliar spray at dusk.',
+      'Avoid over-liming container soil since high pH locks up iron.',
+      'Ensure bright indirect light and check soil moisture with finger test.',
+    ],
+    prevention: 'Balance potting media with organic vermicompost and good aeration.',
+    relatedGuideId: 'indoor-foliage',
+  },
+  {
+    id: 'cattle-nodules-fever',
+    target: 'livestock',
+    host: 'Dairy Cattle',
+    symptom: 'High fever with firm circular skin nodules across neck and flanks',
+    severity: 'High',
+    likelyCause: 'Suspected Lumpy Skin Disease (LSD)',
+    immediateAction: [
+      'Isolate the affected animal from the herd and cover with mosquito netting.',
+      'Clean broken nodules with mild antiseptic lotion to prevent maggot flies.',
+      'Call Upazila Livestock Vet or 16123 immediately for supportive care.',
+    ],
+    prevention: 'Annual herd vaccination and evening vector control inside sheds.',
+  },
+  {
+    id: 'poultry-gasping',
+    target: 'livestock',
+    host: 'Broiler / Sonali Chicken',
+    symptom: 'Neck twisting, greenish droppings, and sudden flock gasping',
+    severity: 'High',
+    likelyCause: 'Suspected Newcastle Disease (Ranikhet)',
+    immediateAction: [
+      'Quarantine visibly sick birds and restrict shed visitor entry immediately.',
+      'Disinfect drinkers and footbath troughs thoroughly.',
+      'Consult a registered poultry veterinarian before administering flock medicines.',
+    ],
+    prevention: 'Follow strict BCRDV / RDV cold-chain vaccination timetable.',
+  },
+];
+
+export const PRACTITIONERS = [
+  {
+    id: 'dr-anjali-das',
+    name: 'Dr. Anjali Das',
+    role: 'Senior Veterinary Surgeon',
+    specialty: 'Dairy Cattle & Reproductive Health',
+    division: 'Dhaka',
+    district: 'Savar, Dhaka',
+    affiliation: 'DLS Registered · BVC-4128',
+    experienceYears: 11,
+    feeBdt: 300,
+    languages: 'বাংলা · English',
+    nextSlot: 'Today, 4:30 PM',
+    phone: '+880 1711-000112',
+  },
+  {
+    id: 'agro-kamal-hossain',
+    name: 'Agronomist Kamal Hossain',
+    role: 'Crop Protection Specialist',
+    specialty: 'Paddy Blast, Blight & Soil NPK',
+    division: 'Rajshahi',
+    district: 'Bogura Sadar',
+    affiliation: 'DAE Extension Panel',
+    experienceYears: 14,
+    feeBdt: 200,
+    languages: 'বাংলা · English',
+    nextSlot: 'Today, 5:15 PM',
+    phone: '+880 1712-000248',
+  },
+  {
+    id: 'dr-mahmudul-hasan',
+    name: 'Dr. Mahmudul Hasan',
+    role: 'Poultry & Livestock Vet',
+    specialty: 'Broiler Biosecurity & Goat PPR',
+    division: 'Chattogram',
+    district: 'Patiya, Chattogram',
+    affiliation: 'DLS Registered · BVC-5392',
+    experienceYears: 8,
+    feeBdt: 250,
+    languages: 'বাংলা',
+    nextSlot: 'Tomorrow, 10:00 AM',
+    phone: '+880 1713-000379',
+  },
+  {
+    id: 'dr-farhana-rahman',
+    name: 'Dr. Farhana Rahman',
+    role: 'Urban Horticulture Advisor',
+    specialty: 'Rooftop Chhadbagan & Indoor Care',
+    division: 'Dhaka',
+    district: 'Uttara, Dhaka',
+    affiliation: 'BARI Research Fellow',
+    experienceYears: 7,
+    feeBdt: 250,
+    languages: 'বাংলা · English',
+    nextSlot: 'Today, 6:00 PM',
+    phone: '+880 1714-000491',
+  },
+  {
+    id: 'dr-nusrat-jahan',
+    name: 'Dr. Nusrat Jahan',
+    role: 'Orchard Entomologist',
+    specialty: 'Mango Hopper, Fruit Fly & Bagging',
+    division: 'Rajshahi',
+    district: 'Chapainawabganj',
+    affiliation: 'Fruit Research Station Panel',
+    experienceYears: 9,
+    feeBdt: 300,
+    languages: 'বাংলা · English',
+    nextSlot: 'Tomorrow, 11:30 AM',
+    phone: '+880 1715-000604',
+  },
+  {
+    id: 'dr-rafiqul-islam',
+    name: 'Dr. Rafiqul Islam',
+    role: 'Aquaculture & Vet Officer',
+    specialty: 'Carp Ponds & Homestead Ruminants',
+    division: 'Sylhet',
+    district: 'Sylhet Sadar',
+    affiliation: 'DLS Registered · BVC-3890',
+    experienceYears: 12,
+    feeBdt: 250,
+    languages: 'বাংলা',
+    nextSlot: 'Tomorrow, 3:00 PM',
+    phone: '+880 1716-000725',
+  },
+];
+
+export const INITIAL_QUESTIONS = [
+  {
+    id: 'q-1',
+    category: 'Plant & Crop',
+    title: 'White dusty patches under tomato leaves on morning after heavy fog in Bogura',
+    details:
+      'Temperatures dropped to 13°C over the last three nights. About 10% of lower leaves look water-soaked along edges. Should I switch to systemic spray now?',
+    author: 'Rafiqul Islam',
+    district: 'Bogura',
+    timeAgo: '2 hours ago',
+    upvotes: 19,
+    verifiedAnswer: {
+      expertName: 'Agronomist Kamal Hossain',
+      credential: 'DAE Extension Panel',
+      text: 'Yes—those symptoms point to early Late Blight. Prune infected lower leaves touching soil, pause overhead watering, and spray Cymoxanil + Mancozeb according to label dose during late morning after dew dries.',
     },
-    {
-      vaccine: 'Anthrax (Tarka)',
-      ageStage: '6 Months & Above',
-      dosage: '1 ml Subcutaneous',
-      booster: 'Annual (Pre-Monsoon)',
-      dlsNote: 'Mandatory in Sirajganj & Pabna belts',
+  },
+  {
+    id: 'q-2',
+    category: 'Rooftop Garden',
+    title: 'Lemon tree flowers dropping before fruit set in 14-inch Dhaka terracotta pot',
+    details:
+      'Tree receives 6 hours of direct sun on my Mirpur roof. I water every evening and added urea last month. Lots of blooms, very few lemons.',
+    author: 'Tasnim Akter',
+    district: 'Dhaka',
+    timeAgo: '5 hours ago',
+    upvotes: 27,
+    verifiedAnswer: {
+      expertName: 'Dr. Farhana Rahman',
+      credential: 'BARI Research Fellow',
+      text: 'Heavy urea pushes leafy growth at the expense of flowers. Pause urea, switch to moderate morning watering only when top 2 inches dry, and feed vermicompost plus a light potash/boron micronutrient mix.',
     },
-    {
-      vaccine: 'HS (Hemorrhagic Septicemia)',
-      ageStage: '6 Months & Above',
-      dosage: '2 ml Subcutaneous',
-      booster: 'Annual (May–Jun)',
-      dlsNote: 'Administer before flood season',
+  },
+  {
+    id: 'q-3',
+    category: 'Livestock',
+    title: 'Best mosquito repellent steps around calf shed during monsoon evenings?',
+    details:
+      'Seeing two neighboring farms report suspected lumpy skin fever. Looking for practical shelter hygiene steps before vet vaccination arrives next week.',
+    author: 'Monirul Haque',
+    district: 'Mymensingh',
+    timeAgo: 'Yesterday',
+    upvotes: 14,
+    verifiedAnswer: {
+      expertName: 'Dr. Anjali Das',
+      credential: 'Senior Veterinary Surgeon',
+      text: 'Use fine mesh mosquito nets over shed openings before dusk, clear stagnant puddles within 20 meters, and keep dry neem-leaf smoke mildly vented outside the calf pen. Call 16123 if fever exceeds 104°F.',
     },
-  ],
-  goat: [
-    {
-      vaccine: 'PPR (Peste des Petits Ruminants)',
-      ageStage: '4 Months+',
-      dosage: '1 ml Subcutaneous',
-      booster: 'Single / 3-Year',
-      dlsNote: 'Core Black Bengal survival vaccine',
-    },
-    {
-      vaccine: 'Goat Pox',
-      ageStage: '3 Months+',
-      dosage: '1 ml Subcutaneous',
-      booster: 'Annual',
-      dlsNote: 'Isolate affected animals 21 days',
-    },
-    {
-      vaccine: 'Broad-Spectrum Dewormer',
-      ageStage: 'Every 3–4 Months',
-      dosage: 'Per kg Body Weight',
-      booster: 'Quarterly Rotation',
-      dlsNote: 'Never dose weak kids on empty stomach',
-    },
-  ],
-  poultry: [
-    {
-      vaccine: 'BCRDV (Ranikhet Primary)',
-      ageStage: 'Day 5 & Day 21',
-      dosage: '1 Drop in Eye',
-      booster: 'RDV at Day 60',
-      dlsNote: 'Keep vaccine on ice pack during dosing',
-    },
-    {
-      vaccine: 'Gumboro (IBD)',
-      ageStage: 'Day 12 & Day 24',
-      dosage: 'Drinking Water / Eye',
-      booster: 'Per Hatchery Chart',
-      dlsNote: 'Use chlorine-free cool water',
-    },
-    {
-      vaccine: 'Duck Plague (DVE)',
-      ageStage: 'Day 21 & Day 42',
-      dosage: '1 ml Subcutaneous',
-      booster: 'Every 6 Months',
-      dlsNote: 'Essential in Haor & Sylhet wetlands',
-    },
-  ],
-};
+  },
+];
+
+export const INITIAL_NOTIFICATIONS = [
+  {
+    id: 'n-1',
+    title: 'Late Blight Fog Advisory',
+    description: 'High humidity (>85%) reported across Bogura, Rangpur, and Munshiganj belts.',
+    timeAgo: '30m ago',
+    category: 'alert',
+    read: false,
+  },
+  {
+    id: 'n-2',
+    title: 'Agronomist Replied to Tomato Question',
+    description: 'Kamal Hossain posted a verified spraying protocol for winter fog.',
+    timeAgo: '2h ago',
+    category: 'reply',
+    read: false,
+  },
+  {
+    id: 'n-3',
+    title: 'Rabi Boro Fertilizer Window',
+    description: 'Check LCC split dosing guide for BRRI Dhan-28, 29, and 89 plots.',
+    timeAgo: '1d ago',
+    category: 'schedule',
+    read: true,
+  },
+];
+export const ANIMAL_GUIDES = LIVESTOCK_GUIDES;
+export const LIVESTOCK_SCHEDULES = LIVESTOCK_GUIDES;
+export const CROP_CALENDAR_DATA = CROP_CALENDAR;
+export const TRANSLATIONS = UI_COPY;
+export const INITIAL_COMMUNITY_POSTS = INITIAL_QUESTIONS;
+export const SYMPTOM_RULES = SYMPTOM_LIBRARY;
 
 export const VET_DOCTORS = [
   {
@@ -687,168 +1125,5 @@ export const VET_DOCTORS = [
     nextSlot: 'Today, 6:00 PM',
     fee: 'Free (DAE Advisory)',
     experience: '9 yrs urban & coastal crops',
-  },
-];
-
-export const INITIAL_COMMUNITY_POSTS = [
-  {
-    id: 'post-1',
-    author: 'Farmer Rafiqul Islam',
-    location: 'Munshiganj · Sadar',
-    category: 'Crops',
-    title: 'Dark water-soaked patches on lower potato leaves after 3 days of morning fog',
-    body: 'My Diamant potato field is 48 days old. Since Monday the fog has not lifted until 10:30 AM and lower leaves show dark wet borders with faint white fuzz underneath.',
-    timestamp: '2 hours ago',
-    upvotes: 24,
-    replies: [
-      {
-        author: 'Dr. Mahmudul Hasan',
-        role: 'DAE-BARI Agronomist',
-        text: 'Classic early Late Blight (Phytophthora) triggered by >85% RH fog. Spray Cymoxanil + Mancozeb (2 g/L water) thoroughly on leaf undersides today, and drain any standing furrow water.',
-        timestamp: '1 hour ago',
-      },
-    ],
-  },
-  {
-    id: 'post-2',
-    author: 'Sabina Yasmin',
-    location: 'Dhaka · Mirpur Chhadbagan',
-    category: 'Orchards & Rooftop',
-    title: 'White cottony clusters under rooftop Kagozi lemon leaves & curling new shoots',
-    body: 'Noticed sticky sap on two potted lemon trees on my roof. Ants are climbing up the stems and new leaves are curling inward.',
-    timestamp: '5 hours ago',
-    upvotes: 17,
-    replies: [
-      {
-        author: 'Dr. Nusrat Jahan',
-        role: 'DAE Horticulture Advisor',
-        text: 'Those are citrus mealybugs tended by ants. Wrap a band of grease/tape around the lower trunk to block ants, wash clusters with mild soapy water, then spray 5 ml neem oil/L at sunset every 5 days for 2 weeks.',
-        timestamp: '3 hours ago',
-      },
-    ],
-  },
-  {
-    id: 'post-3',
-    author: 'Kamrul Hasan',
-    location: 'Sirajganj · Shahjadpur',
-    category: 'Livestock',
-    title: 'Crossbred cow off feed with 104.5°F fever and firm circular bumps on neck',
-    body: 'Started yesterday evening. Milk yield dropped by half and she has 8–10 firm nodules around the neck and shoulder.',
-    timestamp: '1 day ago',
-    upvotes: 31,
-    replies: [
-      {
-        author: 'Dr. Anjali Das',
-        role: 'Senior Livestock Vet (BVC-4821)',
-        text: 'Suspected Lumpy Skin Disease (LSD). Isolate her immediately inside a mosquito net away from healthy cattle, offer soft warm gruel + electrolytes, and avoid steroids. Book a slot or call 16123 for local DLS vet examination.',
-        timestamp: '20 hours ago',
-      },
-    ],
-  },
-];
-
-export const SYMPTOM_RULES = [
-  {
-    id: 'rule-blast',
-    domain: 'plant',
-    subject: 'Rice / Paddy',
-    symptoms: [
-      'Spindle/diamond-shaped spots on leaves',
-      'Neck or panicle turning dark brown/empty',
-      'Heavy dew or cloudy weather',
-    ],
-    condition: 'Rice Blast (Magnaporthe oryzae)',
-    severity: 'High Risk',
-    immediateAction:
-      'Pause urea top-dressing immediately, maintain 2–3 cm standing water if feasible, and apply Tricyclazole 75 WP (0.8 g/L) per BRRI guidance.',
-    linkedGuideId: 'aman-paddy',
-  },
-  {
-    id: 'rule-late-blight',
-    domain: 'plant',
-    subject: 'Potato / Tomato',
-    symptoms: [
-      'Water-soaked dark lesions on leaf edges',
-      'White powdery mold on leaf undersides',
-      'Dense morning fog & cool nights (<15°C)',
-    ],
-    condition: 'Late Blight (Phytophthora infestans)',
-    severity: 'High Risk',
-    immediateAction:
-      'Remove heavily infected lower leaves in a bag (do not compost), improve ridge drainage, and spray Cymoxanil + Mancozeb within 24 hours.',
-    linkedGuideId: 'potato-blight',
-  },
-  {
-    id: 'rule-mealybug',
-    domain: 'plant',
-    subject: 'Rooftop Lemon / Chili / Ornamentals',
-    symptoms: [
-      'White cottony clusters on stems/undersides',
-      'Sticky honeydew & black sooty mold',
-      'Ant trails climbing pot stems',
-    ],
-    condition: 'Mealybug / Aphid Infestation',
-    severity: 'Moderate',
-    immediateAction:
-      'Block ants at stem base, blast off clusters with water, and apply 5 ml neem oil + 2 ml mild liquid soap per liter at dusk.',
-    linkedGuideId: 'rooftop-garden',
-  },
-  {
-    id: 'rule-nitrogen',
-    domain: 'plant',
-    subject: 'Any Crop / Garden Plant',
-    symptoms: [
-      'Older bottom leaves turning uniformly yellow',
-      'Stunted thin stems without spots',
-    ],
-    condition: 'Nitrogen Deficiency (vs. Iron Chlorosis)',
-    severity: 'Nutrient / Care',
-    immediateAction:
-      'If older leaves yellow first, apply split urea or vermicompost tea. If youngest top leaves turn yellow with green veins, supplement chelated Iron/Zinc.',
-    linkedGuideId: 'soil-npk',
-  },
-  {
-    id: 'rule-lsd',
-    domain: 'animal',
-    subject: 'Cattle / Buffalo',
-    symptoms: [
-      'Firm round skin nodules on neck/flank',
-      'High fever (104°F+) & reduced milk',
-      'Swollen brisket or legs',
-    ],
-    condition: 'Suspected Lumpy Skin Disease (LSD)',
-    severity: 'High Risk',
-    immediateAction:
-      'Quarantine animal inside mosquito netting, disinfect shed, give supportive electrolytes/soft feed, and contact a registered BVC vet (do not use steroids).',
-    linkedGuideId: 'dairy-lsd-fmd',
-  },
-  {
-    id: 'rule-ppr',
-    domain: 'animal',
-    subject: 'Goat / Sheep',
-    symptoms: [
-      'High fever with thick nasal/eye discharge',
-      'Foul watery diarrhea & mouth sores',
-      'Unvaccinated herd',
-    ],
-    condition: 'Suspected PPR (Peste des Petits Ruminants)',
-    severity: 'High Risk',
-    immediateAction:
-      'Isolate sick goats immediately on dry raised bedding, give oral rehydration + clean water, and request urgent DLS vet visit via 16123.',
-    linkedGuideId: 'black-bengal-ppr',
-  },
-  {
-    id: 'rule-ranikhet',
-    domain: 'animal',
-    subject: 'Poultry / Duck',
-    symptoms: [
-      'Greenish diarrhea & twisted neck',
-      'Gasping / sudden drop in egg production',
-    ],
-    condition: 'Suspected Ranikhet (Newcastle Disease)',
-    severity: 'High Risk',
-    immediateAction:
-      'Separate affected birds, sanitize feeders/waterers with iodine solution, provide Vitamin C + electrolytes, and vaccinate healthy birds only under vet advice.',
-    linkedGuideId: 'poultry-ranikhet',
   },
 ];

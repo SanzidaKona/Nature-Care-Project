@@ -1,14 +1,15 @@
 "use client";
-import { useEffect } from 'react';
+import { useEffect } from "react";
+import { SmartImage } from "./SmartImage.jsx";
 
 export const GuideModal = ({ guide, onClose, onGoToSymptomChecker }) => {
   useEffect(() => {
     if (!guide) return;
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === "Escape") onClose();
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [guide, onClose]);
 
   if (!guide) return null;
@@ -29,7 +30,10 @@ export const GuideModal = ({ guide, onClose, onGoToSymptomChecker }) => {
             <span className="text-xs font-semibold text-primary tracking-wide">
               {guide.badge} · Verified Protocol
             </span>
-            <h3 id="modalGuideTitle" className="font-display text-xl md:text-2xl font-bold text-on-surface">
+            <h3
+              id="modalGuideTitle"
+              className="font-display text-xl md:text-2xl font-bold text-on-surface"
+            >
               {guide.title}
             </h3>
           </div>
@@ -43,8 +47,20 @@ export const GuideModal = ({ guide, onClose, onGoToSymptomChecker }) => {
           </button>
         </div>
 
+        {guide.imageUrl && (
+          <div className="w-full h-52 rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant/30">
+            <SmartImage
+              src={guide.imageUrl}
+              alt={guide.imageAlt || guide.title}
+              className="w-full h-full object-cover"
+              fallbackIcon={guide.domain === "animal" ? "pets" : "eco"}
+              fallbackLabel={guide.badge}
+            />
+          </div>
+        )}
+
         <div className="space-y-3.5 text-sm md:text-base text-on-surface-variant leading-relaxed">
-          {guide.steps.map((step) => (
+          {(guide.steps || []).map((step) => (
             <div
               key={step.stepTitle}
               className="p-4 rounded-xl bg-surface-container-low/70 border border-outline-variant/30"
@@ -76,7 +92,7 @@ export const GuideModal = ({ guide, onClose, onGoToSymptomChecker }) => {
           >
             <span className="material-symbols-outlined text-[18px]">document_scanner</span>
             <span>
-              {guide.domain === 'plant' ? 'Check Leaf Symptoms' : 'Open Animal Symptom Checker'}
+              {guide.domain === "plant" ? "Check Leaf Symptoms" : "Open Animal Symptom Checker"}
             </span>
           </button>
           <button
