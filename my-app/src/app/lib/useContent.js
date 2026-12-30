@@ -16,7 +16,11 @@ export function useContent(set, fallback) {
       .get(set)
       .then(({ items }) => {
         if (!active || !items.length) return; // not seeded yet: keep bundled data
-        const entries = items.map(({ key, ...data }) => [key, data]);
+        const bundled = new Map(Array.isArray(fallback) ? fallback.map((x) => [x.id, x]) : []);
+        const entries = items.map(({ key, ...data }) => {
+          const images = Object.entries(bundled.get(data.id) || {}).filter(([k]) => /image|img/i.test(k));
+          return [key, { ...data, ...Object.fromEntries(images) }];
+        });
         setValue(
           Array.isArray(fallback)
             ? entries.map(([, data]) => data)

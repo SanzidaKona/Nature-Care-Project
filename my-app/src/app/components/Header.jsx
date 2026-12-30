@@ -1,5 +1,6 @@
 "use client";
 
+import { startTranslator, toggleSiteLanguage } from "../lib/translate";
 import { logout } from "../lib/api";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
@@ -62,6 +63,10 @@ export const Header = ({
 
   const safeAlerts = Array.isArray(alerts) ? alerts : [];
   const isBn = language === "bn";
+  useEffect(() => {
+    const timer = setTimeout(startTranslator, 1200); // wait until the page has settled
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     setNotifOpen(false);
@@ -163,7 +168,7 @@ export const Header = ({
           <button
             type="button"
             suppressHydrationWarning
-            onClick={onToggleLanguage}
+            onClick={toggleSiteLanguage}
             className="px-2 sm:px-2.5 py-1.5 rounded-lg bg-surface-container text-on-surface text-[11px] sm:text-xs font-semibold hover:bg-surface-container-high transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             title="Switch Language (Bangla / English)"
           >

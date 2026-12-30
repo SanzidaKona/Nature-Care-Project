@@ -1,13 +1,17 @@
 "use client";
 
+import { useState } from "react";
+import { InfoDialogModal } from "./Modals";
 import React from "react";
 import Link from "next/link";
 
 export const Footer = ({
   language = "en",
-  onOpenAskModal = () => {},
-  onOpenInfoModal = () => {},
+  onOpenAskModal = () => window.location.assign('/community'),
+  onOpenInfoModal,
 }) => {
+  const [topic, setTopic] = useState(null);
+  const openInfo = onOpenInfoModal || setTopic;
   const isBn = language === "bn";
 
   return (
@@ -116,7 +120,7 @@ export const Footer = ({
                 <button
                   type="button"
                   suppressHydrationWarning
-                  onClick={() => onOpenInfoModal("guidelines")}
+                  onClick={() => openInfo("guidelines")}
                   className="hover:text-primary transition-colors text-left cursor-pointer"
                 >
                   Community Guidelines
@@ -161,7 +165,7 @@ export const Footer = ({
             <button
               type="button"
               suppressHydrationWarning
-              onClick={() => onOpenInfoModal("privacy")}
+              onClick={() => openInfo("privacy")}
               className="hover:text-on-surface transition-colors cursor-pointer"
             >
               Privacy Policy
@@ -169,7 +173,7 @@ export const Footer = ({
             <button
               type="button"
               suppressHydrationWarning
-              onClick={() => onOpenInfoModal("terms")}
+              onClick={() => openInfo("terms")}
               className="hover:text-on-surface transition-colors cursor-pointer"
             >
               Terms of Veterinary Service
@@ -177,7 +181,7 @@ export const Footer = ({
             <button
               type="button"
               suppressHydrationWarning
-              onClick={() => onOpenInfoModal("security")}
+              onClick={() => openInfo("security")}
               className="hover:text-on-surface transition-colors cursor-pointer"
             >
               Security &amp; Data Protection
@@ -185,6 +189,7 @@ export const Footer = ({
           </div>
         </div>
       </div>
+      <InfoDialogModal topic={topic} onClose={() => setTopic(null)} />
     </footer>
   );
 };
