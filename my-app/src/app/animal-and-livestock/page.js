@@ -1,4 +1,5 @@
 "use client";
+import { api, restoreSession } from '../lib/api';
 import { useEffect, useState } from 'react';
 import { AnimalLivestockView } from '../components/animal-and-livestock/AnimalLivestockView';
 import { AskQuestionModal } from '../components/animal-and-livestock/AskQuestionModal';
@@ -119,29 +120,53 @@ export default function App() {
     setAppointments((prev) => prev.filter((item) => item.id !== id));
   };
 
-  const handleToggleChecklist = (id) => {
-    setChecklist((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, completed: !item.completed } : item
-      )
-    );
+  // Signed-in users keep their checklist in the database; guests keep it in the browser
+  const [signedIn, setSignedIn] = useState(false);
+
+  useEffect(() => {
+    restoreSession()
+      .then(() => api('/checklist'))
+      .then(({ items }) => {
+        setSignedIn(true);
+        setChecklist(items.map((item) => ({ ...item, taskBn: item.task })));
+      })
+      .catch(() => {});
+  }, []);
+
+  const fail = (err) => window.alert(err.message);
+
+  const handleToggleChecklist = async (id) => {
+    const current = checklist.find((item) => item.id === id);
+    if (signedIn) {
+      try {
+        await api(`/checklist/${id}`, { method: 'PATCH', body: { completed: !current.completed } });
+      } catch (err) {
+        return fail(err);
+      }
+    }
+    setChecklist((prev) => prev.map((item) => (item.id === id ? { ...item, completed: !item.completed } : item)));
   };
 
-  const handleAddChecklistItem = (task, category, dueLabel) => {
-    setChecklist((prev) => [
-      {
-        id: `chk-${Date.now()}`,
-        task,
-        taskBn: task,
-        category,
-        dueLabel,
-        completed: false,
-      },
-      ...prev,
-    ]);
+  const handleAddChecklistItem = async (task, category, dueLabel) => {
+    let id = `chk-${Date.now()}`;
+    if (signedIn) {
+      try {
+        ({ item: { id } } = await api('/checklist', { method: 'POST', body: { task, category, dueLabel } }));
+      } catch (err) {
+        return fail(err);
+      }
+    }
+    setChecklist((prev) => [{ id, task, taskBn: task, category, dueLabel, completed: false }, ...prev]);
   };
 
-  const handleDeleteChecklistItem = (id) => {
+  const handleDeleteChecklistItem = async (id) => {
+    if (signedIn) {
+      try {
+        await api(`/checklist/${id}`, { method: 'DELETE' });
+      } catch (err) {
+        return fail(err);
+      }
+    }
     setChecklist((prev) => prev.filter((item) => item.id !== id));
   };
 
