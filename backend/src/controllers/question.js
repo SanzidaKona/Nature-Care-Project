@@ -98,7 +98,7 @@ export async function bookmark(req, res) {
 }
 
 export async function moderate(req, res) {
-  const q = await Question.findByIdAndUpdate(req.params.id, { hidden: req.body.hidden }, { returnDocument: 'after' });
+  const q = await Question.findByIdAndUpdate(req.params.id, { hidden: req.body.hidden, moderationStatus: req.body.status || 'pending' }, { returnDocument: 'after' });
   if (!q) throw new ApiError(404, 'Question not found');
   res.json({ id: q.id, hidden: q.hidden });
 }

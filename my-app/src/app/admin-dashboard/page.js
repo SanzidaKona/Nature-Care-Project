@@ -86,6 +86,44 @@ export default function AdminDashboardPage() {
       .catch(fail);
   }, []);
 
+  // Moderation queue and consultation sessions come from the database
+  const postRow = (q) => ({
+    id: q._id,
+    postCode: `Post #Q-${q._id.slice(-5).toUpperCase()}`,
+    severity: q.isUrgent ? 'level3' : 'review',
+    severityLabel: q.isUrgent ? 'Urgent' : 'For review',
+    timeAgo: new Date(q.createdAt).toLocaleString('en-GB'),
+    title: q.title,
+    bodyBengali: q.body,
+    flagTitle: q.isUrgent ? 'Marked urgent by the author' : 'Community question',
+    flagSubtitle: q.author?.fullName || 'Member',
+    location: q.district,
+    category: q.category,
+    status: q.moderationStatus || 'pending',
+  });
+  const sessionRow = (a) => ({
+    id: a.id,
+    roomCode: `#${a.code}`,
+    jitsiUrl: a.jitsiLink,
+    farmerName: a.farmerName || 'Farmer',
+    location: '-',
+    doctorName: a.doctorName || '-',
+    condition: a.symptoms,
+    status: a.status === 'completed' ? 'completed' : a.status === 'confirmed' ? 'live' : 'scheduled',
+    scheduledLabel: a.slot,
+    elapsedSeconds: 0,
+    bitrateLabel: a.channel,
+    vetImage: '',
+  });
+
+  useEffect(() => {
+    const fail = (err) => showToast(`Could not load data: ${err.message}`);
+    api('/admin/questions').then((r) => setPosts(r.questions.map(postRow))).catch(fail);
+    api('/appointments')
+      .then((r) => setSessions(r.appointments.filter((a) => a.status !== 'cancelled').map(sessionRow)))
+      .catch(fail);
+  }, []);
+
   // Sends a change to the server; returns null (and explains) if it fails
   const save = (path, method, body) =>
     api(path, { method, body }).catch((err) => {
@@ -101,8 +139,8 @@ export default function AdminDashboardPage() {
         window.alert(err.message);
         return false;
       });
-  const [sessions, setSessions] = useState(INITIAL_SESSIONS);
-  const [posts, setPosts] = useState(INITIAL_POSTS);
+  const [sessions, setSessions] = useState([]);
+  const [posts, setPosts] = useState([]);
   const [pathology, setPathology] = useState(INITIAL_PATHOLOGY);
   const [farmers, setFarmers] = useState(INITIAL_FARMERS);
   const [advisories, setAdvisories] = useState(INITIAL_ADVISORIES);
@@ -403,7 +441,8 @@ export default function AdminDashboardPage() {
     showToast(`Added ${created.name} (${created.bvcId}) to pending queue.`);
   };
 
-  const handleTerminateSession = (sess) => {
+  const handleTerminateSession = async (sess) => {
+    if (!(await save(`/appointments/${sess.id}/status`, 'PATCH', { status: 'completed' }))) return;
     setSessions((prev) =>
       prev.map((s) =>
         s.id === sess.id
@@ -415,7 +454,8 @@ export default function AdminDashboardPage() {
     showToast(`Terminated ${sess.roomCode} (${sess.farmerName}). Consultation archived.`);
   };
 
-  const handleForceStartSession = (sess) => {
+  const handleForceStartSession = async (sess) => {
+    if (!(await save(`/appointments/${sess.id}/status`, 'PATCH', { status: 'confirmed' }))) return;
     setSessions((prev) =>
       prev.map((s) =>
         s.id === sess.id
@@ -454,13 +494,16 @@ export default function AdminDashboardPage() {
     showToast(`Dispatched ${unitName} for ${sess.farmerName}.`);
   };
 
-  const handleModeratePost = (post, action) => {
+  const handleModeratePost = async (post, action) => {
     const mappedStatus =
       action === 'notified' || action === 'escalated'
         ? 'escalated'
         : action === 'routed_dae' || action === 'hidden'
           ? 'hidden'
           : action;
+
+    const hidden = mappedStatus === 'hidden';
+    if (!(await save(`/questions/${post.id}/moderation`, 'PATCH', { hidden, status: mappedStatus }))) return;
 
     setPosts((prev) => prev.map((p) => (p.id === post.id ? { ...p, status: mappedStatus } : p)));
 

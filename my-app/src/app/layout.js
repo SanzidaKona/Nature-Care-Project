@@ -20,6 +20,8 @@ export default function RootLayout({ children }) {
   const pathname = usePathname() || '';
   const isAdminRoute = pathname.startsWith('/admin-dashboard');
 
+  const isHome = pathname === '/';
+
   return (
     <html
       lang="en"
@@ -35,8 +37,8 @@ export default function RootLayout({ children }) {
         suppressHydrationWarning
         className="min-h-full flex flex-col bg-surface text-on-surface overflow-x-clip"
       >
-        {!isAdminRoute && <Header />}
-        <main className={isAdminRoute ? 'w-full flex-1 bg-surface' : 'w-full pt-20 flex-1 bg-surface'}>
+        {!isAdminRoute && !isHome && <Header />}
+        <main className={isAdminRoute || isHome ? 'w-full flex-1 bg-surface' : 'w-full pt-20 flex-1 bg-surface'}>
           {children}
         </main>
         {!isAdminRoute && <Footer />}

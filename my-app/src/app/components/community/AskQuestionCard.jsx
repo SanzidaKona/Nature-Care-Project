@@ -412,7 +412,7 @@ export const AskQuestionCard = ({
           <div className="flex items-center justify-between gap-3 pt-2">
             {!isSignedIn ? (
               <span className="text-xs text-on-surface-variant">
-                Posting requires a quick Google sign-in so vets can follow up.
+                Posting requires a quick account sign-in so vets can follow up.
               </span>
             ) : (
               <span className="text-xs text-primary font-medium">

@@ -10,6 +10,7 @@ import {
   INITIAL_COMMUNITY_THREADS,
   VET_DOCTORS,
 } from './data/naturecareData';
+import { api, restoreSession } from './lib/api';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { HomeHub } from './components/HomeHub';
@@ -80,6 +81,7 @@ export default function App() {
   const activeThread = threads.find((t) => t.id === activeThreadId) || null;
 
   const handleNavigate = (route, intent) => {
+    if (route === 'community-qa') return window.location.assign('/community');
     setSearchIntent(intent || null);
     setActiveRoute(route);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -91,35 +93,31 @@ export default function App() {
     );
   };
 
-  const handleCreateQuestion = (payload) => {
-    const newThread = {
-      id: `thread-${Date.now()}`,
-      category: payload.category,
-      categoryType: payload.categoryType,
-      author: payload.author,
-      location: payload.location,
-      timeAgo: 'Just now',
-      title: payload.title,
-      body: payload.body,
-      expertAnswer: {
-        name:
-          payload.categoryType === 'plant'
-            ? 'Kazi Farhan (Horticulturist, DAE)'
-            : 'Dr. Anjali Das (Upazila Livestock Officer)',
-        designation:
-          payload.categoryType === 'plant'
-            ? 'Department of Agricultural Extension'
-            : 'DLS Bangladesh',
-        badge: 'Triage Queue Assigned',
-        answer:
-          'আপনার প্রশ্নটি আমাদের যাচাইকৃত বিশেষজ্ঞ প্যানেলে পাঠানো হয়েছে। জরুরি প্রয়োজনে ১৬১২৩ নম্বরে কল করুন অথবা নিকটস্থ ভেট ডাক্তারের সাথে ভিডিও পরামর্শ বুক করুন।',
-      },
-      upvotes: 1,
-      comments: [],
-    };
-    setThreads((prev) => [newThread, ...prev]);
-    setActiveRoute('community-qa');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Questions asked on the home page go to the community database
+  const handleCreateQuestion = async (payload) => {
+    const text = `${payload.category}`.toLowerCase();
+    const animal = ['poultry', 'goat', 'pet'].find((k) => text.includes(k)) || 'cattle';
+    try {
+      await restoreSession();
+    } catch {
+      window.alert('Please sign in to post a question.');
+      return window.location.assign('/register-account');
+    }
+    try {
+      await api('/questions', {
+        method: 'POST',
+        body: {
+          title: payload.title,
+          body: payload.body,
+          category: payload.categoryType === 'plant' ? 'plant' : animal,
+          district: (payload.location || 'dhaka').split(/[ ,]/)[0].toLowerCase(),
+          isUrgent: false,
+        },
+      });
+      window.location.assign('/community');
+    } catch (err) {
+      window.alert(`Could not post: ${err.message}`);
+    }
   };
 
   const handleAddComment = (threadId, author, body) => {
@@ -200,16 +198,6 @@ export default function App() {
           />
         )}
 
-        {activeRoute === 'community-qa' && (
-          <CommunityQAView
-            language={language}
-            threads={threads}
-            upvotedIds={upvotedIds}
-            onToggleUpvote={handleToggleUpvote}
-            onOpenAskModal={() => setAskModalOpen(true)}
-            onOpenThread={(t) => setActiveThreadId(t.id)}
-          />
-        )}
       </main>
 
       
