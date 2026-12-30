@@ -1,8 +1,11 @@
+import { useContent } from '../lib/useContent';
 import React, { useState } from 'react';
-import { SAMPLE_LEAF_REPORTS, SYMPTOM_TRIAGE_DB } from '../data/naturecareData';
+import { SAMPLE_LEAF_REPORTS as SAMPLE_LEAF_REPORTS_DATA, SYMPTOM_TRIAGE_DB as SYMPTOM_TRIAGE_DB_DATA } from '../data/naturecareData';
 import { SafeImage } from './SafeImage';
 
 export const SymptomCheckerView = ({ language, onNavigate }) => {
+  const SAMPLE_LEAF_REPORTS = useContent('sample-reports', SAMPLE_LEAF_REPORTS_DATA);
+  const SYMPTOM_TRIAGE_DB = useContent('home-symptom-triage', SYMPTOM_TRIAGE_DB_DATA);
   const [domainFilter, setDomainFilter] = useState('all');
   const [searchSymptom, setSearchSymptom] = useState('');
   const [activeScan, setActiveScan] = useState(SAMPLE_LEAF_REPORTS[0]);

@@ -1,14 +1,17 @@
 "use client";
+import { useContent } from '../../lib/useContent';
 import { useMemo, useState } from 'react';
-import { TRIAGE_OUTCOMES, TRIAGE_SUBJECTS } from '../../data/nature/natureCareData';
+import { TRIAGE_OUTCOMES as TRIAGE_OUTCOMES_DATA, TRIAGE_SUBJECTS as TRIAGE_SUBJECTS_DATA } from '../../data/nature/natureCareData';
 
 export function SymptomCheckerView({ lang, onNavigate }) {
+  const TRIAGE_OUTCOMES = useContent('triage-outcomes', TRIAGE_OUTCOMES_DATA);
+  const TRIAGE_SUBJECTS = useContent('triage-subjects', TRIAGE_SUBJECTS_DATA);
   const [selectedSubjectId, setSelectedSubjectId] = useState('cattle');
   const [selectedSymptoms, setSelectedSymptoms] = useState(['cattle-fever']);
 
   const activeSubject = useMemo(
     () => TRIAGE_SUBJECTS.find((s) => s.id === selectedSubjectId) || TRIAGE_SUBJECTS[0],
-    [selectedSubjectId]
+    [TRIAGE_SUBJECTS, selectedSubjectId]
   );
 
   const handleSubjectChange = (id) => {
@@ -38,7 +41,7 @@ export function SymptomCheckerView({ lang, onNavigate }) {
       .sort((a, b) => b.overlap - a.overlap);
 
     return scored.map((item) => item.outcome);
-  }, [selectedSymptoms]);
+  }, [TRIAGE_OUTCOMES, selectedSymptoms]);
 
   return (
     <div className="flex flex-col w-full">

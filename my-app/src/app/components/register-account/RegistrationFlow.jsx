@@ -132,7 +132,11 @@ export function RegistrationFlow({ language, onNavigate, onRegisterComplete }) {
     }
 
     try {
-      await requestOtp();
+      const { otpRequired } = await requestOtp();
+      if (otpRequired === false) {
+        await handleVerifyOtp(null, setFormError);
+        return;
+      }
     } catch (err) {
       setFormError(err.message);
       return;
@@ -153,8 +157,9 @@ export function RegistrationFlow({ language, onNavigate, onRegisterComplete }) {
     }
   };
 
-  const handleVerifyOtp = async (e) => {
-    e.preventDefault();
+  // Without OTP this is called directly from the form, so errors are shown there
+  const handleVerifyOtp = async (e, showError = setOtpError) => {
+    e?.preventDefault();
     setOtpError(null);
     const newUser = {
       id: `usr-${Date.now()}`,
@@ -175,9 +180,9 @@ export function RegistrationFlow({ language, onNavigate, onRegisterComplete }) {
 
     try {
       const { id, ...body } = newUser;
-      await api('/auth/register', { method: 'POST', body: { ...body, otp: otpInput.trim() } });
+      await api('/auth/register', { method: 'POST', body: { ...body, ...(otpInput.trim() && { otp: otpInput.trim() }) } });
     } catch (err) {
-      setOtpError(err.message);
+      showError(err.message);
       return;
     }
     // Upload needs a login: sign in briefly, send the certificate, sign out

@@ -1,7 +1,9 @@
+import { useContent } from '../lib/useContent';
 import React, { useMemo, useState } from 'react';
-import { DISTRICT_OPTIONS, PLANT_GUIDES } from '../data/naturecareData';
+import { DISTRICT_OPTIONS, PLANT_GUIDES as PLANT_GUIDES_DATA } from '../data/naturecareData';
 
 export const PlantGuidesView = ({ language, initialIntent, onOpenAskModal }) => {
+  const PLANT_GUIDES = useContent('home-plant-guides', PLANT_GUIDES_DATA);
   const [query, setQuery] = useState(initialIntent?.query || '');
   const [symptom, setSymptom] = useState(initialIntent?.symptom || '');
   const [district, setDistrict] = useState(initialIntent?.district || '');
@@ -20,7 +22,7 @@ export const PlantGuidesView = ({ language, initialIntent, onOpenAskModal }) => 
       const matchesCat = category === 'All' || g.category === category;
       return matchesQuery && matchesSymptom && matchesDistrict && matchesCat;
     });
-  }, [query, symptom, district, category]);
+  }, [PLANT_GUIDES, query, symptom, district, category]);
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-8">

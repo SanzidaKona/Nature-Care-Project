@@ -1,8 +1,12 @@
 "use client";
+import { useContent } from '../../lib/useContent';
 import { useMemo, useState } from "react";
-import { ANIMAL_GUIDES, PLANT_GUIDES, SYMPTOM_RULES } from "../../data/plant/natureCareData.js";
+import { ANIMAL_GUIDES as ANIMAL_GUIDES_DATA, PLANT_GUIDES as PLANT_GUIDES_DATA, SYMPTOM_RULES as SYMPTOM_RULES_DATA } from "../../data/plant/natureCareData.js";
 
 export const SymptomCheckerScreen = ({ onNavigate, onOpenGuide }) => {
+  const ANIMAL_GUIDES = useContent('animal-guides', ANIMAL_GUIDES_DATA);
+  const PLANT_GUIDES = useContent('plant-guides', PLANT_GUIDES_DATA);
+  const SYMPTOM_RULES = useContent('symptom-rules', SYMPTOM_RULES_DATA);
   const [domain, setDomain] = useState("plant");
   const [selectedSymptoms, setSelectedSymptoms] = useState([]);
   const [photoPreview, setPhotoPreview] = useState(null);
@@ -10,7 +14,7 @@ export const SymptomCheckerScreen = ({ onNavigate, onOpenGuide }) => {
 
   const availableRules = useMemo(
     () => SYMPTOM_RULES.filter((r) => r.domain === domain),
-    [domain]
+    [SYMPTOM_RULES, domain]
   );
 
   const allSymptoms = useMemo(() => {

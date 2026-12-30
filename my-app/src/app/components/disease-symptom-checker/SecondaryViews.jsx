@@ -1,7 +1,11 @@
 "use client";
-import { CARE_GUIDES, DISEASES_CATALOG, DISTRICT_ALERTS } from '../../data/disease/agroVetData.js';
+import { useContent } from '../../lib/useContent';
+import { CARE_GUIDES as CARE_GUIDES_DATA, DISEASES_CATALOG as DISEASES_CATALOG_DATA, DISTRICT_ALERTS as DISTRICT_ALERTS_DATA } from '../../data/disease/agroVetData.js';
 
 export const SecondaryViews = ({ page, onNavigate, onStartTriage, onOpenDossier }) => {
+  const CARE_GUIDES = useContent('care-guides', CARE_GUIDES_DATA);
+  const DISEASES_CATALOG = useContent('diseases', DISEASES_CATALOG_DATA);
+  const DISTRICT_ALERTS = useContent('district-alerts', DISTRICT_ALERTS_DATA);
   if (page === 'home') {
     return (
       <section className="w-full px-4 md:px-8 py-10">

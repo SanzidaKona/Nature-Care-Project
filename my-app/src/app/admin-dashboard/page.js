@@ -13,7 +13,7 @@ import {
   INITIAL_SETTINGS,
 } from '../data/admin/initialData';
 import { RegisteredUsersView } from '../components/admin-dashboard/RegisteredUsersView';
-import { logout } from '../lib/api';
+import { api, logout } from '../lib/api';
 import { Sidebar } from '../components/admin-dashboard/Sidebar';
 import { TopBar } from '../components/admin-dashboard/TopBar';
 import { OverviewView } from '../components/admin-dashboard/OverviewView';
@@ -35,7 +35,72 @@ export default function AdminDashboardPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [hydrated, setHydrated] = useState(false);
 
-  const [doctors, setDoctors] = useState(INITIAL_DOCTORS);
+  const [doctors, setDoctors] = useState([]);
+
+  // Doctor applications come from the database
+  useEffect(() => {
+    api('/doctors/admin/all')
+      .then(({ doctors: list }) =>
+        setDoctors(
+          list.map((d) => ({
+            id: d.id,
+            initials: d.name.replace(/^Dr\.?\s*/i, '').split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase(),
+            avatarTone: 'primary',
+            name: d.name,
+            bvcId: d.bvcNumber || d.dlsRegNo || '-',
+            university: d.degree || '-',
+            specialty: d.specializations?.join(', ') || 'Veterinary',
+            specialtyIcon: 'stethoscope',
+            specialtyTone: 'tertiary',
+            documentName: d.certificateName || 'No certificate uploaded',
+            submittedAt: new Date(d.createdAt).toLocaleDateString('en-GB'),
+            metaDetail: '',
+            token: d.id.slice(-8).toUpperCase(),
+            district: d.districtLabel || d.division || '-',
+            phone: d.phone || '-',
+            experienceYears: d.experienceYears,
+            status: d.status,
+            auditTrail: [],
+          })),
+        ),
+      )
+      .catch((err) => window.alert(`Could not load doctors: ${err.message}`));
+  }, []);
+
+  // Registry, lab records, advisories and settings come from the database
+  const farmerRow = (f) => ({
+    farmerCode: 'USER', farmType: '-', herdOrAcreage: '-', subsidyReceivedBdt: 0, consultationsCount: 0, lastActive: '-',
+    ...f,
+    id: f.id || f._id,
+  });
+  const recordRow = (r) => ({ aiConfidence: 0, reportedBy: '-', ...r, id: r._id, timestamp: new Date(r.createdAt).toLocaleDateString('en-GB') });
+  const advisoryRow = (a) => ({ ...a, id: a._id, sentAt: new Date(a.createdAt).toLocaleString('en-GB'), sentBy: 'Admin' });
+
+  useEffect(() => {
+    const fail = (err) => showToast(`Could not load data: ${err.message}`);
+    api('/admin/farmers').then((r) => setFarmers(r.farmers.map(farmerRow))).catch(fail);
+    api('/admin/pathology').then((r) => setPathology(r.records.map(recordRow))).catch(fail);
+    api('/admin/broadcasts').then((r) => setAdvisories(r.broadcasts.map(advisoryRow))).catch(fail);
+    api('/admin/settings')
+      .then((r) => setSettings((prev) => Object.fromEntries(Object.keys(prev).map((k) => [k, r.settings[k] ?? prev[k]]))))
+      .catch(fail);
+  }, []);
+
+  // Sends a change to the server; returns null (and explains) if it fails
+  const save = (path, method, body) =>
+    api(path, { method, body }).catch((err) => {
+      window.alert(err.message);
+      return null;
+    });
+
+  // Saves approve/reject; the screen changes only if the server accepts it
+  const saveDoctorStatus = (doc, status) =>
+    api(`/doctors/admin/${doc.id}/status`, { method: 'PATCH', body: { status } })
+      .then(() => true)
+      .catch((err) => {
+        window.alert(err.message);
+        return false;
+      });
   const [sessions, setSessions] = useState(INITIAL_SESSIONS);
   const [posts, setPosts] = useState(INITIAL_POSTS);
   const [pathology, setPathology] = useState(INITIAL_PATHOLOGY);
@@ -225,7 +290,8 @@ export default function AdminDashboardPage() {
     showToast('Exported NatureCare national operations CSV audit.');
   };
 
-  const handleApproveDoctor = (doc) => {
+  const handleApproveDoctor = async (doc) => {
+    if (!(await saveDoctorStatus(doc, 'approved'))) return;
     setDoctors((prev) =>
       prev.map((d) =>
         d.id === doc.id
@@ -274,7 +340,8 @@ export default function AdminDashboardPage() {
     showToast(`Moved ${doc.name} to Reviewing queue.`);
   };
 
-  const handleConfirmRejectDoctor = (doc, reason) => {
+  const handleConfirmRejectDoctor = async (doc, reason) => {
+    if (!(await saveDoctorStatus(doc, 'rejected'))) return;
     setDoctors((prev) =>
       prev.map((d) =>
         d.id === doc.id
@@ -408,7 +475,10 @@ export default function AdminDashboardPage() {
     showToast(messages[action] || `Updated ${post.postCode}.`);
   };
 
-  const handleSendBroadcast = (advisory) => {
+  const handleSendBroadcast = async (advisory) => {
+    const { title, message, severity, districts, channels } = advisory;
+    const saved = await save('/admin/broadcasts', 'POST', { title, message, severity, districts, channels });
+    if (!saved) return;
     const created = {
       ...advisory,
       id: `adv-${Date.now()}`,
@@ -624,7 +694,8 @@ export default function AdminDashboardPage() {
           {activeRoute === 'disease-pathology-records' && (
             <PathologyRecordsView
               records={pathology}
-              onUpdateStatus={(id, status) => {
+              onUpdateStatus={async (id, status) => {
+                if (!(await save(`/admin/pathology/${id}`, 'PATCH', { labStatus: status }))) return;
                 setPathology((prev) =>
                   prev.map((r) => (r.id === id ? { ...r, labStatus: status } : r)),
                 );
@@ -638,27 +709,30 @@ export default function AdminDashboardPage() {
           {activeRoute === 'farmer-user-management' && (
             <FarmerRegistryView
               farmers={farmers}
-              onToggleDlsVerification={(id) => {
+              onToggleDlsVerification={async (id) => {
+                const farmer = farmers.find((f) => f.id === id);
+                if (farmer.selfRegistered) return window.alert('This is a self-registered account; its verification cannot be changed here.');
+                if (!(await save(`/admin/farmers/${id}`, 'PATCH', { verifiedDls: !farmer.verifiedDls }))) return;
                 setFarmers((prev) =>
                   prev.map((f) => (f.id === id ? { ...f, verifiedDls: !f.verifiedDls } : f)),
                 );
                 showToast('Updated farmer DLS KYC verification status.');
               }}
-              onAddFarmer={(payload) => {
-                const code = `BD-${payload.district.slice(0, 3).toUpperCase()}-${Math.floor(
-                  100 + Math.random() * 899,
-                )}`;
+              onAddFarmer={async (payload) => {
+                const body = Object.fromEntries(Object.entries(payload).filter(([, v]) => v !== '' && v !== undefined));
+                if (body.subsidyReceivedBdt !== undefined) body.subsidyReceivedBdt = Number(body.subsidyReceivedBdt);
+                const saved = await save('/admin/farmers', 'POST', body);
+                if (!saved) return;
                 setFarmers((prev) => [
                   {
                     ...payload,
-                    id: `frm-${Date.now()}`,
-                    farmerCode: code,
+                    ...farmerRow(saved.farmer),
                     consultationsCount: 0,
                     lastActive: 'Registered just now',
                   },
                   ...prev,
                 ]);
-                showToast(`Registered ${payload.name} (${code}) in National Grower Registry.`);
+                showToast(`Registered ${payload.name} (${saved.farmer.farmerCode}) in National Grower Registry.`);
               }}
             />
           )}
@@ -666,7 +740,8 @@ export default function AdminDashboardPage() {
           {activeRoute === 'system-settings' && (
             <SystemSettingsView
               settings={settings}
-              onUpdateSettings={(next) => {
+              onUpdateSettings={async (next) => {
+                if (!(await save('/admin/settings', 'PATCH', next))) return;
                 setSettings(next);
                 showToast('Updated NatureCare national gateway configuration.');
               }}

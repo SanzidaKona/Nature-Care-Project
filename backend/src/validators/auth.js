@@ -12,7 +12,7 @@ export const registerSchema = z
     fullName: z.string().trim().min(2).max(80),
     mobileNumber,
     password,
-    otp,
+    otp: otp.optional(), // required only when OTP_REQUIRED is on
     role: z.enum(['farmer', 'veterinarian', 'extension_officer']), // admin is never public
     district: z.string().trim().min(2).max(60),
     upazila: z.string().trim().min(2).max(60),

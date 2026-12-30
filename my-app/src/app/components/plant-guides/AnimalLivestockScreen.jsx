@@ -1,6 +1,7 @@
 "use client";
+import { useContent } from '../../lib/useContent';
 import { useMemo, useState } from 'react';
-import { ANIMAL_GUIDES, LIVESTOCK_SCHEDULES } from '../../data/plant/natureCareData.js';
+import { ANIMAL_GUIDES as ANIMAL_GUIDES_DATA, LIVESTOCK_SCHEDULES as LIVESTOCK_SCHEDULES_DATA } from '../../data/plant/natureCareData.js';
 const ANIMAL_CATEGORIES = [
   { id: 'all', icon: 'apps', label: 'All Animals' },
   { id: 'cattle', icon: 'pets', label: 'Dairy & Cattle' },
@@ -10,6 +11,8 @@ const ANIMAL_CATEGORIES = [
 ];
 
 export const AnimalLivestockScreen = ({ onNavigate, onOpenGuide }) => {
+  const ANIMAL_GUIDES = useContent('animal-guides', ANIMAL_GUIDES_DATA);
+  const LIVESTOCK_SCHEDULES = useContent('livestock-schedules', LIVESTOCK_SCHEDULES_DATA);
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [scheduleSpecies, setScheduleSpecies] = useState('cattle');
@@ -21,7 +24,7 @@ export const AnimalLivestockScreen = ({ onNavigate, onOpenGuide }) => {
       const hay = `${g.title} ${g.summary} ${g.categoryLabel} ${g.kickerText}`.toLowerCase();
       return matchesCat && (!q || hay.includes(q));
     });
-  }, [activeCategory, searchQuery]);
+  }, [ANIMAL_GUIDES, activeCategory, searchQuery]);
 
   const scheduleRows = LIVESTOCK_SCHEDULES[scheduleSpecies];
 

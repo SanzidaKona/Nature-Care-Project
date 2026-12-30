@@ -1,13 +1,12 @@
 "use client";
+import { useContent } from '../../lib/useContent';
 import { useMemo, useState } from 'react';
-import {
-  LIVESTOCK_GUIDES,
-  UI_COPY,
-  VAX_SCHEDULES,
-} from '../../data/nature/natureCareData';
+import { LIVESTOCK_GUIDES as LIVESTOCK_GUIDES_DATA, UI_COPY, VAX_SCHEDULES as VAX_SCHEDULES_DATA } from '../../data/nature/natureCareData';
 import { GuideModal } from './GuideModal';
 
 export function AnimalLivestockView({ lang, onNavigate }) {
+  const LIVESTOCK_GUIDES = useContent('livestock-guides', LIVESTOCK_GUIDES_DATA);
+  const VAX_SCHEDULES = useContent('vaccine-schedules', VAX_SCHEDULES_DATA);
   const [activeSpecies, setActiveSpecies] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeVaxTab, setActiveVaxTab] = useState('cattle');
@@ -48,7 +47,7 @@ export function AnimalLivestockView({ lang, onNavigate }) {
       const matchesQuery = !q || searchable.includes(q);
       return matchesSpecies && matchesQuery;
     });
-  }, [activeSpecies, searchQuery]);
+  }, [LIVESTOCK_GUIDES, activeSpecies, searchQuery]);
 
   const vaxRows = VAX_SCHEDULES[activeVaxTab];
 

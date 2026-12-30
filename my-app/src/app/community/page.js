@@ -2,22 +2,6 @@
 "use client";
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { onAuthStateChanged } from 'firebase/auth';
-import {
-  collection,
-  deleteDoc,
-  doc,
-  getDoc,
-  getDocs,
-  limit,
-  onSnapshot,
-  orderBy,
-  query,
-  serverTimestamp,
-  setDoc,
-  where,
-  writeBatch,
-} from 'firebase/firestore';
 import { AskQuestionCard } from '../components/community/AskQuestionCard';
 import { ErrorBoundary } from '../components/community/ErrorBoundary';
 import { InfoDialogModal, PhotoLightboxModal, TelehealthModal } from '../components/community/Modals';
@@ -28,14 +12,7 @@ import {
   FEATURED_THREADS,
   UI_COPY,
 } from '../data/seed/seedData';
-import {
-  auth,
-  db,
-  handleFirestoreError,
-  OperationType,
-  signInWithGoogle,
-  signOutUser,
-} from './firebase';
+import { api, restoreSession } from '../lib/api';
 import { VALIDATION_LIMITS } from '../types/forum';
 
 const INITIAL_DRAFT = {
@@ -130,186 +107,73 @@ function NatureCareCommunityPage() {
     toastTimerRef.current = window.setTimeout(() => setToast(null), 3500);
   }, []);
 
-  // Auth subscription & profile initialization
-  useEffect(() => {
-    const unsub = onAuthStateChanged(auth, async (nextUser) => {
-      setUser(nextUser);
-      setAuthReady(true);
-
-      if (nextUser && nextUser.emailVerified) {
-        const userRef = doc(db, 'users', nextUser.uid);
-        try {
-          const snap = await getDoc(userRef);
-          if (!snap.exists()) {
-            const safeName = (nextUser.displayName || 'Community Member')
-              .trim()
-              .slice(0, VALIDATION_LIMITS.AUTHOR_NAME_MAX);
-            await setDoc(userRef, {
-              uid: nextUser.uid,
-              displayName: safeName.length >= 2 ? safeName : 'Community Member',
-              roleLabel: 'Farmer & Member',
-              district: 'Dhaka',
-              ...(nextUser.photoURL ? { avatarUrl: nextUser.photoURL.slice(0, 500) } : {}),
-              points: 0,
-              createdAt: serverTimestamp(),
-              updatedAt: serverTimestamp(),
-            });
-          }
-        } catch (err) {
-          handleFirestoreError(err, OperationType.GET, `users/${nextUser.uid}`);
-        }
-      }
-    });
-    return unsub;
-  }, []);
-
-  // Live public questions listener
-  useEffect(() => {
-    const path = 'questions';
-    const q = query(
-      collection(db, path),
-      where('visibility', '==', 'public'),
-      limit(40),
-    );
-
-    const unsub = onSnapshot(
-      q,
-      async (snapshot) => {
-        const items = [];
-        for (const docSnap of snapshot.docs) {
-          const d = docSnap.data();
-          const { label, ms } = formatRelativeTime(d.createdAt);
-
-          let loadedReplies = [];
-          try {
-            const repliesSnap = await getDocs(
-              query(
-                collection(db, 'questions', docSnap.id, 'replies'),
-                orderBy('createdAt', 'asc'),
-                limit(30),
-              ),
-            );
-            loadedReplies = repliesSnap.docs.map((rDoc) => {
-              const r = rDoc.data();
-              const rTime = formatRelativeTime(r.createdAt);
-              return {
-                id: rDoc.id,
-                questionId: docSnap.id,
-                authorId: String(r.authorId || ''),
-                authorName: String(r.authorName || 'Member'),
-                authorRole: String(r.authorRole || 'Community Member'),
-                authorAvatar: r.authorAvatar ? String(r.authorAvatar) : undefined,
-                body: String(r.body || ''),
-                isVerifiedExpert: Boolean(r.isVerifiedExpert),
-                expertBadge: String(r.expertBadge || ''),
-                helpfulCount: Number(r.helpfulCount || 0),
-                createdAtLabel: rTime.label,
-                createdAtMs: rTime.ms,
-              };
-            });
-          } catch {
-            loadedReplies = [];
-          }
-
-          const rawPhotos = Array.isArray(d.photoUrls) ? d.photoUrls : [];
-          items.push({
-            id: docSnap.id,
-            source: 'firestore',
-            authorId: String(d.authorId || ''),
-            authorName: String(d.authorName || 'Community Farmer'),
-            authorRole: String(d.authorRole || 'Community Member'),
-            authorDistrict: String(d.authorDistrict || 'Bangladesh'),
-            authorAvatar: d.authorAvatar ? String(d.authorAvatar) : undefined,
-            title: String(d.title || ''),
-            body: String(d.body || ''),
-            category: d.category || 'other',
-            district: d.district || 'dhaka',
-            tags: Array.isArray(d.tags) ? d.tags : [],
-            photos: rawPhotos.map((url, idx) => ({
-              url,
-              label: `Symptom Photo ${idx + 1}`,
-              alt: `Field symptom photograph ${idx + 1} for ${String(d.title || 'thread')}`,
-            })),
-            isUrgent: Boolean(d.isUrgent),
-            urgencyBadge: d.isUrgent ? 'Urgent Review' : undefined,
-            visibility: d.visibility || 'public',
-            status: d.status || 'open',
-            hasVerifiedAnswer: Boolean(d.hasVerifiedAnswer),
-            upvoteCount: Number(d.upvoteCount || 0),
-            replyCount: Number(d.replyCount || 0),
-            createdAtLabel: label,
-            createdAtMs: ms,
-            replies: loadedReplies,
-          });
-        }
-        setFirestoreThreads(items);
-        setLoadingThreads(false);
-      },
-      (error) => {
-        setLoadingThreads(false);
-        handleFirestoreError(error, OperationType.LIST, path);
-      },
-    );
-
-    return unsub;
-  }, []);
-
-  // Load signed-in user bookmarks
-  useEffect(() => {
-    const uid = user?.uid;
-    if (!authReady || !uid) {
-      setFirestoreBookmarks(new Set());
-      setFirestoreUpvotes(new Set());
-      return;
-    }
-
-    const bookmarksPath = `users/${uid}/bookmarks`;
-    const unsubBookmarks = onSnapshot(
-      query(collection(db, bookmarksPath), where('userId', '==', uid), limit(50)),
-      (snap) => {
-        setFirestoreBookmarks(new Set(snap.docs.map((d) => d.id)));
-      },
-      (err) => handleFirestoreError(err, OperationType.LIST, bookmarksPath),
-    );
-
-    return () => {
-      unsubBookmarks();
+  const toThread = (q, replies) => {
+    const time = formatRelativeTime({ toMillis: () => Date.parse(q.createdAt) });
+    const roleLabel = (a) =>
+      a?.role === 'veterinarian' ? 'Veterinary Doctor' : a?.role === 'extension_officer' ? 'Extension Officer' : 'Community Member';
+    return {
+      ...q,
+      source: 'firestore', // means: stored in the database (not a featured sample)
+      authorId: q.author?._id || '',
+      authorName: q.author?.fullName || 'Community Farmer',
+      authorRole: roleLabel(q.author),
+      authorDistrict: DISTRICT_SHORT[q.district] || q.district,
+      photos: (q.photoUrls || []).map((url, i) => ({ url, label: `Symptom Photo ${i + 1}`, alt: `Symptom photograph ${i + 1} for ${q.title}` })),
+      urgencyBadge: q.isUrgent ? 'Urgent Review' : undefined,
+      visibility: 'public',
+      status: q.replyCount ? 'answered' : 'open',
+      createdAtLabel: time.label,
+      createdAtMs: time.ms,
+      replies: replies.map((r) => {
+        const t = formatRelativeTime({ toMillis: () => Date.parse(r.createdAt) });
+        return {
+          id: r.id,
+          questionId: q.id,
+          authorId: r.author?._id || '',
+          authorName: r.author?.fullName || 'Member',
+          authorRole: roleLabel(r.author),
+          body: r.body,
+          isVerifiedExpert: r.isVerified,
+          expertBadge: r.isVerified ? roleLabel(r.author) : '',
+          helpfulCount: r.upvoteCount,
+          createdAtLabel: t.label,
+          createdAtMs: t.ms,
+        };
+      }),
     };
-  }, [authReady, user?.uid]);
+  };
 
-  // Check upvote status for live Firestore threads when signed in
-  useEffect(() => {
-    const uid = user?.uid;
-    if (!authReady || !uid || firestoreThreads.length === 0) return;
-
-    let cancelled = false;
-    (async () => {
-      const upvotedIds = new Set();
-      await Promise.all(
-        firestoreThreads.map(async (t) => {
-          try {
-            const snap = await getDoc(doc(db, 'questions', t.id, 'upvotes', uid));
-            if (snap.exists()) upvotedIds.add(t.id);
-          } catch {
-            // Ignore per-doc read if offline
-          }
-        }),
+  const loadThreads = useCallback(async () => {
+    try {
+      const first = await api('/questions?page=1');
+      const rest = await Promise.all(
+        Array.from({ length: Math.min(first.totalPages, 4) - 1 }, (_, i) => api(`/questions?page=${i + 2}`)),
       );
-      if (!cancelled) setFirestoreUpvotes(upvotedIds);
-    })();
+      const questions = [first, ...rest].flatMap((r) => r.questions);
+      const details = await Promise.all(questions.map((q) => api(`/questions/${q.id}`)));
+      setFirestoreThreads(details.map((d) => toThread(d.question, d.replies)));
+      setFirestoreUpvotes(new Set(questions.filter((q) => q.upvoted).map((q) => q.id)));
+      setFirestoreBookmarks(new Set(questions.filter((q) => q.bookmarked).map((q) => q.id)));
+    } catch (error) {
+      showToast('Could not load questions', error.message);
+    } finally {
+      setLoadingThreads(false);
+    }
+  }, [showToast]);
 
-    return () => {
-      cancelled = true;
-    };
-  }, [authReady, user?.uid, firestoreThreads]);
+  // Restore the login first, so upvotes and bookmarks are known
+  useEffect(() => {
+    restoreSession()
+      .then(({ user: u }) => setUser({ uid: u.id, displayName: u.fullName, emailVerified: true }))
+      .catch(() => setUser(null))
+      .finally(() => {
+        setAuthReady(true);
+        loadThreads();
+      });
+  }, [loadThreads]);
 
   const handleSignIn = async () => {
-    try {
-      const signedInUser = await signInWithGoogle();
-      showToast('Welcome to NatureCare', `Signed in as ${signedInUser.displayName || 'Member'}`);
-    } catch {
-      showToast('Sign-in Cancelled', 'Please complete Google sign-in to publish or book.');
-    }
+    window.location.assign('/register-account');
   };
 
   const scrollToAskForm = useCallback((prefill) => {
@@ -414,72 +278,37 @@ function NatureCareCommunityPage() {
     return filteredThreads.slice(start, start + PAGE_SIZE);
   }, [filteredThreads, safePage]);
 
-  // Publish New Question to Firestore
+  // Publish New Question
   const handlePostQuestion = async (submittedDraft) => {
-    if (!user || !user.emailVerified) {
+    if (!user) {
       await handleSignIn();
       return false;
     }
     if (!submittedDraft.category || !submittedDraft.district) return false;
 
     setIsSubmittingQuestion(true);
-    const questionRef = doc(collection(db, 'questions'));
-    const path = `questions/${questionRef.id}`;
-
-    const safePhotoUrls = submittedDraft.photoPreviews
-      .map((p) => p.url)
-      .filter((u) => u.startsWith('https://') && u.length <= 600)
-      .slice(0, VALIDATION_LIMITS.MAX_PHOTOS);
-
-    const rawAuthorName = (user.displayName || 'Community Farmer').trim();
-    const authorName =
-      rawAuthorName.length >= 2
-        ? rawAuthorName.slice(0, VALIDATION_LIMITS.AUTHOR_NAME_MAX)
-        : 'Community Farmer';
-
-    const autoTags = [
-      submittedDraft.category.charAt(0).toUpperCase() + submittedDraft.category.slice(1),
-      DISTRICT_SHORT[submittedDraft.district],
-      submittedDraft.isUrgent ? 'UrgentTriage' : 'CommunityHelp',
-    ];
-
     try {
-      await setDoc(questionRef, {
-        authorId: user.uid,
-        authorName,
-        authorRole: 'Community Member',
-        authorDistrict: DISTRICT_SHORT[submittedDraft.district],
-        ...(user.photoURL && user.photoURL.length <= 500 ? { authorAvatar: user.photoURL } : {}),
-        title: submittedDraft.title.trim().slice(0, VALIDATION_LIMITS.TITLE_MAX),
-        body: submittedDraft.body.trim().slice(0, VALIDATION_LIMITS.BODY_MAX),
-        category: submittedDraft.category,
-        district: submittedDraft.district,
-        tags: autoTags,
-        photoUrls: safePhotoUrls,
-        isUrgent: submittedDraft.isUrgent,
-        visibility: 'public',
-        status: 'open',
-        hasVerifiedAnswer: false,
-        upvoteCount: 0,
-        replyCount: 0,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-
+      const form = new FormData();
+      const { title, body, category, district, isUrgent } = submittedDraft;
+      const tags = [category.charAt(0).toUpperCase() + category.slice(1), DISTRICT_SHORT[district], isUrgent ? 'UrgentTriage' : 'CommunityHelp'];
+      Object.entries({ title, body, category, district, isUrgent, tags: tags.filter(Boolean).join(',') }).forEach(([k, v]) => form.append(k, v));
+      for (const [i, photo] of submittedDraft.photoPreviews.slice(0, 3).entries()) {
+        const blob = await (await fetch(photo.url)).blob();
+        form.append('photos', blob, `photo-${i + 1}`);
+      }
+      await api('/questions', { method: 'POST', body: form });
+      await loadThreads();
       setDraft(INITIAL_DRAFT);
       setIsAskExpanded(false);
       setActiveFilter('all');
       setCurrentPage(1);
-      showToast(
-        'Question Published!',
-        `Notified veterinarians in ${DISTRICT_SHORT[submittedDraft.district]}.`,
-      );
-      setIsSubmittingQuestion(false);
+      showToast('Question Published!', 'Your question is now visible to the community.');
       return true;
     } catch (error) {
-      setIsSubmittingQuestion(false);
-      handleFirestoreError(error, OperationType.CREATE, path);
+      showToast('Could not publish', error.message);
       return false;
+    } finally {
+      setIsSubmittingQuestion(false);
     }
   };
 
@@ -506,47 +335,15 @@ function NatureCareCommunityPage() {
       return;
     }
 
-    if (!user || !user.emailVerified) {
+    if (!user) {
       await handleSignIn();
       return;
     }
-
-    const hasUpvoted = firestoreUpvotes.has(thread.id);
-    const questionRef = doc(db, 'questions', thread.id);
-    const upvoteRef = doc(db, 'questions', thread.id, 'upvotes', user.uid);
-    const batch = writeBatch(db);
-
-    if (hasUpvoted) {
-      batch.delete(upvoteRef);
-      batch.update(questionRef, {
-        upvoteCount: Math.max(0, thread.upvoteCount - 1),
-        updatedAt: serverTimestamp(),
-      });
-    } else {
-      batch.set(upvoteRef, {
-        questionId: thread.id,
-        userId: user.uid,
-        createdAt: serverTimestamp(),
-      });
-      batch.update(questionRef, {
-        upvoteCount: thread.upvoteCount + 1,
-        updatedAt: serverTimestamp(),
-      });
-    }
-
     try {
-      await batch.commit();
-      setFirestoreUpvotes((prev) => {
-        const next = new Set(prev);
-        if (hasUpvoted) next.delete(thread.id);
-        else next.add(thread.id);
-        return next;
-      });
-      if (!hasUpvoted) {
-        showToast('Feedback Logged', 'Thank you for ranking helpful advice.');
-      }
+      await api(`/questions/${thread.id}/vote`, { method: 'POST' });
+      await loadThreads();
     } catch (error) {
-      handleFirestoreError(error, OperationType.WRITE, `questions/${thread.id}/upvotes/${user.uid}`);
+      showToast('Could not vote', error.message);
     }
   };
 
@@ -554,23 +351,14 @@ function NatureCareCommunityPage() {
   const handleToggleBookmark = async (thread) => {
     const isSaved = combinedBookmarks.has(thread.id);
 
-    if (thread.source === 'firestore' && user && user.emailVerified) {
-      const bmRef = doc(db, 'users', user.uid, 'bookmarks', thread.id);
+    if (thread.source === 'firestore') {
+      if (!user) return handleSignIn();
       try {
-        if (isSaved) {
-          await deleteDoc(bmRef);
-          showToast('Bookmark Removed', 'Removed from your saved reference threads.');
-        } else {
-          await setDoc(bmRef, {
-            userId: user.uid,
-            questionId: thread.id,
-            title: thread.title.slice(0, VALIDATION_LIMITS.TITLE_MAX),
-            createdAt: serverTimestamp(),
-          });
-          showToast('Saved for Reference', 'Added to your Saved Reference Threads.');
-        }
+        const { bookmarked } = await api(`/questions/${thread.id}/bookmark`, { method: 'POST' });
+        await loadThreads();
+        showToast(bookmarked ? 'Saved for Reference' : 'Bookmark Removed', thread.title);
       } catch (error) {
-        handleFirestoreError(error, OperationType.WRITE, `users/${user.uid}/bookmarks/${thread.id}`);
+        showToast('Could not save', error.message);
       }
       return;
     }
@@ -619,45 +407,17 @@ function NatureCareCommunityPage() {
       return true;
     }
 
-    if (!user || !user.emailVerified) {
+    if (!user) {
       await handleSignIn();
       return false;
     }
-
-    const replyRef = doc(collection(db, 'questions', thread.id, 'replies'));
-    const questionRef = doc(db, 'questions', thread.id);
-    const batch = writeBatch(db);
-
-    const safeAuthorName = (user.displayName || 'Community Member')
-      .trim()
-      .slice(0, VALIDATION_LIMITS.AUTHOR_NAME_MAX);
-
-    batch.set(replyRef, {
-      questionId: thread.id,
-      authorId: user.uid,
-      authorName: safeAuthorName.length >= 2 ? safeAuthorName : 'Community Member',
-      authorRole: 'Community Member',
-      ...(user.photoURL && user.photoURL.length <= 500 ? { authorAvatar: user.photoURL } : {}),
-      body: body.slice(0, VALIDATION_LIMITS.REPLY_MAX),
-      isVerifiedExpert: false,
-      expertBadge: '',
-      helpfulCount: 0,
-      createdAt: serverTimestamp(),
-    });
-
-    batch.update(questionRef, {
-      replyCount: thread.replyCount + 1,
-      status: thread.status === 'open' ? 'answered' : thread.status,
-      lastReplyId: replyRef.id,
-      updatedAt: serverTimestamp(),
-    });
-
     try {
-      await batch.commit();
+      await api(`/questions/${thread.id}/replies`, { method: 'POST', body: { body } });
+      await loadThreads();
       showToast('Reply Posted', 'Your follow-up observation is live.');
       return true;
     } catch (error) {
-      handleFirestoreError(error, OperationType.WRITE, `questions/${thread.id}/replies/${replyRef.id}`);
+      showToast('Could not reply', error.message);
       return false;
     }
   };
@@ -665,29 +425,23 @@ function NatureCareCommunityPage() {
   // Telehealth Booking
   const handleConfirmTelehealth = async (slotLabel, notes) => {
     if (!telehealthTarget) return;
-    if (!user || !user.emailVerified) {
-      await handleSignIn();
-      return;
-    }
-    const bookingRef = doc(collection(db, 'telehealthBookings'));
+    if (!user) return handleSignIn();
+    const { doctorName } = telehealthTarget;
     try {
-      await setDoc(bookingRef, {
-        userId: user.uid,
-        doctorId: telehealthTarget.doctorId,
-        doctorName: telehealthTarget.doctorName,
-        ...(telehealthTarget.questionId ? { questionId: telehealthTarget.questionId } : {}),
-        slotLabel,
-        notes,
-        status: 'scheduled',
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
+      const { doctors } = await api(`/doctors?q=${encodeURIComponent(doctorName)}`);
+      if (!doctors[0]) return showToast('Doctor not available', 'Please book from the Find Vet Doctors page.');
+      await api('/appointments', {
+        method: 'POST',
+        body: {
+          doctorId: doctors[0].id,
+          animalName: 'Community consultation',
+          slot: slotLabel.slice(0, 60),
+          ...(notes?.trim() && { symptoms: notes.trim() }),
+        },
       });
-      showToast(
-        'Telehealth Slot Confirmed',
-        `${telehealthTarget.doctorName} · ${slotLabel}`,
-      );
+      showToast('Telehealth Slot Requested', `${doctorName} · ${slotLabel}`);
     } catch (error) {
-      handleFirestoreError(error, OperationType.CREATE, `telehealthBookings/${bookingRef.id}`);
+      showToast('Booking failed', error.message);
     }
   };
 
@@ -1052,6 +806,10 @@ function NatureCareCommunityPage() {
                       onToggleUpvote={handleToggleUpvote}
                       onToggleBookmark={handleToggleBookmark}
                       onMarkHelpful={(replyId) => {
+                    if (/^[a-f\d]{24}$/.test(replyId)) {
+                      if (!user) return handleSignIn();
+                      api(`/questions/replies/${replyId}/vote`, { method: 'POST' }).catch((e) => showToast('Could not vote', e.message));
+                    }
                         setHelpfulReplies((prev) => {
                           const next = new Set(prev);
                           if (next.has(replyId)) next.delete(replyId);

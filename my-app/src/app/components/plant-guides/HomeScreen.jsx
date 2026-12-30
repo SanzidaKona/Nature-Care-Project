@@ -1,8 +1,10 @@
 "use client";
+import { useContent } from '../../lib/useContent';
 import { SmartImage } from '../../components/plant-guides/SmartImage.jsx';
-import { ASSETS, PLANT_GUIDES } from '../../data/plant/natureCareData.js';
+import { ASSETS, PLANT_GUIDES as PLANT_GUIDES_DATA } from '../../data/plant/natureCareData.js';
 
 export const HomeScreen = ({ lang, onNavigate, onOpenAskModal }) => {
+  const PLANT_GUIDES = useContent('plant-guides', PLANT_GUIDES_DATA);
   const featured = PLANT_GUIDES.slice(0, 3);
 
   return (

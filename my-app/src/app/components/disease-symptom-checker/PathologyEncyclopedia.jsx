@@ -1,9 +1,11 @@
 "use client";
+import { useContent } from '../../lib/useContent';
 import { useMemo, useState } from 'react';
-import { DISEASES_CATALOG } from '../../data/disease/agroVetData.js';
+import { DISEASES_CATALOG as DISEASES_CATALOG_DATA } from '../../data/disease/agroVetData.js';
 import { SmartImage } from './SmartImage.jsx';
 
 export const PathologyEncyclopedia = ({ language, onOpenDossier }) => {
+  const DISEASES_CATALOG = useContent('diseases', DISEASES_CATALOG_DATA);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -20,7 +22,7 @@ export const PathologyEncyclopedia = ({ language, onOpenDossier }) => {
       counts[item.category] += 1;
     }
     return counts;
-  }, []);
+  }, [DISEASES_CATALOG]);
 
   const filteredDiseases = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
@@ -31,7 +33,7 @@ export const PathologyEncyclopedia = ({ language, onOpenDossier }) => {
       const haystack = `${item.title} ${item.titleBn} ${item.pathogenName} ${item.primaryHost} ${item.searchKeywords}`.toLowerCase();
       return haystack.includes(q);
     });
-  }, [selectedCategory, searchQuery]);
+  }, [DISEASES_CATALOG, selectedCategory, searchQuery]);
 
   const categories = [
     { id: 'all', label: `All Pathogens (${categoryCounts.all})` },

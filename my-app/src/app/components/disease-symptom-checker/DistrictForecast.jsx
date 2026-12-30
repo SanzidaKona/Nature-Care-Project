@@ -1,8 +1,10 @@
 "use client";
+import { useContent } from '../../lib/useContent';
 import { useState } from 'react';
-import { DISTRICT_ALERTS } from '../../data/disease/agroVetData.js';
+import { DISTRICT_ALERTS as DISTRICT_ALERTS_DATA } from '../../data/disease/agroVetData.js';
 
 export const DistrictForecast = ({ language, onSelectDistrictAlert }) => {
+  const DISTRICT_ALERTS = useContent('district-alerts', DISTRICT_ALERTS_DATA);
   const [showAllDivisions, setShowAllDivisions] = useState(false);
 
   const visibleAlerts = showAllDivisions ? DISTRICT_ALERTS : DISTRICT_ALERTS.slice(0, 4);

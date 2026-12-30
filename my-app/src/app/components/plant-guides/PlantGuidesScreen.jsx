@@ -1,11 +1,8 @@
 "use client";
+import { useContent } from '../../lib/useContent';
 import { useMemo, useState } from "react";
 import { SmartImage } from "../../components/plant-guides/SmartImage.jsx";
-import {
-  CROP_CALENDAR_DATA,
-  PLANT_GUIDES,
-  TRANSLATIONS,
-} from "../../data/plant/natureCareData.js";
+import { CROP_CALENDAR_DATA as CROP_CALENDAR_DATA_DATA, PLANT_GUIDES as PLANT_GUIDES_DATA, TRANSLATIONS } from "../../data/plant/natureCareData.js";
 
 const PLANT_CATEGORIES = [
   { id: "all", icon: "apps", labelEn: "All Plants", labelBn: "সকল উদ্ভিদ" },
@@ -17,6 +14,8 @@ const PLANT_CATEGORIES = [
 ];
 
 export const PlantGuidesScreen = ({ lang, onNavigate, onOpenGuide }) => {
+  const CROP_CALENDAR_DATA = useContent('crop-calendar', CROP_CALENDAR_DATA_DATA);
+  const PLANT_GUIDES = useContent('plant-guides', PLANT_GUIDES_DATA);
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeSeason, setActiveSeason] = useState("rabi");
@@ -31,7 +30,7 @@ export const PlantGuidesScreen = ({ lang, onNavigate, onOpenGuide }) => {
       const matchesQuery = !q || hay.includes(q);
       return matchesCat && matchesQuery;
     });
-  }, [activeCategory, searchQuery]);
+  }, [PLANT_GUIDES, activeCategory, searchQuery]);
 
   const calendarRows = CROP_CALENDAR_DATA[activeSeason] || [];
 
